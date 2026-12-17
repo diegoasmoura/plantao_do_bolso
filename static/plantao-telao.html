@@ -37,7 +37,7 @@ const SELOS = {abertura:'Para aquecer', fato:'Fato ou boato?', conta:'Pense ráp
 const cena = (titulo, texto, lado, classe, selo = SELOS[e.tipoPergunta]) => `<div class="palco ${e.certa == null ? '' : 'resposta'}">${tv(selo, titulo, texto, lado, classe)}${ilhas(e.opcoes)}${arquib}</div>`;
 
 const telas = {
-  lobby: () => `<div class="lobby"><section class="entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=p" alt="QR code para entrar">
+  lobby: () => `<div class="lobby"><section class="entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=p&chave=${encodeURIComponent(chave)}" alt="QR code para entrar">
       <p>ou entre em</p><p id="url"></p><div class="senha"><span>Senha da sala</span><b id="senha"></b></div></section>
     <section class="estudio"><div id="destaque"></div>
       <div class="linha-titulo"><h2>Elenco da transmissão</h2><span id="escolhendo"></span></div><div class="parede"></div></section></div>`,

@@ -6,7 +6,6 @@ from reportagem import ABERTURA, LUGARES
 
 
 class Reportagem(Estudio):
-    caminho = "/ws/deolho"
     regras = DeOlho
     com_tempo = {"abertura", "espelho", "desafio"}
 

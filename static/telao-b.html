@@ -38,7 +38,7 @@ const con = conectar(() => '/ws/telao?chave=' + encodeURIComponent(chave), async
   $('#avancar').hidden = $('#auto').hidden = m.fase === 'final';
   $('#reiniciar').hidden = m.fase === 'lobby';
 });
-fetch('/endereco').then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; mostrarUrl(); });
+fetch('/endereco' + location.search).then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; mostrarUrl(); });
 // Trava curta: um clique duplo não pode pular a tela que acabou de abrir.
 $('#avancar').onclick = () => {
   if (performance.now() < liberado) return;
@@ -146,7 +146,7 @@ const telas = {
     setTimeout(mostrarUrl);
     return `<section class="lobby"><div class="palco">${palco(null)}</div>
       <div class="grade"></div>
-      <div class="entrar"><h1 data-cabe>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=b" alt="QR code para entrar"><p>ou digite no navegador</p><p id="url" data-cabe></p></div></section>`;
+      <div class="entrar"><h1 data-cabe>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=b&chave=${encodeURIComponent(chave)}" alt="QR code para entrar"><p>ou digite no navegador</p><p id="url" data-cabe></p></div></section>`;
   },
   decisao: () => `<section class="decisao"><div class="round"><span data-cabe>Rodada</span><b>${e.rodada}</b><small>de ${e.rodadas}</small></div>
     <div class="noticia"><h1 data-cabe>${e.manchete}</h1><p data-cabe>${e.pista}</p></div>

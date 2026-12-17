@@ -29,7 +29,7 @@ function pintar(nova) {
   $('#avancar').hidden = $('#auto').hidden = e.fase === programa.fim;
   $('#reiniciar').hidden = e.fase === 'lobby'; if ($('#rever')) $('#rever').hidden = e.fase !== 'lobby';
 }
-fetch('/endereco').then(r => r.json()).then(d => { url = d.url; senha = d.senha || ''; mostrarUrl(); });
+fetch('/endereco' + location.search).then(r => r.json()).then(d => { url = d.url; senha = d.senha || ''; mostrarUrl(); });
 // Trava curta: um clique duplo não pode pular a tela que acabou de abrir.
 let liberado = 0;
 $('#avancar').onclick = () => {

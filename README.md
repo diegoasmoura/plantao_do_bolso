@@ -8,7 +8,7 @@ Três programas para até 60 pessoas, com telão e celulares, sem cadastro e sem
   Trocado perdeu R$ 50 e procura em seis lugares. Termina com a conta de quantos meses a reserva de cada um duraria, feita só no celular.
 - **Sobreviva ao Mercado** (`/telao`): jogo de investimentos em 6 rodadas.
 
-Cada programa tem a sua sala, mas a senha é a mesma.
+A tela principal (`/`) cria as salas. Cada sala tem o seu telão, a sua senha, o seu QR code e a sua turma, e várias podem correr ao mesmo tempo.
 
 ## Rodar
 
@@ -16,7 +16,7 @@ Cada programa tem a sua sala, mas a senha é a mesma.
     .venv/bin/pip install -r requirements.txt      # só na primeira vez
     .venv/bin/python servidor.py
 
-O terminal mostra o link do **telão** (só para você). Os celulares entram pelo QR code, no mesmo Wi-Fi.
+O terminal mostra o endereço da tela principal. Crie a sala e os celulares entram pelo QR code, no mesmo Wi-Fi.
 
 ### No NAS (Docker)
 
@@ -24,14 +24,14 @@ Precisa de um NAS com Docker Compose. Por SSH:
 
     git clone https://github.com/diegoasmoura/plantao_do_bolso.git
     cd plantao_do_bolso
-    cp .env.example .env        # preencha CHAVE_TELAO e SENHA_SALA
+    cp .env.example .env
     docker compose up -d --build
 
 Pela tela do NAS (Container Manager, Container Station, Portainer): crie um projeto com esta pasta, que já tem o `docker-compose.yml`.
 
-- Telão: `http://IP-DO-NAS:8090/plantao?chave=SUA_CHAVE` ou `/deolho?chave=SUA_CHAVE`. Abra sempre pelo IP do NAS: o QR usa esse endereço.
+- Tela principal: `http://IP-DO-NAS:8090`. Sem `URL_PUBLICA`, abra sempre pelo IP do NAS: o QR usa esse endereço.
 - Celulares: pelo QR, no mesmo Wi-Fi do NAS.
-- Atualizar: `git pull && docker compose up -d --build`. Reiniciar esvazia a sala.
+- Atualizar: `git pull && docker compose up -d --build`. Reiniciar apaga todas as salas.
 - Ver o que houve: `docker compose logs`.
 
 ### Senha e retorno
@@ -39,7 +39,9 @@ Pela tela do NAS (Container Manager, Container Station, Portainer): crie um proj
 - A **senha da sala** (4 números) aparece no telão. O QR do telão já leva a senha e a pessoa entra direto; quem digita o endereço precisa dela.
 - Fechou a página? Abrir de novo no mesmo navegador volta ao mesmo ponto.
 - Trocou de celular? O **código de volta** (5 números, no celular de cada um) devolve o lugar.
-- A senha muda a cada vez que o servidor liga. Para fixar: `SENHA_SALA=4827`.
+- Qualquer pessoa com o endereço pode criar salas, até 30 ao mesmo tempo (`MAX_SALAS`, em `salas.py`). Uma sala sai sozinha depois de 6 horas sem ninguém.
+- O link do telão leva a chave da sala: quem o tem controla o programa. Para a turma, só o QR ou a senha.
+- Sala fixa, opcional: com `CHAVE_TELAO` e `SENHA_SALA` preenchidas, existe sempre uma sala com essa chave e essa senha.
 
 ### Visuais do jogo de investimentos
 
@@ -75,22 +77,24 @@ para uma livre do setor que escolheu.
 - `montar_passos` em `plantao.py`: ordem e segundos de cada tela do Plantão. `MINIMO` em `programa.py`: respostas necessárias para o De Olho mostrar números.
 - `GIRO` em `static/baloes.js`: manchetes do Giro do elenco.
 - `conteudo.py`: manchetes, retornos, lições, imprevistos, nomes e emblemas dos heróis.
-- `TEMPOS` em `servidor.py`: segundos de cada tela do jogo de investimentos.
+- `TEMPOS` em `mercado_rede.py`: segundos de cada tela do jogo de investimentos.
 - Retornos são anuais, nominais e aproximados, em reais, sem impostos ou taxas.
 
 ## Testar
 
-- Vários jogadores no mesmo navegador: abra `/?teste=1` em abas diferentes.
+- Vários jogadores no mesmo navegador: abra `/SENHA?teste=1` em abas diferentes.
 - **Ensaiar sozinho**, com 30 heróis simulados respondendo: `.venv/bin/python teste_plantao.py CHAVE 8000 ensaio 30`
 - As três durações do Plantão, com 60 heróis: `.venv/bin/python teste_plantao.py CHAVE`
 - Jogo de investimentos com 60 heróis: `.venv/bin/python teste_60.py CHAVE`
 
-Os três pedem a senha da sala.
+- Salas separadas: `.venv/bin/python teste_salas.py 8000`
+
+Os três primeiros pedem a senha da sala. `CHAVE` é a da sala fixa ou a que aparece no link do telão.
 
 ## Hospedar
 
-Use **um único processo** (a partida fica na memória). Variáveis: `PORT`, `CHAVE_TELAO`, `SENHA_SALA` e `URL_PUBLICA`
-(ex.: `https://meujogo.exemplo.com`). Reiniciar o servidor apaga a partida.
+Use **um único processo** (a partida fica na memória). Variáveis: `PORT`, `URL_PUBLICA` e, para a sala fixa, `CHAVE_TELAO` e `SENHA_SALA`
+(ex.: `https://meujogo.exemplo.com`). Reiniciar o servidor apaga as salas.
 
 ## Heróis
 

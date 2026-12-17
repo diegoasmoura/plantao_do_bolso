@@ -26,7 +26,7 @@ const con = conectar(() => '/ws/telao?chave=' + encodeURIComponent(chave), async
   $('#avancar').hidden = $('#auto').hidden = m.fase === 'final';
   $('#reiniciar').hidden = m.fase === 'lobby';
 });
-fetch('/endereco').then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; const x = $('#url'); if (x) x.textContent = url; });
+fetch('/endereco' + location.search).then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; const x = $('#url'); if (x) x.textContent = url; });
 // Trava curta: um clique duplo não pode pular a tela que acabou de abrir.
 let liberado = 0;
 $('#avancar').onclick = () => {
@@ -60,7 +60,7 @@ function atualizarGrade() {
 addEventListener('resize', () => e?.fase === 'lobby' && ajustarGrade());
 
 const telas = {
-  lobby: () => `<div class="lobby"><div class="quadro entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=o" alt="QR code para entrar"><p id="url">${url}</p></div>
+  lobby: () => `<div class="lobby"><div class="quadro entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=o&chave=${encodeURIComponent(chave)}" alt="QR code para entrar"><p id="url">${url}</p></div>
     <div class="grade">${(vagas = herois.map(vaga)).join('')}</div></div>`,
   decisao: () => `<div class="quadro manchete"><h1>${e.manchete}</h1><p>${e.pista}</p><p><b>Onde você põe seu dinheiro? Decida no celular.</b></p></div>`,
   turma: () => {

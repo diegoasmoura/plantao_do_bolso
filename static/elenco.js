@@ -14,7 +14,7 @@ const con = conectar(() => canal.ws + '?token=' + encodeURIComponent(guarda.getI
   else if (m.tipo === 'senha') porta(m.errada);
   else if (m.tipo === 'ir') { if (location.pathname !== m.para && !parametros.has('fixo')) { con.parar(); location.replace(m.para + location.search); } }
   else if (m.tipo === 'erro') aviso(m.texto);
-  else if (m.tipo === 'removido') { con.parar(); guarda.removeItem(canal.token); aviso('Você saiu da sala.'); }
+  else if (m.tipo === 'removido') { con.parar(); guarda.removeItem(canal.token); aviso(m.texto || 'Você saiu da sala.'); }
   else if (m.tipo === 'ocupados' || m.tipo === 'ocupado') {
     if (e?.fase !== 'lobby') return;
     e.ocupados = m.ocupados; marcarOcupados();

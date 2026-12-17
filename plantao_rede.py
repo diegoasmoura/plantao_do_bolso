@@ -5,7 +5,6 @@ from plantao import BANCO, Plantao, ficha
 
 
 class Redacao(Estudio):
-    caminho = "/ws/plantao"
     regras = Plantao
     com_tempo = Plantao.perguntas
 

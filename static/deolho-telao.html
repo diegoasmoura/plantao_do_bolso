@@ -38,7 +38,7 @@ const barras = certa => { const fs = e.resultado.fatias; if (!fs) return discret
 const degrau = (r, ordem) => `<div class="degrau d${ordem}">${avatar(r, {vivo:true, humor: ordem === 1 ? 'vitoria' : ''})}<div><b>${r.posicao}º</b><h2>${r.nome}</h2><p>${meses(r.meses)} de fôlego</p></div></div>`;
 
 const cenas = {
-  lobby: () => `<div class="lobby"><section class="entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=d" alt="QR code para entrar">
+  lobby: () => `<div class="lobby"><section class="entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=d&chave=${encodeURIComponent(chave)}" alt="QR code para entrar">
       <p>ou entre em</p><p id="url"></p><div class="senha"><span>Senha da sala</span><b id="senha"></b></div></section>
     <section class="estudio"><div id="destaque"></div>
       <div class="linha-titulo"><h2>Equipe de reportagem</h2><span id="escolhendo"></span></div><div class="parede"></div></section></div>`,

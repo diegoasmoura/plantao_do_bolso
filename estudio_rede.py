@@ -1,6 +1,5 @@
 """Conexões dos programas ao vivo: cada um com a sua sala. Cada programa define o que o telão e os celulares recebem."""
 import asyncio
-import secrets
 import time
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
@@ -13,7 +12,6 @@ FOLGA = 3  # segundos para mudar de ideia depois que todos responderam
 
 
 class Estudio:
-    caminho = ""
     regras = Programa
     com_tempo = ()  # fases que têm relógio mesmo com o avanço pausado
 
@@ -86,15 +84,19 @@ class Estudio:
         await self.avisar_todos()
 
 
-def criar_rotas(chave_telao, est):
+def criar_rotas(caminho, estudio, salas, do_participante):
+    """estudio: diz qual programa da sala atende neste caminho."""
     rotas = APIRouter()
 
-    @rotas.websocket(est.caminho + "/telao")
+    @rotas.websocket(caminho + "/telao")
     async def ws_telao(ws: WebSocket, chave: str = ""):
         await ws.accept()
-        if not secrets.compare_digest(chave.encode(), chave_telao.encode()):
+        sala = salas.get(chave)
+        if not sala:
             await ws.close(4403)
             return
+        est = estudio(sala)
+        sala.tocar()
         est.teloes.add(ws)
         try:
             await enviar(ws, est.telao())
@@ -129,10 +131,13 @@ def criar_rotas(chave_telao, est):
             pass
         finally:
             est.teloes.discard(ws)
+            sala.tocar()
 
-    @rotas.websocket(est.caminho + "/jogador")
+    @rotas.websocket(caminho + "/jogador")
     async def ws_jogador(ws: WebSocket, token: str = "", codigo: str = ""):
-        j = await receber(ws, est.p, token, codigo)
+        sala = do_participante(token, codigo)
+        est = estudio(sala) if sala else None
+        j = await receber(ws, sala, est and est.p, token, codigo)
         if not j:
             return
         try:
@@ -161,6 +166,7 @@ def criar_rotas(chave_telao, est):
             pass
         finally:
             j.conexoes.discard(ws)
+            sala.tocar()
             await est.avisar_teloes()
 
     return rotas

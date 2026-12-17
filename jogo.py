@@ -12,6 +12,11 @@ IDS = [a["id"] for a in ATIVOS]
 RISCO = [a["id"] for a in ATIVOS if a["risco"]]
 
 
+def codigo_em_uso(codigo):
+    """Com várias salas abertas, salas.py troca por uma busca em todas."""
+    return False
+
+
 class ErroJogo(Exception):
     pass
 
@@ -96,7 +101,7 @@ class Jogo:
         # Quem chega com o jogo andando recebe um herói sorteado.
         j = self.jogador(None if self.fase == "lobby" else self._heroi_livre())
         usados = {p.codigo for p in self.jogadores.values()}
-        while j.codigo is None or j.codigo in usados:
+        while j.codigo is None or j.codigo in usados or codigo_em_uso(j.codigo):
             j.codigo = str(10000 + secrets.randbelow(90000))
         self.jogadores[j.token] = j
         return j

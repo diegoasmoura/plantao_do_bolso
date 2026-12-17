@@ -33,7 +33,7 @@ async function receber(m) {
   $('#avancar').hidden = $('#auto').hidden = m.fase === 'final';
   $('#reiniciar').hidden = m.fase === 'lobby';
 }
-fetch('/endereco').then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; mostrarUrl(); });
+fetch('/endereco' + location.search).then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; mostrarUrl(); });
 function mostrarUrl() { const x = $('#url'); if (x) { x.textContent = url; x.style.fontSize = Math.max(19, Math.min(31, 620 / Math.max(url.length, 1))) + 'px'; } }
 // Trava curta: um clique duplo não pode pular a tela que acabou de abrir.
 let liberado = 0;
@@ -188,7 +188,7 @@ const telas = {
       tinta(`M106 732L104 ${CHAO}M126 732L125 ${CHAO}M392 732L393 ${CHAO}M412 732L414 ${CHAO}`, 5, {tremor: 1}) +
       mancha(p, '#fff', 0, 0) + tinta(p, 5.5, {tremor: 1.2, duplo: true}) +
       T('Aponte a câmera', cx, 137, {cap: 34, peso: 20, al: 'c', cabe: 410, cor: RUBRO}) + T('e escolha seu herói', cx, 187, {cap: 26, al: 'c', cabe: 400})) +
-      `<img class="qr" src="/qr.svg?versao=c" alt="QR code para entrar" style="left:65px;top:244px;width:390px;height:390px"><p id="url" style="left:52px;top:656px;width:416px;height:64px"></p>
+      `<img class="qr" src="/qr.svg?versao=c&chave=${encodeURIComponent(chave)}" alt="QR code para entrar" style="left:65px;top:244px;width:390px;height:390px"><p id="url" style="left:52px;top:656px;width:416px;height:64px"></p>
       <div id="tabuas"></div>${svg(tinta(`M30 ${CHAO}C300 ${CHAO - 8} 900 ${CHAO + 6} 1590 ${CHAO}`, 4.5, {tremor: 1.5, passo: 16}), 'cena', 'style="z-index:20"')}<div id="gente"></div>
       <div id="convite">${svg((() => { const b = caixa(756, 300, 574, 138, 8, 4);
         return mancha(b, '#fff', 0, 0) + tinta(b, 5, {tremor: 1}) + T('A arquibancada está vazia', MEIO, 330, {cap: 26, al: 'c', cabe: 530}) + T('Quem chega primeiro?', MEIO, 382, {cap: 28, al: 'c', cor: RUBRO, peso: 20}) + seta('M750 372C680 360 590 380 512 414', 'M536 390L510 415L544 422', 6, RUBRO); })(), 'cena', 'style="z-index:30"')}</div>`;
