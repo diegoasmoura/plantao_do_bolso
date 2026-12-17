@@ -73,5 +73,5 @@ addEventListener('click', ev => {
   d.style.cssText = 'position:fixed;inset:0;z-index:999;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;cursor:zoom-out;font:700 5vh/1.2 Arial,sans-serif';
   d.innerHTML = `<img src="${ev.target.getAttribute('src')}&borda=4" alt="QR code para entrar" style="height:84vh;width:84vh"><span></span>`;
   document.body.append(d);
-  fetch('/endereco' + location.search).then(r => r.json()).then(x => { d.querySelector('span').textContent = `${x.url} · senha ${x.senha || ''}`; });
+  fetch('/endereco?chave=' + encodeURIComponent(chave)).then(r => r.json()).then(x => { d.querySelector('span').textContent = `${x.url} · senha ${x.senha || ''}`; });
 });

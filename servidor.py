@@ -81,7 +81,7 @@ def ficha(sala):
 
 @app.get("/")
 def inicio():
-    """Tela principal: cria salas, mostra as deste navegador e recebe quem só tem a senha."""
+    """Tela principal: abre o telão do Plantão numa sala nova, ou na que este navegador já tinha."""
     return FileResponse(PASTA / "inicio.html")
 
 
@@ -275,6 +275,6 @@ if __name__ == "__main__":
     NO_DOCKER = Path("/.dockerenv").exists()
     maquina = "IP-DO-NAS" if NO_DOCKER else ip_local()
     print(f"\n  TELA PRINCIPAL: {URL_PUBLICA or f'http://{maquina}:{PORTA}'}")
-    print("  Abra, escolha o programa e crie a sala. Cada sala tem o seu QR code.\n", flush=True)
+    print("  Abre o telão já com uma sala. Cada sala tem o seu QR code.\n", flush=True)
     uvicorn.run(app, host="0.0.0.0", port=PORTA, log_level="warning",
                 proxy_headers=True, forwarded_allow_ips="*")

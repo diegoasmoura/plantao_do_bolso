@@ -8,7 +8,7 @@ Três programas para até 60 pessoas, com telão e celulares, sem cadastro e sem
   Trocado perdeu R$ 50 e procura em seis lugares. Termina com a conta de quantos meses a reserva de cada um duraria, feita só no celular.
 - **Sobreviva ao Mercado** (`/telao`): jogo de investimentos em 6 rodadas.
 
-A tela principal (`/`) cria as salas. Cada sala tem o seu telão, a sua senha, o seu QR code e a sua turma, e várias podem correr ao mesmo tempo.
+A tela principal (`/`) abre o telão do Plantão do Bolso já com uma sala; **Nova sala**, no rodapé, abre outra em nova aba. No celular, ela pede a senha. Cada sala tem o seu telão, a sua senha, o seu QR code e a sua turma, e várias podem correr ao mesmo tempo.
 
 ## Rodar
 
@@ -16,7 +16,7 @@ A tela principal (`/`) cria as salas. Cada sala tem o seu telão, a sua senha, o
     .venv/bin/pip install -r requirements.txt      # só na primeira vez
     .venv/bin/python servidor.py
 
-O terminal mostra o endereço da tela principal. Crie a sala e os celulares entram pelo QR code, no mesmo Wi-Fi.
+O terminal mostra o endereço da tela principal. Os celulares entram pelo QR code, no mesmo Wi-Fi.
 
 ### No NAS (Docker)
 

@@ -1,54 +1,24 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Plantão do Bolso: criar sala</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/inicio.css"></head>
-<body><header><b>Plantão do Bolso</b>
-<form id="entrar"><label for="senha">Tenho a senha de uma sala</label><input id="senha" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="0000" required><button>Entrar</button></form></header>
-<main>
-<p id="msg" role="status" hidden></p>
-<h1>Crie uma sala e chame a turma</h1>
-<p class="apoio">A sala abre com o QR code na tela. Cada uma tem a sua turma, e você pode abrir várias ao mesmo tempo.</p>
-<div class="programas">
-  <section><img src="/static/herois/9-foto.webp" alt=""><h2>Plantão do Bolso</h2><p>Programa ao vivo sobre o que a turma sabe e faz com o próprio dinheiro. Dura 11, 21 ou 37 minutos.</p><button data-versao="p">Criar sala</button></section>
-  <section><img src="/static/herois/21-foto.webp" alt=""><h2>De Olho no Bolso</h2><p>O repórter Nestor Trocado perdeu R$ 50. A turma procura em seis lugares e descobre quanto dura a reserva.</p><button data-versao="d">Criar sala</button></section>
-  <section><img src="/static/herois/12-foto.webp" alt=""><h2>Sobreviva ao Mercado</h2><p>Jogo de investimentos em 6 rodadas, com dinheiro de mentirinha.</p><button data-versao="a">Criar sala</button></section>
-</div>
-<section id="minhas" hidden><h2>Suas salas abertas</h2><ul></ul><p class="apoio">Só este navegador mostra esta lista.</p></section>
-</main>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Plantão do Bolso</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/estilo.css"><link rel="stylesheet" href="/static/celular-b.css"></head>
+<body><div class="cel"><div class="centro" id="app"></div></div>
 <script>
-const $ = s => document.querySelector(s);
-const chaves = () => { try { return JSON.parse(localStorage.getItem('salas')) || []; } catch { return []; } };
-const guardar = l => localStorage.setItem('salas', JSON.stringify(l.slice(-50)));
-const pedir = async (caminho, dados) => {
-  const r = await fetch(caminho, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados)});
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw Error(typeof d.detail === 'string' ? d.detail : 'Não deu certo. Tente de novo.');
-  return d;
-};
-const avisar = t => { $('#msg').textContent = t; $('#msg').hidden = !t; };
-const falhou = erro => avisar(erro instanceof TypeError ? 'Sem conexão com o servidor. Tente de novo.' : erro.message);
-
-async function listar() {
-  const salas = chaves().length ? await pedir('/salas/minhas', {chaves:chaves()}) : [];
-  guardar(salas.map(s => s.chave));
-  $('#minhas').hidden = !salas.length;
-  $('#minhas ul').replaceChildren(...salas.reverse().map(s => {
-    const li = document.createElement('li');
-    li.innerHTML = `<b class="numero" aria-label="Senha ${s.senha}">${s.senha}</b><div><b>${s.programa}</b><span>${s.pessoas === 1 ? '1 pessoa' : s.pessoas + ' pessoas'} na sala</span></div><a href="${s.telao}">Abrir telão</a><button>Encerrar</button>`;
-    li.querySelector('button').onclick = async () => {
-      if (!confirm(`Encerrar a sala ${s.senha}? Quem estiver nela sai.`)) return;
-      try { await pedir('/salas/encerrar', {chave:s.chave}); await listar(); } catch (erro) { falhou(erro); }
-    };
-    return li;
-  }));
-}
-for (const b of document.querySelectorAll('[data-versao]')) b.onclick = async () => {
-  b.disabled = true; avisar('');
-  try { const s = await pedir('/salas', {versao:b.dataset.versao}); guardar([...chaves(), s.chave]); location.href = s.telao; }
-  catch (erro) { falhou(erro); b.disabled = false; }
-};
-$('#entrar').onsubmit = ev => { ev.preventDefault(); location.href = '/' + $('#senha').value; };
-if (new URLSearchParams(location.search).has('encerrada')) { avisar('Aquela sala não existe mais. Crie outra para continuar.'); history.replaceState(null, '', '/'); }
-// Ao voltar do telão, o navegador pode mostrar a página guardada: atualiza a lista e libera os botões.
-addEventListener('pageshow', () => { document.querySelectorAll('[data-versao]').forEach(b => b.disabled = false); listar().catch(falhou); });
-setInterval(() => document.hidden || $('#minhas').hidden || listar().catch(() => {}), 10000);
+// O endereço principal leva ao telão: volta à sala desta aba, ou à última deste navegador, ou abre uma nova.
+(async () => {
+  if (matchMedia('(pointer:coarse) and (max-width:700px)').matches) return location.replace('/p'); // celular é de quem participa
+  const pedir = async (caminho, dados) => {
+    const r = await fetch(caminho, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados)});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Error(typeof d.detail === 'string' ? d.detail : 'Não deu certo.');
+    return d;
+  };
+  try {
+    const chaves = /nova|encerrada/.test(location.search) ? [] : [sessionStorage.getItem('sala'), localStorage.getItem('sala')].filter(Boolean);
+    const sala = chaves.length && (await pedir('/salas/minhas', {chaves}))[0] || await pedir('/salas', {versao:'p'});
+    location.replace(sala.telao);
+  } catch (erro) {
+    document.querySelector('#app').innerHTML = '<div class="quadro cartao centro"><h1>A sala não abriu</h1><p></p><button class="botao" onclick="location.reload()">Tentar de novo</button></div>';
+    document.querySelector('#app p').textContent = erro instanceof TypeError ? 'Sem conexão com o servidor.' : erro.message;
+  }
+})();
 </script></body></html>
