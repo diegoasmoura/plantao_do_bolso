@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Plantão do Bolso</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/static/estilo.css"><link rel="stylesheet" href="/static/celular-b.css"></head>
-<body><div class="cel"><div class="centro" id="app"></div></div>
+<body><div class="cel"><div class="centro" id="app"><p role="status">Abrindo a sala...</p></div></div>
 <script>
 // O endereço principal leva ao telão: volta à sala desta aba, ou à última deste navegador, ou abre uma nova.
 (async () => {
   if (matchMedia('(pointer:coarse) and (max-width:700px)').matches) return location.replace('/p'); // celular é de quem participa
   const pedir = async (caminho, dados) => {
-    const r = await fetch(caminho, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados)});
+    const r = await fetch(caminho, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados), signal:AbortSignal.timeout(10000)});
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw Error(typeof d.detail === 'string' ? d.detail : 'Não deu certo.');
     return d;
@@ -18,7 +18,7 @@
     location.replace(sala.telao);
   } catch (erro) {
     document.querySelector('#app').innerHTML = '<div class="quadro cartao centro"><h1>A sala não abriu</h1><p></p><button class="botao" onclick="location.reload()">Tentar de novo</button></div>';
-    document.querySelector('#app p').textContent = erro instanceof TypeError ? 'Sem conexão com o servidor.' : erro.message;
+    document.querySelector('#app p').textContent = erro instanceof TypeError || erro.name === 'TimeoutError' ? 'O servidor não respondeu. Confira a internet ou tente em outra rede.' : erro.message;
   }
 })();
 </script></body></html>

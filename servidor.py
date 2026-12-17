@@ -1,12 +1,14 @@
 """Servidor do De Olho no Bolso, do Plantão do Bolso e do jogo de investimentos. Rode com: python servidor.py"""
+import hashlib
 import os
+import re
 import socket
 from pathlib import Path
 
 import segno
 import uvicorn
 from fastapi import Body, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from conteudo import HEROIS
@@ -64,6 +66,15 @@ def endereco(request):
     return str(request.base_url).rstrip("/")
 
 
+# A marca muda quando qualquer CSS ou JS muda: o endereço novo impede o navegador e a Cloudflare de misturar versões.
+MARCA = hashlib.sha256(b"".join(a.read_bytes() for a in sorted(PASTA.iterdir()) if a.suffix in (".css", ".js"))).hexdigest()[:10]
+
+
+def pagina(arquivo, ajustar=lambda html: html):
+    html = ajustar((PASTA / arquivo).read_text(encoding="utf-8"))
+    return HTMLResponse(re.sub(r'(/static/[\w-]+\.(?:css|js))"', rf'\1?v={MARCA}"', html))
+
+
 # ---------- entrada e salas ----------
 VERSOES = ("o", "a", "b", "c")
 TELOES = {"p": "/plantao", "d": "/deolho"}
@@ -82,7 +93,7 @@ def ficha(sala):
 @app.get("/")
 def inicio():
     """Tela principal: abre o telão do Plantão numa sala nova, ou na que este navegador já tinha."""
-    return FileResponse(PASTA / "inicio.html")
+    return pagina("inicio.html")
 
 
 @app.post("/salas")
@@ -114,7 +125,7 @@ async def abrir_telao(chave, versao, arquivo):
     if not sala:
         return RedirectResponse("/?encerrada=1" if chave else "/", 303)
     await sala.trocar_programa(versao)
-    return FileResponse(PASTA / arquivo)
+    return pagina(arquivo)
 
 
 @app.get("/plantao")
@@ -136,12 +147,12 @@ async def telao(chave: str = "", versao: str = ""):
 
 @app.get("/p")
 def celular_plantao():
-    return FileResponse(PASTA / "plantao-celular.html")
+    return pagina("plantao-celular.html")
 
 
 @app.get("/d")
 def celular_deolho():
-    return FileResponse(PASTA / "deolho-celular.html")
+    return pagina("deolho-celular.html")
 
 
 @app.get("/herois")
@@ -179,11 +190,10 @@ def celular(versao: str, teste: str = ""):
         return RedirectResponse(f"{sala.pagina if sala else '/p'}?s={versao}{'&teste=1' if teste else ''}", 307)
     if versao not in VERSOES:
         raise HTTPException(404)
-    html = (PASTA / "celular.html").read_text(encoding="utf-8")
     extra = "" if versao == "o" else f'<link rel="stylesheet" href="/static/celular-{versao}.css">'
     if versao == "c":
         extra += '<script src="/static/caderno.js"></script>'
-    return HTMLResponse(html.replace("<!--tema-->", extra).replace("<body>", f'<body data-tema="{versao}">', 1))
+    return pagina("celular.html", lambda html: html.replace("<!--tema-->", extra).replace("<body>", f'<body data-tema="{versao}">', 1))
 
 
 # ---------- websockets do jogo de investimentos ----------
