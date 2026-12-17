@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Sobreviva ao Mercado</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/estilo.css"></head>
+<body><div class="cel" id="app"></div><div class="aviso" role="status">Reconectando...</div>
+<script src="/static/comum.js"></script><!--tema--><link rel="stylesheet" href="/static/cena.css"><script>
+const tema = document.body.dataset.tema;
+const textos = {
+  o: {rotulo:'Escolha seu herói', escolher:'Escolher!', pronto:'Escolhido! Este é você no telão.'},
+  a: {rotulo:'Teste de elenco', escolher:'Entrar no ar', pronto:'Você está no elenco. Olhe para o telão!'},
+  b: {rotulo:'Escolha seu lutador', escolher:'Lutar!', pronto:'Pronto para a luta. Olhe para o telão!'},
+  c: {rotulo:'Quem é você no desenho?', escolher:'Sou eu!', pronto:'Seu lugar na arquibancada está guardado.'},
+}[tema];
+const canal = {ws:'/ws/jogador', token:'token'};
+let carteira = {};
+const topo = () => `<header class="quadro">${avatar(e.eu)}<div><b>${e.eu.nome}</b><div class="grana">${reais(e.eu.patrimonio)}</div></div><span id="tempo" hidden></span></header>`;
+const meio = h => topo() + `<div class="centro">${h}</div>`;
+const livre = () => 100 - Object.values(carteira).reduce((a, b) => a + b, 0);
+
+function desenhar() {
+  const f = e.fase, eu = e.eu; carteira = {...eu.carteira};
+  $('#app').innerHTML = f === 'lobby' ? (eu.heroi == null || trocando ? selecao() : lobby()) : f === 'decisao' ? (eu.confirmou ? pronto() : decisao())
+    : f === 'turma' ? meio('<div class="quadro cartao"><h1>Mercado fechado!</h1><p>Olhe para o telão.</p></div>')
+    : f === 'final' ? final() : resultado();
+  letrar();
+}
+function lobby() {
+  return `<div class="centro">${avatar(e.eu, {humor:'vitoria', vivo:true})}<h1>${e.eu.nome}</h1><p class="fala">“${herois[e.eu.heroi].frase}”</p><p>${textos.pronto}</p>
+    <button class="botao claro" onclick="trocando=true;cursor=null;desenhar()">Trocar de herói</button>
+    <p>Você começa com <b>${reais(e.saldoInicial)}</b> de mentirinha. O jogo já vai começar.</p>${codigoDeVolta()}</div>`;
+}
+function decisao() {
+  return topo() + `<h2>${e.manchete}</h2><p>${e.pista}</p><div class="quadro cartao">${e.ativos.map(a => `
+    <div class="linha"><b>${a.icone} ${a.nome}</b>
+    <button class="mm" id="m-${a.id}" aria-label="Menos ${a.nome}" onclick="mudar('${a.id}',-10)">−</button>
+    <output id="o-${a.id}"></output>
+    <button class="mm" id="p-${a.id}" aria-label="Mais ${a.nome}" onclick="mudar('${a.id}',10)">+</button></div>`).join('')}
+    <p class="conta"><span>Parado na conta (rende 0%)</span><b id="livre"></b></p></div>
+    <button class="botao larga" onclick="con.enviar({acao:'investir',carteira,confirmar:true})">Investir!</button>`
+    + (setTimeout(numeros), '');
+}
+function mudar(id, d) {
+  const v = (carteira[id] || 0) + d;
+  if (v < 0 || d > livre()) return;
+  carteira[id] = v; numeros(); con.enviar({acao: 'investir', carteira});
+}
+function numeros() {
+  if (!$('#livre')) return;
+  for (const a of e.ativos) {
+    $('#o-' + a.id).textContent = carteira[a.id] + '%';
+    $('#m-' + a.id).disabled = !carteira[a.id];
+    $('#p-' + a.id).disabled = livre() <= 0;
+  }
+  $('#livre').textContent = livre() + '%';
+}
+function pronto() {
+  return meio(`<div class="quadro cartao larga"><h1>Investido!</h1>${e.ativos.filter(a => carteira[a.id]).map(a =>
+    `<p class="conta"><span>${a.icone} ${a.nome}</span><b>${carteira[a.id]}%</b></p>`).join('')}
+    ${livre() ? `<p class="conta"><span>Parado na conta</span><b>${livre()}%</b></p>` : ''}</div><p>Esperando a turma.</p>`);
+}
+function resultado() {
+  const r = e.eu.resultado;
+  if (!r) return meio('<div class="quadro cartao"><h2>Você entra na próxima rodada.</h2></div>');
+  return meio(`${avatar(e.eu, {humor: r.depois < r.antes ? 'derrota' : 'vitoria', vivo:true})}<div class="quadro cartao larga"><p>Era ${e.ano}!</p><h1 class="${sinal(r.rendimento)}">${r.rendimento < 0 ? 'Perdeu' : 'Ganhou'} ${reais(Math.abs(r.rendimento))}</h1>
+    ${e.imprevisto ? `<p class="conta"><span>${e.imprevisto.icone} ${e.imprevisto.titulo}</span><b class="cai">−${reais(r.conta)}</b></p>` : ''}
+    ${r.multa > 0 ? `<p class="conta"><span>Venda às pressas</span><b class="cai">−${reais(r.multa)}</b></p><p>Faltou reserva em renda fixa.</p>` : ''}
+    <p class="conta"><span>Agora você tem</span><b>${reais(r.depois)}</b></p></div>
+    ${e.fase === 'ranking' ? `<h1>${e.eu.posicao}º lugar de ${e.total}</h1>` : ''}`);
+}
+function final() {
+  return meio(`${avatar(e.eu, {humor: e.eu.patrimonio < e.saldoInicial ? 'derrota' : 'vitoria', vivo:true})}<div class="quadro cartao larga"><h1>${e.eu.posicao ? e.eu.posicao + 'º lugar' : 'Fim de jogo'}</h1>
+    <p>Começou com ${reais(e.saldoInicial)} e terminou com <b>${reais(e.eu.patrimonio)}</b>.</p>
+    ${e.eu.premios.map(p => `<h2>${p.icone} ${p.titulo}</h2><p>${p.motivo}</p>`).join('')}</div>`);
+}
+</script><script src="/static/elenco.js"></script></body></html>

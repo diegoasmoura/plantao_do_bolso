@@ -1,0 +1,12 @@
+/* De Olho no Bolso no celular: a foto do lugar aparece no alto e escurece para o texto ser lido. */
+.questao{padding:14px 16px;background:var(--gelo);color:var(--k)}.questao span{display:block;font-size:15px;font-weight:700;margin-bottom:6px;color:#b3230f}.questao h2{font-size:24px;text-transform:none;font-style:normal;line-height:1.12}
+.op{background:var(--papel)}
+.conta-reserva{display:grid;gap:8px;text-align:left}.conta-reserva label{font-size:17px;font-weight:700;margin-top:8px}
+.valor{display:flex;align-items:center;background:#fff;color:#111;border:3px solid var(--k);padding-left:12px;font-size:24px;font-weight:700}.valor:focus-within{outline:4px solid var(--fogo)}
+.valor input{flex:1;min-width:0;border:0;background:none;color:inherit;font:700 26px/1 var(--tit);padding:12px;outline:0}
+#saida{background:var(--gelo);color:var(--k);padding:14px;margin-top:8px;text-align:center;min-height:118px;display:grid;align-content:center}#saida>b{font:italic 900 40px/1.1 var(--tit)}
+.cel .centro .sigilo{font-size:15px}.so-voce{background:var(--k);padding:8px 14px}
+.cel .centro>p{background:color-mix(in srgb,var(--noite) 80%,transparent);padding:6px 12px}
+.conta-reserva{grid-template-columns:minmax(0,1fr);box-sizing:border-box;max-width:100%;min-width:0}.cel>.cartao{min-width:0;max-width:100%}
+
+.ops.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ops.duas .op{text-align:center;min-height:72px}

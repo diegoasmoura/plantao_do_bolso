@@ -1,0 +1,97 @@
+/* Plantão do Bolso no telão: só o que o visual de reportagem (telao-a.css) ainda não tinha */
+.urgente .manchete h1{text-wrap:balance}
+.opcoes div{grid-template-columns:repeat(4,1fr)}
+.habito .opcoes div span{height:auto;min-height:6.6rem;padding:.6rem 1rem;font-size:2rem;line-height:1.08;text-align:center}
+.aposta .opcoes div{grid-template-columns:repeat(6,1fr)}.aposta .opcoes div span{font:700 3.6rem/1 var(--placar);height:6.4rem}
+.checagem .opcoes div{grid-template-columns:1fr 1fr}.checagem .opcoes div span{font-size:3.2rem;height:6.4rem;background:var(--alta);color:var(--tinta)}
+.checagem .opcoes div span:last-child{background:var(--alerta);color:#fff}
+.missao{grid-template-rows:minmax(0,1fr)!important}
+
+.chamada{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.chamada .selo{font-size:3.2rem;font-weight:800;padding:.9rem 1.8rem .8rem;animation:tarja .35s .3s both}
+.chamada h1{background:var(--claro);color:var(--tinta);font-size:8.6rem;line-height:1;padding:1.8rem 2rem;width:100%;animation:tarja .5s .4s both cubic-bezier(.2,.8,.3,1)}
+.chamada>p{background:var(--placa);width:100%;font-size:2.7rem;line-height:1.3;padding:1.6rem 2rem}
+.checando h1 i{font-style:normal;animation:pisca .5s infinite alternate}.checando h1 i:nth-child(2){animation-delay:.15s}.checando h1 i:nth-child(3){animation-delay:.3s}
+.fim-placar h1{font-size:6rem}
+
+.noticia{display:flex;flex-direction:column;min-height:0;min-width:0}
+.noticia .selo{align-self:flex-start;font-size:2.4rem;font-weight:800;padding:.7rem 1.6rem .6rem}
+.noticia h1{background:var(--claro);color:var(--tinta);font-size:5rem;padding:1.2rem 1.6rem;animation:tarja .5s .2s both cubic-bezier(.2,.8,.3,1)}
+.noticia .recado{font-size:2.3rem;line-height:1.3;padding:1.3rem 1.6rem}
+.barras{flex:1;display:grid;align-content:space-evenly;padding:1rem 0;min-height:0}
+.barras>div{display:grid;grid-template-columns:31rem minmax(0,1fr) 16rem;gap:1.4rem;align-items:center;font:700 2.2rem/1.1 var(--cond);font-stretch:condensed}
+.barras i,.acerto i{display:block;height:3.6rem;background:var(--barra)}
+.barras u,.acerto u{display:block;height:100%;width:calc(var(--p)*100%);background:#5fb9c6;transform-origin:left;animation:corre .7s calc(.5s + var(--i,0)*.1s) both cubic-bezier(.2,.8,.3,1)}
+.barras .lider u{background:var(--salmao)}.barras b{font:700 2.8rem/1 var(--placar)}
+@keyframes corre{from{transform:scaleX(0)}}
+.discreto{flex:1;display:grid;align-content:center;font-size:2.2rem;padding:1.4rem 1.6rem;color:var(--suave)}
+
+.veredito{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 24rem;gap:1.6rem}
+.carimbo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--placa)}
+.carimbo p{font-size:2.5rem;line-height:1.2;padding:1rem 1.8rem}
+.carimbo b{align-self:stretch;display:grid;place-items:center;font:800 7rem/1 var(--cond);font-stretch:condensed;padding:1.4rem 3rem;background:var(--alerta);color:#fff;animation:bate .35s .25s both cubic-bezier(.3,1.5,.5,1)}
+.e-fato .carimbo b{background:var(--alta);color:var(--tinta)}
+@keyframes bate{from{transform:scale(.3);opacity:0}} /* cresce de dentro: não estoura a caixa enquanto o título é medido */
+.acerto{flex:1;display:grid;align-content:center;gap:1rem;font-size:2.2rem;padding:1rem 0}.acerto b{font:700 4.4rem/1 var(--placar);color:var(--salmao)}
+.acerto u{width:calc(var(--p)*1%);background:var(--salmao)}
+.veredito aside{background:var(--placa);display:flex;flex-direction:column;justify-content:center;gap:1.6rem;text-align:center;font-size:2.1rem;font-weight:600}
+.contra{display:flex;align-items:center;justify-content:center;gap:1.2rem}
+.contra span{display:block;font:700 2.2rem/1 var(--cond);font-stretch:condensed}.contra b{font:700 9rem/1.1 var(--placar)}.contra i{font:700 4rem/1 var(--cond);padding-top:2rem}
+.contra div:first-child b{color:var(--alta)}.contra div:last-child b{color:var(--baixa)}
+.fim-placar .contra{gap:4rem;width:100%;background:var(--barra);padding:1.4rem 2rem}.fim-placar .contra{text-align:center}.fim-placar .contra span{font-size:3rem}.fim-placar .contra b{font-size:13rem}.fim-placar .contra i{font-size:6rem}
+
+.retrato,.salao{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.4rem}.salao{grid-template-rows:auto minmax(0,1fr)}
+.retrato .linha-titulo,.salao .linha-titulo{align-items:center}
+.perfis{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;min-height:0}
+.perfis>div{position:relative;background:var(--placa);padding:1.6rem 2rem;display:flex;flex-direction:column;justify-content:center;gap:.5rem;animation:surge .4s calc(.3s + var(--i)*.5s) both}
+.perfis>div::after{content:"";position:absolute;left:0;bottom:0;height:.9rem;width:calc(var(--p)*100%);background:var(--salmao)}
+.perfis h2{font-size:4.2rem}.perfis p{font-size:2.1rem;color:var(--suave)}.perfis b{font:700 3.2rem/1.1 var(--placar);color:var(--salmao)}
+
+.mesas{display:grid;grid-template:repeat(var(--lin),minmax(0,1fr))/repeat(var(--col),minmax(0,1fr));gap:1rem;min-height:0}
+.mesa{background:var(--placa);display:grid;grid-template-columns:6.4rem minmax(0,1fr);min-height:0}
+.mesa>b{background:var(--claro);color:var(--tinta);display:grid;place-items:center;font:700 4.6rem/1 var(--placar)}
+.mesas{--lado:min(14rem,calc((var(--alto,42rem)/var(--lin) - 2.6rem)/2))}
+.mesa>div{width:100%;max-width:calc(var(--lado)*3.5);justify-self:center;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:.4rem;padding:.5rem;min-height:0}
+.mesa span{width:30%;animation:anda 1.5s calc(.3s + var(--k)*var(--passo)) both cubic-bezier(.3,.6,.4,1);position:relative;z-index:2}
+.mesa .avatar{animation:passo .25s calc(.3s + var(--k)*var(--passo)) 6 alternate}
+@keyframes anda{from{transform:translateX(-105vw)}}
+@keyframes passo{to{transform:translateY(-12%) rotate(4deg)}}
+/* turma de até 30: cabe o nome embaixo de cada herói */
+.com-nomes{--lado:min(13rem,calc((var(--alto,42rem)/var(--lin) - 9rem)/2))}
+.com-nomes>.mesa>div{max-width:calc(var(--lado)*3.5 + 2rem);column-gap:1.1rem}
+.com-nomes em{display:grid;place-items:start center;height:2.7rem;margin:.2rem -.5rem 0;font:600 1.2rem/1.05 var(--cond);font-stretch:condensed;text-align:center;overflow:hidden}
+/* resultado da checagem: a explicação, que é a aula, nunca pode ser cortada */
+.veredito{gap:1.2rem}.veredito .noticia h1{font-size:3.9rem;padding:.9rem 1.6rem}.veredito .recado{font-size:2.2rem;padding:1rem 1.6rem}
+.veredito .acerto{gap:.5rem;padding:.6rem 0}.veredito .acerto i{height:2.6rem}.veredito .acerto b{font-size:3.6rem}.carimbo b{font-size:6rem;padding:1rem 2.6rem}
+/* com o avanço pausado não há tempo: some o quadro vazio */
+.missao:has(#tempo[hidden]){grid-template-columns:minmax(0,1fr)}.missao:has(#tempo[hidden]) aside{display:none}
+
+.telao{height:100vh;margin:0}
+
+/* janela em pé: tudo empilhado e letra maior */
+@media(max-aspect-ratio:1/1){
+html{font-size:min(1.7vw,1.15vh)}
+.tit{font-size:2.3rem}#info{font-size:1.6rem}
+.lobby{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+.entrar{display:grid;grid-template:1fr auto auto auto 1fr/22rem minmax(0,1fr);gap:.4rem 1.6rem;padding:1.2rem;align-items:center}
+.entrar img{grid-area:1/1/6/2;width:22rem;height:22rem}.entrar h1{align-self:end}.tarja h2{--teto:4rem}
+.urgente:not(#tempo){grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}
+.urgente aside{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:.3rem 1.8rem;padding:1.2rem;align-items:center;text-align:left}
+#relogio-grande{grid-area:1/1/4/2;height:9rem}#relogio-grande #tempo{font-size:8rem;height:9rem}
+.opcoes div,.aposta .opcoes div{grid-template-columns:1fr 1fr}.aposta .opcoes div{grid-template-columns:repeat(6,1fr)}
+.chamada h1{font-size:7rem}
+.barras>div{grid-template-columns:18rem minmax(0,1fr) 12rem;gap:1rem}.barras b{font-size:2rem}
+.veredito{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.veredito aside{flex-direction:row;align-items:center;gap:3rem;padding:1rem}
+.mesas{--alto:62rem;grid-template:none;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}.mesas{--lado:min(8rem,calc((60rem/(var(--lin)*2) - 1.5rem)/2))}.com-nomes{--lado:min(11rem,calc((60rem/(var(--lin)*1.5) - 8rem)/2))}.mesa:only-child{grid-column:1/-1}
+.linha-titulo{flex-wrap:wrap}.salao .linha-titulo h1,.retrato .linha-titulo h1{font-size:3rem}.perfis h2{font-size:3.2rem}
+.missao{grid-template:minmax(0,1fr) auto/minmax(0,1fr)!important}
+}
+
+/* com a turma ao pé da tela, os painéis deitados precisam ser mais baixos */
+.salao .linha-titulo h1{background:var(--claro);color:var(--tinta);padding:.5rem 1.4rem}
+@media(min-aspect-ratio:1/1){
+.externa .opcoes.seis div{grid-template-columns:repeat(6,1fr)}
+.fim-placar.chamada .selo{font-size:2.2rem;padding:.6rem 1.4rem}.fim-placar .contra{padding:.6rem 2rem}.fim-placar .contra span{font-size:2.2rem}.fim-placar .contra b{font-size:8rem;line-height:1}.fim-placar .contra i{font-size:4.4rem}
+.fim-placar.chamada h1{font-size:4.6rem;padding:1rem 2rem}.fim-placar.chamada p{font-size:2.2rem;padding:.9rem 2rem}
+.retrato{gap:.8rem}.perfis{gap:.8rem}.perfis>div{padding:.6rem 1.8rem 1rem;gap:.2rem}.perfis h2{font-size:2.9rem}.perfis p{font-size:1.8rem}.perfis b{font-size:2.3rem}.retrato .recado{font-size:1.9rem;padding:.7rem 1.6rem}
+}

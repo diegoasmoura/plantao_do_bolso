@@ -1,0 +1,13 @@
+services:
+  plantao:
+    build: .
+    image: plantao-do-bolso
+    container_name: plantao-do-bolso
+    restart: unless-stopped
+    ports:
+      - "${PORTA:-8090}:${PORTA:-8090}"
+    environment:
+      PORT: ${PORTA:-8090}
+      CHAVE_TELAO: ${CHAVE_TELAO:?defina CHAVE_TELAO no arquivo .env}
+      SENHA_SALA: ${SENHA_SALA:?defina SENHA_SALA no arquivo .env}
+      URL_PUBLICA: ${URL_PUBLICA:-}

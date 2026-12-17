@@ -1,0 +1,110 @@
+:root{--texto:Rubik,"Segoe UI",system-ui,Arial,sans-serif;--placar:Rubik,"Segoe UI",system-ui,Arial,sans-serif;--cond:"Roboto Condensed","Arial Narrow",Arial,sans-serif}/* duas famílias, as duas no projeto: o telão fica igual em qualquer computador */
+/* Plantão do Bolso: estúdio de TV desenhado. A parede de vídeo faz a pergunta, as plataformas são as opções e a turma espera na arquibancada. */
+:root{--arq:9.6rem;--creme:#fff3e0;--tinta:#15131c;--verm:#d8321c;--ouro:#ffc93c;--barra:#12222c;--placa:#143f53;--placa2:#1d5a73;--fundo-tv:#1d6f86;--traco:#175a70;--suave:#bfe0e6;--risco:#2b7b92;--alta:#7be6d3}
+.telao{grid-template-rows:4.2rem minmax(0,1fr) var(--pe)}body:not([data-fase=lobby]){--pe:3.4rem}
+.telao>:is(main,#cenario,#gente){grid-area:2/1}.telao>.topo{grid-area:1/1}.telao>.pe{grid-area:3/1}
+main{position:relative;z-index:1;padding:0;background:none;overflow:clip}main:has(.lobby,.salao){padding:1.4rem 1.8rem}
+#info{white-space:pre}
+#cenario{position:relative;overflow:hidden;background:#12222c;--piso:calc(var(--arq) + 2.4rem)}
+#cena,.quadro-cena{position:absolute;inset:0}#cena{bottom:var(--piso);overflow:hidden}
+.facho{position:absolute;top:1.5rem;width:22rem;height:120%;transform-origin:50% 0;background:linear-gradient(#fff6d82e,#fff6d800 78%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transition:rotate 1.4s cubic-bezier(.4,0,.2,1);animation:facho 14s ease-in-out infinite alternate}.facho.a{left:14%;rotate:calc(var(--alvo,0)*-12deg - 6deg)}.facho.b{right:14%;rotate:calc(var(--alvo,0)*-12deg + 6deg);animation-delay:-4s}@keyframes facho{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* equipe de filmagem */
+#equipe{grid-area:2/1;position:relative;z-index:3;pointer-events:none;overflow:hidden}.op{position:absolute;bottom:-.4rem;overflow:visible}.op.esq{width:14rem;left:-1.6rem}.op.dir{width:9.6rem;right:-.6rem}
+.mira{transform-origin:72% 60%;transition:transform 1s cubic-bezier(.4,0,.2,1);transform:rotate(calc(-4deg - var(--alvo,0)*6deg))}.dir .mira{transform-origin:36% 45%;transition-delay:.25s;transform:rotate(calc(4deg - var(--alvo,0)*6deg))}
+.olhar{transform-origin:72% 60%;animation:olhar 9s infinite}.dir .olhar{transform-origin:36% 45%;animation-duration:11s;animation-delay:-4s}@keyframes olhar{0%,55%,94%,100%{transform:none}62%,85%{transform:rotate(3deg)}}
+.respira{transform-origin:50% 100%;animation:respira 2.1s ease-in-out infinite alternate}@keyframes respira{to{transform:translateY(-2px)}}.rec{animation:rec 2.4s steps(2,jump-none) infinite}@keyframes rec{to{opacity:.2}}
+.trelica{position:absolute;left:0;top:0;width:100%;height:2.2rem;stroke:var(--tinta);fill:none;stroke-linejoin:round}
+[data-cena=entrada] :is(.bancos,#equipe),body:has(.salao) #equipe{display:none}
+.chao-tv{position:absolute;left:0;right:0;bottom:0;height:var(--piso);background:var(--chao);border-top:.4rem solid var(--tinta);transition:background .5s}
+.bancos{position:absolute;left:0;right:0;bottom:0;height:calc(var(--arq) - 2.4rem);background:color-mix(in srgb,var(--chao) 45%,#2a1d22);border-top:.3rem solid var(--tinta)}
+
+/* cena: parede de vídeo, plataformas, arquibancada */
+.palco{display:grid;grid-template-rows:auto minmax(0,1fr) var(--arq);padding:1.6rem 2.4rem 0;min-height:0}.palco.cheio{grid-template-rows:minmax(0,1fr) var(--arq)}
+.tv{margin:0 4.6rem;height:12.4rem;background:var(--creme);color:var(--tinta);border:.5rem solid var(--tinta);border-radius:1.2rem;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) auto;overflow:hidden;animation:tv .3s both}
+@keyframes tv{from{transform:scaleY(.06);filter:brightness(3)}}
+.tv>div{padding:.7rem 1.8rem;display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;gap:.5rem;min-height:0;min-width:0;overflow:hidden}
+.tv .selo{background:none;color:var(--verm);padding:0;font-size:1.9rem;white-space:normal}
+.tv h1{font-size:3.6rem;line-height:1.05;text-wrap:pretty;width:100%}.tv p{font-size:1.9rem;line-height:1.25;font-weight:500;width:100%}
+.tv.veredito{display:grid;gap:0;grid-template:minmax(0,1fr)/minmax(0,1fr) auto}.tv.veredito h1{font-size:3rem}.tv.veredito p{font-size:1.95rem;line-height:1.15}
+.tv aside{background:var(--verm);color:#fff;width:13rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.2rem;padding:.4rem}
+.tv aside p{font:700 1.6rem/1.1 var(--cond);font-stretch:condensed}.tv aside .ponto{background:var(--tinta);padding:.3rem .6rem;margin-top:.4rem}.grandao{font:800 4.6rem/1 var(--cond);font-stretch:condensed;white-space:nowrap}
+#relogio-grande{grid-area:auto;height:auto;width:100%;display:grid;place-items:center}#relogio-grande #tempo{height:auto;background:none;color:#fff;font:800 6.4rem/1 var(--cond);font-stretch:condensed;min-width:0;padding:0}#tempo.urgente{animation:bate-tempo .5s infinite alternate}@keyframes bate-tempo{to{transform:scale(1.12)}}
+aside:has(#relogio-grande>#tempo[hidden]):not(:has(#conta)){display:none}
+.tv.grande{height:auto;margin:0 8.4rem 4.6rem}.grande>div{padding:2rem 4rem;gap:1.4rem}.grande .selo{background:var(--verm);color:#fff;padding:.6rem 1.4rem;font-size:2.4rem}.grande h1{font-size:6rem}.grande p{font-size:2.9rem}
+.jornal h1{font-size:4.4rem}.jornal h1 b{display:block;font-size:2.4em;line-height:.95;color:var(--verm)}.jornal p{font-weight:700}.jornal small{font-size:1.6rem;opacity:.75}
+
+.ilhas{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.3rem;min-height:0;padding-top:.6rem}
+.ilha{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0;}
+.lugar{position:relative;margin-bottom:-.1rem}
+.bloco{position:relative;min-height:5.4rem;background:var(--cor);color:var(--ct,#fff);border:.4rem solid var(--tinta);border-radius:.8rem;display:flex;align-items:center;justify-content:center;gap:.8rem;padding:.3rem .8rem;font:800 2.6rem/1.02 var(--cond);font-stretch:condensed;text-align:center;text-wrap:balance}
+.bloco small{display:block;font-size:1.5rem;font-weight:600;line-height:1.1}.n4 .bloco{font-size:2.2rem}.n5 .bloco,.n6 .bloco{font-size:1.9rem}
+.num{background:var(--creme);color:var(--tinta);border-radius:1.6rem;padding:.35rem .8rem;font-size:2.3rem;line-height:1;white-space:nowrap}.num:empty{display:none}
+.c0{--cor:#23857a}.c1{--cor:#d2451e}.c2{--cor:#ffc93c;--ct:#15131c}.c3{--cor:#4c5fd5}.c4{--cor:#9c48b8}.c5{--cor:#2f8f4e}
+.certa .bloco{animation:pulsa .4s .3s 5 alternate;box-shadow:0 0 0 .6rem var(--ouro)}.certa .num{background:var(--ouro)}.certa .num::before{content:"✓ Certa "}@keyframes pulsa{to{transform:scale(1.05)}}
+.coluna{position:absolute;left:14%;right:14%;bottom:.5rem;height:calc(var(--p)*.8% + 1rem);background:var(--cor);border:.4rem solid var(--tinta);border-radius:.6rem .6rem 0 0;transform-origin:bottom;animation:sobe-col .9s calc(.3s + var(--i,0)*.4s) both cubic-bezier(.2,.9,.3,1)}.coluna b{position:absolute;bottom:100%;left:-2rem;right:-2rem;text-align:center;font:800 2.6rem/1.2 var(--cond);font-stretch:condensed;font-style:normal;color:#fff;text-shadow:0 .2rem 0 #15131c}@keyframes sobe-col{from{transform:scaleY(0)}}
+
+/* heróis */
+#gente{position:relative;z-index:2;pointer-events:none;overflow:clip}
+.h{position:absolute;left:0;top:0;width:12rem;transform-origin:0 0}
+.h{transition:transform 1s cubic-bezier(.4,0,.25,1)}.h .avatar{overflow:visible;background:none}.h canvas{display:block;width:100%;height:100%}
+.h .mic{display:none;position:absolute;width:25%;right:3%;bottom:36%}
+.h.anda{z-index:60!important}.h.com-mic .mic{display:block;animation:mic .3s both cubic-bezier(.3,1.6,.5,1)}@keyframes mic{from{transform:translateY(80%) scale(.4)}}
+/* o pulo usa top, e não transform: em camada própria, o Chrome às vezes perde a imagem do herói */
+.h .avatar{position:relative;top:0}.h.anda .avatar{animation:anda-palco .17s 6 alternate}.h.festa .avatar{animation:pula-palco .32s calc(var(--i)*45ms) 6 alternate}
+@keyframes anda-palco{to{top:-1.6rem}}@keyframes pula-palco{from{left:-.35rem}to{top:-1.2rem;left:.35rem}} /* a poltrona cobre 1.5rem do busto: pulo maior descola o herói do assento */
+.balao{position:absolute;z-index:70;max-width:26rem;background:#fff;color:#111;border:.25rem solid #111;border-radius:1.6rem;font:700 1.7rem/1.15 var(--cond);font-stretch:condensed;padding:.6rem 1.2rem;animation:mic .3s both}
+.balao::after{content:"";position:absolute;left:clamp(1.6rem,var(--ponta),calc(100% - 1.6rem));bottom:-.85rem;width:1.1rem;height:1.1rem;background:#fff;border:solid #111;border-width:0 .25rem .25rem 0;transform:translateX(-50%) rotate(45deg)}
+.salao .linha-titulo h1{background:var(--creme);color:var(--tinta);padding:.5rem 1.4rem}
+
+/* duração: discreta, no rodapé da entrada, para quem conduz */
+#duracao{display:flex;align-items:center;padding:0 1rem;color:var(--suave);font-size:1.45rem;font-weight:600}#duracao[hidden]{display:none}
+#duracao label{position:relative;height:100%;display:grid;place-items:center;padding:0 .35rem;cursor:pointer}#duracao input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#duracao label span{padding:.15rem .6rem;border-radius:.5rem}#duracao label:hover span{color:#fff}#duracao :checked+span{background:var(--placa2);color:#fff}#duracao :focus-visible+span{outline:.2rem solid var(--ouro)}#duracao>span{margin-left:.3rem}
+
+@media(max-aspect-ratio:1/1){:root{--arq:15rem}.palco{padding:1.2rem 1.2rem 0}.tv{margin:0;height:16rem}.tv.grande{margin:0 0 5rem;height:auto}.grande>div{padding:2rem}.grande h1{font-size:4.6rem}.jornal h1{font-size:3.6rem}.grande p{font-size:2.4rem}.tv p{font-size:1.7rem}.tv h1{font-size:3rem}.tv.veredito h1{font-size:2.6rem}.tv aside{width:11rem}
+.ilhas{gap:.6rem}.bloco{position:relative;min-height:7rem}.n2 .bloco{font-size:2.6rem}.n3 .bloco,.n4 .bloco{font-size:1.8rem;flex-direction:column;gap:.3rem}.n5 .bloco{font-size:1.5rem;flex-direction:column;gap:.3rem;padding:.3rem}.n5 .num{font-size:1.7rem}.bloco small{font-size:1.2rem}.n6{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}#info{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.h{transition-duration:.01s}.h .avatar,.bloco,.tv,.coluna,.quadro-cena,.camada,.peca>svg,.peca>svg *,.ar i,.facho,.op,.op *{animation:none!important}}
+
+/* duas opções: letra igual à do botão do celular */
+.letra{flex:none;width:4.2rem;height:4.2rem;display:grid;place-items:center;border-radius:50%;background:var(--creme);color:var(--tinta);border:.35rem solid var(--tinta);font:800 2.7rem/1 var(--cond);font-style:normal}
+.n2 .bloco{min-height:6.2rem;font-size:3.1rem;gap:1rem;padding:.3rem 1.2rem}.n2 .bloco span{flex:1}.n2 .num{font-size:3.2rem;min-width:5rem;text-align:center}.certa .num::before{font-size:.72em}.n5 .bloco{font-size:2.6rem}
+.tv.final{height:15.4rem}.final .grandao{animation:mic .5s 2.4s both cubic-bezier(.3,1.6,.5,1)}
+@media(max-aspect-ratio:1/1){.n2 .bloco{font-size:2.3rem;min-height:8rem;gap:.7rem}.n5 .bloco{font-size:1.9rem}.letra{width:3.4rem;height:3.4rem;font-size:2.1rem}}
+
+/* termômetro: a estimativa vai somando, à vista, do começo ao fim */
+#info:has(.termo){display:flex;align-items:center;gap:1.2rem}.termo{display:inline-flex;align-items:center;gap:.7rem}.termo i{position:relative;width:11rem;height:1.5rem;border:.2rem solid #fff3e0;border-radius:1rem;overflow:hidden}.termo i::after{content:"";position:absolute;inset:0;background:var(--ouro);transform-origin:0 50%;scale:calc(var(--v)/100) 1;transition:scale 1s}.termo b{font-size:2.2rem;color:#fff}
+/* entrada */
+[data-fase=lobby] :is(.entrar,.monitor){border-radius:.8rem}[data-fase=lobby] .entrar p{font-size:1.8rem}
+@media(max-aspect-ratio:1/1){.termo i{width:6rem}.n2 .num{font-size:2.5rem;min-width:3.6rem}.op.esq{width:11rem}.op.dir{width:8rem}}
+.aovivo{white-space:nowrap;flex:none}
+@media(max-aspect-ratio:1/1){.tv.final{height:19rem}.tv.final p{font-size:1.6rem;line-height:1.2}#info:has(.termo){gap:.7rem}.termo{font-size:1.2rem}}
+
+/* letra do telão: Rubik, larga e aberta, para ler do fundo da sala. O título começa grande e encaixar() reduz só se faltar espaço */
+.tv :is(h1,p),.bloco,.tv .selo{font-family:Rubik,var(--texto);font-stretch:normal}.tv h1{font-weight:700;font-size:5rem;line-height:1.1}.tv p{font-weight:500}.tv.veredito h1{font-size:3.4rem}.tv .selo{font-size:1.7rem}
+.bloco{font-weight:700}.n2 .bloco{font-size:3.3rem;line-height:1.08}.jornal h1{font-size:4rem}.grande h1{font-size:5.6rem}.tv:not(.grande,.final){height:14rem;margin:0 3rem}
+@media(max-aspect-ratio:1/1){.tv:not(.grande,.final){height:17rem;margin:0}.tv h1{font-size:3.9rem}.tv.veredito h1{font-size:2.7rem}.n2 .bloco{font-size:2.4rem}.n5 .bloco{font-size:1.6rem}.grande h1{font-size:4.2rem}.jornal h1{font-size:3.3rem}}
+/* a plataforma já nasce com altura para duas linhas: o selo "Certa" não empurra o texto para baixo das poltronas */
+.n2 .bloco{min-height:8.2rem}
+
+/* ---------- revisão de design ---------- */
+:root{--verm:#c22b17}.c0{--cor:#1d756b}.c1{--cor:#c43d19}
+/* quem anda passa por trás da placa: a resposta nunca é coberta */
+main{z-index:auto}.bloco{z-index:3}.h.anda canvas{border-radius:0 0 50% 50%/0 0 14% 14%}.h.anda .mic{display:none}
+.h .mic,.h.com-mic .mic{width:22%;right:-6.5%;bottom:31%}@keyframes pula-palco{from{left:-.3rem}to{top:-.7rem;left:.3rem}}
+/* painel pendurado na treliça */
+.trelica{height:1.7rem}.palco,.palco.cheio{position:relative;padding-top:2.5rem}.palco::before{content:"";position:absolute;top:1.5rem;left:16%;right:16%;height:1.2rem;border:solid var(--tinta);border-width:0 .5rem}main:has(.salao){padding-top:2.4rem}
+.refletor{position:absolute;top:1.4rem;width:3.2rem}.refletor.a{left:1rem}.refletor.b{right:1rem}.facho.a{left:-8.4rem;top:4rem;rotate:calc(var(--alvo,0)*-9deg - 24deg)}.facho.b{right:-8.4rem;top:4rem;rotate:calc(var(--alvo,0)*-9deg + 24deg)}
+.op.esq{width:12.4rem;left:0}
+/* palco do meio: a peça que conta a história, apoiada num praticável entre os dois lados */
+@media(min-aspect-ratio:1/1){body:is([data-fase=abertura],[data-fase=pergunta],[data-fase=resultado],[data-fase=compromisso]){& .centro{--l:var(--lc)!important;bottom:8.6rem;z-index:1}& .centro::after{content:"";position:absolute;z-index:-1;top:calc(100% - 1.1rem);left:50%;width:12.6rem;height:10rem;translate:-50% 0;background:linear-gradient(#e9b872 0 .9rem,#a8683c .9rem);border:.3rem solid var(--tinta);border-radius:.5rem}& .centro .chaozinho{display:none}& .parede{display:none}& .perto .centro{filter:none}}
+.palco.cheio:has(.jornal) .tv.grande{margin:0 33rem 4.6rem 4rem}.jornal h1{font-size:3.7rem}}
+@media(max-aspect-ratio:1/1){.bancada,.refletor,.facho{display:none}}
+/* resultado: a explicação se lê do fundo, e a certa não encolhe */
+.tv.veredito p{font-size:2.3rem;line-height:1.2}.n2 .certa .bloco{font-size:3.3rem}.n2 .certa .num{font-size:3.2rem}.certa .num::before{content:none}
+.certa .bloco::before{content:"✓ Certa";position:absolute;left:50%;top:0;translate:-50% -62%;background:var(--ouro);color:var(--tinta);border:.35rem solid var(--tinta);border-radius:2rem;padding:.35rem 1.6rem;font-size:2.2rem;line-height:1}.ilhas:has(.certa) .ilha:not(.certa) .bloco{filter:saturate(.55)}
+.num,.letra,.termo b,.grandao,#relogio-grande #tempo,.tv aside p,.coluna b{font-family:Rubik;font-stretch:normal}.num{font-weight:700}.tv aside p{font-size:1.45rem;font-weight:500}
+.coluna{bottom:-.4rem;height:calc(var(--p)*.86% + 1rem)}
+.balao{font-size:2rem}.controles #avancar{background:var(--placa2);color:#fff}.controles #avancar:hover{background:#277a99}.mesas.com-nomes em{font-size:1.45rem}
+@media(max-aspect-ratio:1/1){.op.esq{width:11rem;left:0}.jornal h1{font-size:4.6rem}.grande p{font-size:3.2rem}.jornal small{font-size:1.9rem}.grande h1{font-size:5rem}.tv.veredito p{font-size:1.9rem}.n2 .certa .bloco{font-size:2.4rem}.n2 .certa .num{font-size:2.5rem}.certa .bloco::before{font-size:1.8rem}}
+.tv.final p{font-size:1.9rem}.tv.final aside p{font-size:1.5rem}.mesas.com-nomes em{font-size:1.3rem;line-height:1.05}
+@media(max-aspect-ratio:1/1){.telao>.topo .tit{font-size:2.3rem;padding-left:1rem}#info{padding:0 1rem;font-size:1.25rem}#info:has(.termo){gap:.5rem}.termo{gap:.4rem;font-size:1.1rem}.termo i{width:4.5rem}.termo b{font-size:1.8rem}}

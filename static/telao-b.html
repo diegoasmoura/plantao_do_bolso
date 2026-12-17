@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Telão: Sobreviva ao Mercado</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/telao-b.css"></head>
+<body data-fase="">
+<header class="topo"><span class="tit" data-cabe>Sobreviva <small>ao</small> Mercado</span><span id="tempo" hidden></span><b id="info"></b>
+<span class="vida esq" aria-hidden="true"><i id="vidaE"></i></span><span class="vida dir" aria-hidden="true"><i id="vidaD"></i></span></header>
+<main id="app"></main>
+<footer class="pe"><button class="botao claro" id="reiniciar" hidden>Reiniciar</button>
+<button class="botao claro" id="auto" hidden></button><button class="botao" id="avancar" hidden></button></footer>
+<div id="msg" role="status"></div>
+<div class="aviso" role="status">Reconectando...</div>
+<script src="/static/comum.js"></script><script>
+let e = null, url = '', herois = [], liberado = 0;
+const elenco = fetch('/herois').then(r => r.json()).then(l => { herois = l; });
+const chave = new URLSearchParams(location.search).get('chave') || '';
+const con = conectar(() => '/ws/telao?chave=' + encodeURIComponent(chave), async m => {
+  await elenco;
+  if (m.tipo === 'erro') { $('#msg').textContent = m.texto; return; }
+  const mudou = !e || e.fase !== m.fase || e.rodada !== m.rodada;
+  if (mudou) liberado = performance.now() + 800;
+  e = m; marcarTempo(m); $('#msg').textContent = '';
+  if (mudou) {
+    document.body.dataset.fase = m.fase;
+    $('#app').innerHTML = telas[m.fase]();
+    document.querySelectorAll('[data-cabe]').forEach(caber);
+  }
+  if (m.fase === 'lobby') atualizarLobby(mudou);
+  $('#info').textContent = m.fase === 'lobby' ? `${m.total} de ${m.maximo} na sala · ${m.jogadores.length} já escolheram`
+    : m.fase === 'decisao' ? `${m.confirmados} de ${m.online} já investiram`
+    : m.fase === 'final' ? 'Fim de jogo' : `Rodada ${m.rodada} de ${m.rodadas}`;
+  // As barras de vida do topo: sala enchendo, turma investindo ou rodadas jogadas.
+  const feito = m.fase === 'lobby' ? m.total / m.maximo : m.fase === 'decisao' ? m.confirmados / (m.online || 1)
+    : m.rodada / m.rodadas;
+  document.body.style.setProperty('--n', m.rodadas);
+  $('#vidaE').style.width = $('#vidaD').style.width = feito * 100 + '%';
+  $('#auto').textContent = m.automatico ? 'Pausar avanço' : 'Avanço automático';
+  $('#avancar').textContent = {lobby:'Começar', decisao:'Fechar mercado'}[m.fase] || 'Avançar';
+  $('#avancar').hidden = $('#auto').hidden = m.fase === 'final';
+  $('#reiniciar').hidden = m.fase === 'lobby';
+});
+fetch('/endereco').then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; mostrarUrl(); });
+// Trava curta: um clique duplo não pode pular a tela que acabou de abrir.
+$('#avancar').onclick = () => {
+  if (performance.now() < liberado) return;
+  liberado = performance.now() + 800; con.enviar({acao:'avancar', fase:e.fase});
+};
+$('#auto').onclick = () => con.enviar({acao:'automatico'});
+$('#reiniciar').onclick = () => confirm('Voltar ao início e zerar a partida?') && con.enviar({acao:'reiniciar'});
+addEventListener('resize', () => document.querySelectorAll('[data-cabe]').forEach(caber));
+
+// Diminui a letra até o texto caber na própria caixa.
+function caber(el) {
+  el.style.fontSize = el.style.maxHeight = '';
+  const c = getComputedStyle(el), alto = parseFloat(c.maxHeight) || Infinity;
+  let t = parseFloat(c.fontSize);
+  el.style.maxHeight = 'none';
+  while (t > 12 && (el.scrollWidth > el.clientWidth + 1 || el.offsetHeight > alto + 1)) el.style.fontSize = (t *= .96) + 'px';
+}
+function mostrarUrl() { const x = $('#url'); if (x) { x.textContent = url; caber(x); } }
+
+/* ---------- lobby ---------- */
+let vagas = new Map(), destaque = null, trocaEm = 0, pedido = 0, espera = null;
+// Poucos heróis: cartões grandes com nome. Muitos: retratos menores, e o nome aparece no palco.
+function arrumarGrade() {
+  const g = $('.grade'), n = vagas.size;
+  const [modo, c, l] = n <= 12 ? ['cartao', 3, n <= 9 ? 3 : 4] : n <= 24 ? ['linha', 3, Math.ceil(n / 3)]
+    : n <= 35 ? ['compacto', 5, Math.ceil(n / 5)] : ['mini', 8, Math.ceil(n / 8)];
+  g.className = 'grade ' + modo; g.style.setProperty('--c', c); g.style.setProperty('--l', l);
+  if (modo !== 'mini') g.querySelectorAll('[data-cabe]').forEach(caber);
+  const livres = [...g.querySelectorAll('.vago')], faltam = c * l - n;
+  livres.slice(Math.max(0, faltam)).forEach(v => v.remove());
+  for (let i = livres.length; i < faltam; i++) g.insertAdjacentHTML('beforeend', `<div class="vaga vago">${avatar(herois[(i * 7 + 9) % herois.length])}</div>`);
+}
+// Só mexe na vaga que mudou; a animação toca apenas em quem acabou de entrar.
+function atualizarLobby(primeira) {
+  const porHeroi = new Map(e.jogadores.map(p => [p.heroi, p])), g = $('.grade'); let ultimo = null, mexeu = primeira;
+  vagas.forEach((b, i) => { if (!porHeroi.has(i)) { b.remove(); vagas.delete(i); mexeu = true; } });
+  porHeroi.forEach((p, i) => {
+    if (!vagas.has(i)) {
+      const b = document.createElement('button'); b.className = 'vaga' + (primeira ? '' : ' novo');
+      b.title = `${p.nome} (clique para remover)`; b.onclick = () => remover(i);
+      b.innerHTML = `${avatar(p)}<span><b data-cabe>${p.nome}</b></span>`;
+      g.insertBefore(b, g.querySelector('.vago')); vagas.set(i, b); ultimo = i; mexeu = true;
+    }
+    vagas.get(i).classList.toggle('fora', !p.online);
+  });
+  if (mexeu) arrumarGrade();
+  if (ultimo != null) chamar(ultimo, !primeira);
+  else if (destaque != null && !porHeroi.has(destaque)) chamar(e.jogadores.at(-1)?.heroi ?? null);
+}
+// Numa enxurrada de entradas, cada herói fica ao menos 1 s no palco e vale o mais recente.
+function chamar(i, novo) {
+  clearTimeout(espera);
+  espera = setTimeout(() => mostrar(i, novo), Math.max(0, trocaEm + 1000 - performance.now()));
+}
+async function mostrar(i, novo) {
+  const meu = ++pedido; trocaEm = performance.now();
+  if (i != null) { const im = new Image(); im.src = `/static/herois/${i}-base.webp`; await im.decode().catch(() => {}); }
+  if (meu !== pedido || e.fase !== 'lobby' || (i != null && !vagas.has(i))) return;
+  destaque = i;
+  $('.palco').innerHTML = palco(i, novo); caber($('.palco h2'));
+  $('.mira')?.classList.remove('mira');
+  vagas.get(i)?.classList.add('mira');
+}
+// Sem novidade na porta, os heróis da sala se revezam no palco.
+setInterval(() => {
+  if (e?.fase !== 'lobby' || e.jogadores.length < 2 || performance.now() - trocaEm < (vagas.size > 35 ? 3000 : 7000)) return;
+  const l = e.jogadores.map(p => p.heroi);
+  mostrar(l[(l.indexOf(destaque) + 1) % l.length], false);
+}, 500);
+function palco(i, novo) {
+  if (i == null) return `<div class="figura sombra">${avatar(herois[9])}</div><div class="ficha"><span class="selo">Aguardando desafiantes</span>
+    <h2 data-cabe>Quem será o primeiro?</h2><p>A vaga está aberta.</p></div>`;
+  const h = herois[i];
+  return `<div class="figura entra">${avatar(h, {vivo:true})}</div><div class="ficha entra"><span class="selo">${novo ? 'Novo desafiante' : 'Na arena'}</span>
+    <h2 data-cabe>${h.nome}</h2><p>${h.frase}</p></div>`;
+}
+function remover(i) { if (confirm(`Remover ${herois[i].nome}?`)) con.enviar({acao:'remover', heroi:i}); }
+
+/* ---------- os cinco investimentos como lutadores ---------- */
+const CORPOS = {
+  rf: '<path d="M60 7C75 17 91 21 107 20c3 43-9 75-47 94C23 95 11 63 14 21c16 1 31-4 46-14Z"/><path class="luz" d="M24 31c9 0 17-2 24-5"/>',
+  acoes: '<path class="fogo" d="M44 88c2 13 8 20 16 29 8-9 15-17 16-29Z"/><path d="M35 58 12 92l26-3ZM85 58l23 34-26-3Z"/><path d="M60 4c26 21 31 50 25 87H35C29 54 35 25 60 4Z"/><path class="luz" d="M45 34c2-6 5-10 9-14"/>',
+  fiis: '<path d="M21 113 23 27 60 7l38 19 1 87Z"/><path class="vidro" d="M32 90h13v11H32ZM76 90h13v11H76ZM53 89h14v24H53Z"/><path class="luz" d="m32 32 18-10"/>',
+  dolar: '<path d="M5 29c19-8 36-7 55 0s37 7 55-1l-1 64c-19 8-36 7-54 0s-37-7-54 1Z"/><path class="luz" d="M14 36c10-4 20-5 30-3"/><text x="15" y="87">$</text><text x="93" y="84">$</text>',
+  cripto: '<path d="M61 8c33 0 52 24 51 53-1 31-22 51-52 51S8 90 9 59C10 29 31 8 61 8Z"/><path class="aro" d="M60 18c27 0 42 18 42 42 0 26-17 42-42 42S18 85 18 60c0-25 17-42 42-42Z"/>',
+  parado: '<path d="M43 30C10 55 5 112 60 112s50-57 17-82Z"/><path d="M42 30c-3-7-7-12-9-19 9 5 14-3 27-2s17 6 27 1c-3 8-6 13-10 20-12 4-23 4-35 0Z"/><text x="94" y="30">z</text><text x="104" y="16" font-size="15">z</text>',
+};
+const OLHOS = {
+  base: '<path class="olho" d="M34 57c6-6 15-5 19 1-5 6-14 6-19-1ZM67 58c5-6 14-6 19-1-5 7-14 7-19 1Z"/><path class="pupila" d="M45 57v2M76 57v2"/><path class="traco" d="M50 78c7 4 14 3 20-1"/>',
+  bate: '<path class="olho" d="M34 54c7 0 14 2 19 7-7 4-15 1-19-7ZM67 61c5-5 12-7 19-7-4 8-12 11-19 7Z"/><path class="boca" d="M43 74c12 4 23 4 34 0-2 15-30 16-34 0Z"/>',
+  apanha: '<path class="xis" d="m37 52 12 12M49 52 37 64M71 52l12 12M83 52 71 64"/><path class="traco" d="M47 83c5-7 9 1 13-4s8 2 13 3"/><path class="curativo" d="m72 31 18 9-4 8-18-9Z"/>',
+  dorme: '<path class="xis" d="M37 57c4 5 10 5 14 0M69 57c4 5 10 5 14 0"/><path class="traco" d="M55 80c3-3 7-3 10 0"/>',
+};
+function lutador(a, humor = 'base') {
+  if (!CORPOS[a.id]) return `<span class="lut emoji">${a.icone}</span>`;
+  return `<svg class="lut ${humor}" viewBox="-4 -2 128 124" style="--cor:${a.cor}" aria-hidden="true">${CORPOS[a.id]}<path class="masc" d="M26 50c11-8 24-5 34 0 11-5 24-8 35 0 0 12-6 20-16 20-9 0-13-5-19-7-6 2-10 7-18 7-11 0-17-8-16-20Z"/>${OLHOS[humor]}</svg>`;
+}
+
+/* ---------- telas ---------- */
+const muda = p => { const d = p.anterior ? p.anterior - p.posicao : 0;
+  return d ? `<small class="${sinal(d)}">${d > 0 ? '▲ subiu' : '▼ caiu'} ${Math.abs(d)}</small>` : ''; };
+const telas = {
+  lobby: () => {
+    vagas = new Map(); destaque = null; trocaEm = 0;
+    setTimeout(mostrarUrl);
+    return `<section class="lobby"><div class="palco">${palco(null)}</div>
+      <div class="grade"></div>
+      <div class="entrar"><h1 data-cabe>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=b" alt="QR code para entrar"><p>ou digite no navegador</p><p id="url" data-cabe></p></div></section>`;
+  },
+  decisao: () => `<section class="decisao"><div class="round"><span data-cabe>Rodada</span><b>${e.rodada}</b><small>de ${e.rodadas}</small></div>
+    <div class="noticia"><h1 data-cabe>${e.manchete}</h1><p data-cabe>${e.pista}</p></div>
+    <h2 data-cabe>Onde você põe seu dinheiro? <em>Decida no celular.</em></h2>
+    <div class="cartaz">${e.ativos.map(a => `<div><figure>${lutador(a)}</figure><b data-cabe>${a.nome}</b></div>`).join('')}</div></section>`,
+  turma: () => {
+    const l = [...e.ativos, {id:'parado', nome:'Sem investir', icone:'😴', cor:'#9fb3b8'}], max = Math.max(...l.map(a => e.divisao[a.id]), 1);
+    return `<section class="turma"><h1>Onde a turma colocou o dinheiro</h1><div class="colunas">${l.map((a, i) => { const v = e.divisao[a.id];
+      return `<div class="coluna ${v === max ? 'lider' : ''}" style="--v:${v / max};--i:${i}"><div class="poste"><i></i><div class="em">${lutador(a, a.id === 'parado' ? 'dorme' : 'base')}<b>${Math.round(v)}%</b></div></div><span data-cabe>${a.nome}</span></div>`; }).join('')}</div></section>`;
+  },
+  revelacao: () => {
+    const v = Object.values(e.retornos), lo = Math.min(0, ...v), hi = Math.max(0, ...v), t = hi - lo || 1, z = -lo / t * 100;
+    const l = [...e.ativos].sort((a, b) => e.retornos[b.id] - e.retornos[a.id]);
+    return `<section class="revela"><div class="lutas" style="--z:${z}%">${l.map((a, i) => { const r = e.retornos[a.id], w = Math.abs(r) / t * 100;
+      const fez = r === hi && r > 0 ? 'Subiu mais' : r === lo && r < 0 ? 'Apanhou mais' : r < 0 ? 'Apanhou' : 'Subiu';
+      return `<div class="luta ${sinal(r)}" style="--i:${l.length - 1 - i}"><figure>${lutador(a, r < 0 ? 'apanha' : 'bate')}</figure><div class="quem"><b data-cabe>${a.nome}</b><span>${fez}</span></div>
+        <div class="trilho"><i style="left:${r < 0 ? z - w : z}%;width:${w}%"></i></div><div class="valor"><strong>${r < 0 ? '▼' : '▲'} ${pct(r)}</strong><span data-cabe>R$ 100 viraram ${reais(100 + r)}</span></div></div>`; }).join('')}</div>
+      <aside><div class="quando"><p>Isso aconteceu em</p><b>${e.ano}</b></div>
+      ${e.imprevisto ? `<div class="imprevisto"><span class="selo">Imprevisto</span><h2>${e.imprevisto.icone} ${e.imprevisto.titulo}</h2><p>Todos pagam <b>${reais(e.imprevisto.valor)}</b>. Quem não tinha reserva paga 20% a mais sobre o que faltou.</p></div>` : ''}
+      <div class="licao"><h2>Lição</h2><p data-cabe>${e.licao}</p></div></aside></section>`;
+  },
+  ranking: () => {
+    // Empatados dividem posição, altura do degrau e cor.
+    const [um, dois, tres] = e.ranking, resto = e.ranking.slice(3);
+    const lugar = (p, vez) => { if (!p) return ''; const falta = um.patrimonio - p.patrimonio;
+      return `<div class="lugar l${Math.min(p.posicao ?? 3, 3)}" style="--vez:${vez}">${avatar(p, {vivo:true, humor: p.posicao === 1 ? 'vitoria' : p.anterior && p.anterior < p.posicao ? 'derrota' : ''})}
+      <div class="degrau"><em>${p.posicao ?? '–'}${p.posicao ? 'º' : ''}</em><b data-cabe>${p.nome}</b><strong data-cabe>${reais(p.patrimonio)}</strong>${p.posicao !== 1 && falta > 0 ? `<span data-cabe>Faltam ${reais(Math.ceil(falta))} para o 1º</span>` : ''}${muda(p)}</div></div>`; };
+    return `<section class="rank ${resto.length ? '' : 'curto'}"><div class="podio">${lugar(dois, 1)}${lugar(um, 2)}${lugar(tres, 0)}</div>
+      ${resto.length ? `<ol class="tabela">${resto.map((p, i) => `<li style="--i:${i}"><em>${p.posicao ?? '–'}${p.posicao ? 'º' : ''}</em>${avatar(p)}<b>${p.nome}</b><strong>${reais(p.patrimonio)}${muda(p)}</strong></li>`).join('')}</ol>` : ''}
+      ${e.total > 10 ? '<p class="fora10">Fora do top 10? Sua posição está no celular</p>' : ''}</section>`;
+  },
+  final: () => {
+    const [campeao, ...premios] = e.premios; if (!campeao) return '<section class="final"></section>';
+    const j = campeao.jogador, topo = e.ranking.filter(p => p.posicao === 1), empate = topo.length > 1;
+    const palcoFinal = empate ? topo.slice(0, 3) : [j], vices = e.ranking.slice(palcoFinal.length, palcoFinal.length + 2);
+    // O telão só recebe os dez primeiros: com dez empatados pode haver mais.
+    const quantos = topo.length === 10 && e.total > 10 ? 'Dez heróis ou mais dividem' : `${topo.length} heróis dividem`;
+    return `<section class="final"><div class="campeao">${empate
+        ? `<div class="empatados">${palcoFinal.map(p => `<div>${avatar(p, {vivo:true, humor:'vitoria'})}<b data-cabe>${p.nome}</b></div>`).join('')}</div>`
+        : `<div class="figura">${avatar(j, {vivo:true, humor:'vitoria'})}</div>`}</div>
+      <div class="triunfo"><span class="selo">Vitória! ${campeao.titulo}</span><h1 data-cabe class="${empate ? '' : 'nome'}">${empate ? 'Empate!' : j.nome}</h1>
+      <div class="placar"><strong>${reais(e.ranking[0].patrimonio)}</strong>${empate ? `<p>${quantos} o 1º lugar</p>` : `<q>${herois[j.heroi].frase}</q>`}</div>
+      <div class="vices">${vices.map(p => `<div><em>${p.posicao ?? '–'}º</em>${avatar(p)}<p><b data-cabe>${p.nome}</b>${reais(p.patrimonio)}</p></div>`).join('')}</div>
+      <div class="premios">${premios.map((p, i) => `<div class="premio" style="--i:${i}">${avatar(p.jogador, {vivo:true, humor: p.titulo === 'Mão de alface' ? 'derrota' : 'vitoria'})}<div><h2 data-cabe>${p.titulo}</h2><b data-cabe>${p.jogador.nome}</b></div><p data-cabe>${p.motivo}</p></div>`).join('')}</div></div></section>`;
+  },
+};
+</script></body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>De Olho no Bolso</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/estilo.css"><link rel="stylesheet" href="/static/celular-b.css"><link rel="stylesheet" href="/static/plantao-celular.css"><link rel="stylesheet" href="/static/cena.css"><link rel="stylesheet" href="/static/deolho-cena.css"><link rel="stylesheet" href="/static/cenario.css"><link rel="stylesheet" href="/static/fundo-celular.css"><link rel="stylesheet" href="/static/deolho-celular.css"></head>
+<body><div id="fundo" aria-hidden="true"></div><div class="cel" id="app"></div><div class="aviso" role="status">Reconectando...</div>
+<script src="/static/comum.js"></script><script src="/static/pecas.js"></script><script>
+const tema = 'p', textos = {rotulo:'Escolha seu herói', escolher:'Entrar ao vivo'};
+const canal = {ws:'/ws/deolho/jogador', token:'token'};
+const meses = n => `${n} ${n === 1 ? 'mês' : 'meses'}`;
+const topo = () => `<header class="quadro">${avatar(e.eu)}<div><b>${e.eu.nome}</b><small>${meses(e.eu.meses)} · Código ${meuCodigo}</small></div><span id="tempo" hidden></span></header>`;
+const meio = h => topo() + `<div class="centro">${h}</div>`;
+const cartao = h => `<div class="quadro cartao larga">${h}</div>`;
+const eu = humor => avatar(e.eu, {vivo:true, humor});
+const opcao = (texto, v) => `<button class="op" aria-pressed="${e.eu.resposta === v}" ${e.eu.confirmou ? 'disabled' : ''} onclick="responder(${v})">${texto}</button>`;
+const pergunta = (tipo, classe = '') => topo() + `<div class="quadro questao"><span>${tipo}</span><h2>${e.texto}</h2></div><div class="ops ${classe}">${e.opcoes.map(opcao).join('')}</div>${confirmacao()}`;
+
+/* A conta da reserva: feita aqui mesmo. Nenhum valor é enviado nem guardado. */
+const guardado = {tem:'', gasta:''};
+const numero = t => Number(String(t).replace(/\D/g, '')) || 0;
+const campo = (id, rotulo) => `<label for="${id}">${rotulo}</label><div class="valor"><span>R$</span><input id="${id}" inputmode="numeric" autocomplete="off" maxlength="11" value="${guardado[id]}" oninput="calcular(this)"></div>`;
+const conta = () => `<div class="quadro cartao larga conta-reserva" id="conta"><h2>Quanto tempo eu aguento?</h2>${campo('tem', 'Quanto você tem guardado?')}${campo('gasta', 'Quanto você gasta por mês?')}<div id="saida" role="status">${resultado()}</div>
+  <p class="sigilo">Os valores ficam só nesta tela e somem quando você fecha a página.</p></div>`;
+function resultado() {
+  const tem = numero(guardado.tem), gasta = numero(guardado.gasta);
+  if (guardado.tem === '' || !gasta) return '<p>Vale estimar. Depois você confere com calma.</p>';
+  const m = tem / gasta, dias = Math.round(m * 30);
+  const texto = m < 1 ? `${dias} ${dias === 1 ? 'dia' : 'dias'}` : m >= 120 ? 'mais de 10 anos' : `${m.toLocaleString('pt-BR', {maximumFractionDigits:1})} ${m < 2 ? 'mês' : 'meses'}`;
+  return `<p>Sem outra renda, sua reserva dura cerca de</p><b>${texto}</b>${e.eu.palpite ? `<p>Antes, você tinha respondido: <strong>${e.eu.palpite}</strong></p>` : ''}`;
+}
+function calcular(campo) {
+  const n = campo.value.replace(/\D/g, '').slice(0, 9);
+  campo.value = guardado[campo.id] = n && Number(n).toLocaleString('pt-BR'); $('#saida').innerHTML = resultado();
+}
+const raiox = () => { const r = e.eu.raiox;
+  return r ? cartao(`<p>Seu raio-x</p><h1>${r.nome}</h1><p>Você conhece <b>${r.sabe} de ${r.de}</b> pontos do seu dinheiro.</p>`) + `<div class="passo"><b>Seu próximo passo</b><p>${r.passo}</p></div>`
+    : cartao('<h1>Raio-x em apuração</h1><p>Você respondeu poucas perguntas para formar um raio-x. Faça a conta da reserva: ela já ajuda muito.</p>'); };
+const posicao = () => e.eu.posicao ? `<p>Você está em <b>${e.eu.posicao}º lugar</b>, com ${meses(e.eu.meses)} de fôlego.</p>` : '<p>Cada desafio certo vale 1 mês de fôlego.</p>';
+
+const telas = {
+  espelho_r: () => cartao(`<p>${e.eu.resposta == null ? 'Você não respondeu esta.' : `Você disse: <b>${e.opcoes[e.eu.resposta]}</b>`}</p><p>Só você vê isto. Olhe para o telão.</p>`),
+  desafio_r: () => { const r = e.eu.resposta, certo = r === e.certa;
+    return `${eu(r == null ? '' : certo ? 'vitoria' : 'derrota')}${cartao(`<h1>${r == null ? 'O tempo acabou' : certo ? 'Mais 1 mês!' : 'Essa escapou'}</h1><p>Resposta: <b>${e.opcoes[e.certa]}</b></p><p>${e.explicacao}</p>`)}`; },
+  parcial: () => `${eu('')}${cartao(`<h1>Meio do caminho</h1>${posicao()}`)}`,
+  raiox: () => raiox() + '<p class="so-voce">Só você vê esta tela.</p>',
+  podio: () => cartao(`<h1>${e.eu.posicao === 1 ? 'Você liderou a reportagem!' : 'Fim da reportagem'}</h1>${posicao()}`) + raiox() + conta(),
+};
+function desenhar() {
+  const f = e.fase;
+  const id = e.cena || {lobby:'entrada', parcial:'investigacao', conta:'caderno', raiox:'cofre', podio:'festa'}[f] || 'praca', fundo = $('#fundo');
+  if (fundo.dataset.cena !== id) { const [tipo, cor, chao] = CENAS[id]; fundo.dataset.cena = id; fundo.style.cssText = `--cor:${cor};--chao:${chao}`; fundo.innerHTML = `<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" class="base">${FUNDO[tipo]}</svg>`; }
+  if ((f === 'conta' || f === 'podio') && $('#app').dataset.tela === f) return; // não apaga o que a pessoa está digitando
+  $('#app').dataset.tela = f;
+  if (f === 'lobby') $('#app').innerHTML = e.eu.heroi == null || trocando ? selecao() : `<div class="centro">${eu('vitoria')}<h1>${e.eu.nome}</h1><p class="fala">“${herois[e.eu.heroi].frase}”</p>
+    <p>Você está na equipe. Olhe para o telão!</p><button class="botao claro" onclick="trocando=true;cursor=null;desenhar()">Trocar de herói</button>${codigoDeVolta()}</div>`;
+  else if (f === 'abertura') $('#app').innerHTML = pergunta('Seu herói anda para o lado que você escolher', 'lados');
+  else if (f === 'espelho') $('#app').innerHTML = pergunta('Sobre você: resposta secreta');
+  else if (f === 'desafio') $('#app').innerHTML = pergunta('Desafio: vale 1 mês de fôlego', 'duas');
+  else $('#app').innerHTML = meio(f === 'conta' ? conta() : telas[f]());
+}
+</script><script src="/static/elenco.js"></script></body></html>

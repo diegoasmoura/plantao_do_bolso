@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Telão: De Olho no Bolso</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/telao-a.css"><link rel="stylesheet" href="/static/plantao-telao.css"><link rel="stylesheet" href="/static/cena.css"><link rel="stylesheet" href="/static/racha.css"><link rel="stylesheet" href="/static/cenario.css"><link rel="stylesheet" href="/static/abertura.css"><link rel="stylesheet" href="/static/deolho-cena.css"><link rel="stylesheet" href="/static/deolho-telao.css"></head>
+<body><div class="telao">
+<header class="topo"><span class="aovivo"><i></i>Ao vivo</span><span class="tit">De Olho no Bolso</span>
+<b id="info"></b><span id="vaga-tempo"><span id="tempo" role="timer" hidden></span></span></header>
+<div id="cenario" aria-hidden="true"><div id="cena"></div></div><main id="app"></main>
+<footer class="pe"><span class="selo">Giro do elenco</span><div class="letreiro" aria-hidden="true"><div id="fita"></div></div>
+<div class="controles"><button id="rever" onclick="tocarVinheta()">Abertura</button><button id="reiniciar">Reiniciar</button><button id="auto"></button><button id="avancar"></button></div></footer>
+<div id="msg" role="status"></div></div>
+<div class="aviso" role="status"><b>Perdemos o sinal.</b> Reconectando...</div>
+<script src="/static/comum.js"></script><script src="/static/baloes.js"></script><script>
+const programa = {
+  vinheta: {titulo:['De Olho', 'no Bolso'], saldo:['3', '2', '1'], rotulo:'No ar em', rodape:'Ao vivo, até achar o dinheiro', tomadas:[
+    {cena:'lanchonete', texto:'R$ 50 sumiram!', voam:['nota'], modo:'foge', dura:2.3},
+    {cena:'investigacao', texto:'Ninguém viu nada.', surge:'lupa', dura:2.2},
+    {cena:'esquina', texto:'Pega!', voam:['nota'], modo:'foge', correm:[9, 21, 12], dura:2.3}]},
+  ws:'/ws/deolho/telao', fim:'podio', responderam:'já responderam', turma:true, baloes:BALOES,
+  foraDaTurma: m => m.fase === 'podio' ? m.ranking.slice(0, 3).map(r => r.heroi) : [],
+  semBalao: m => m.fase === 'espelho_r' && m.numero > 4, // oficina e trabalho: o resultado pode ser pesado para alguém
+  botoes:{lobby:'Começar', abertura:'Encerrar respostas', espelho:'Encerrar respostas', desafio:'Encerrar respostas'},
+  info: m => m.local ? `${m.assunto} · reportagem ${m.numero} de ${m.lugares}` : '',
+  notas:["Nota de R$ 50 sai de casa e não dá notícias", "Moeda perdida no sofá completa três anos e ganha bolo", "Pote de sorvete abre investigação interna: era feijão", "Carrinho de mercado com roda torta escolhe o próprio caminho", "Sacola de sacolas pede aumento de espaço", "Controle remoto é encontrado. Estava na geladeira", "Guarda-chuva barato resiste bravamente por quase uma quadra", "Cabo que serve em tudo não serve em nada, dizem peritos", "Promoção termina hoje pela quarta semana seguida", "Repórter Nestor procura caneta. Está na orelha"]};
+
+const meses = n => `${n} ${n === 1 ? 'mês' : 'meses'}`;
+const link = () => `<div class="link"><span>${e.fase.startsWith('desafio') ? 'Enquanto isso...' : e.local}</span></div>`;
+const pergunta = (selo, ajuda) => `<div class="externa ${e.fase} n${e.opcoes.length}"><div class="ceu">${link()}${e.entrada ? `<p class="reporter"><b>Nestor Trocado</b>“${e.entrada}”</p>` : ''}
+    <aside><div id="relogio-grande"></div><p id="confirmados"></p><div class="medidor"><i id="medidor"></i></div></aside></div>
+  <div class="chao" data-turma="15"></div>
+  <section class="manchete"><span class="selo">${selo}</span><h1>${e.texto}</h1></section>
+  <section class="opcoes"><h2>${ajuda}</h2><div>${e.opcoes.map(o => `<span>${o}</span>`).join('')}</div></section></div>`;
+const discreto = () => `<p class="discreto">Com menos de ${e.minimo} respostas, os números ficam fora do ar para proteger a fonte.</p>`;
+const rodape = '<div class="rodape" data-turma="13"></div>', coletiva = '<div class="coletiva" data-turma="12"></div>';
+const chamada = (selo, titulo, texto) => `<div class="chamada"><span class="selo">${selo}</span><h1>${titulo}</h1><p>${texto}</p>${rodape}</div>`;
+const barras = certa => { const fs = e.resultado.fatias; if (!fs) return discreto();
+  const max = Math.max(...fs.map(f => f.pct), 1), forte = i => certa == null ? fs[i].pct === max : i === certa;
+  return `<div class="barras">${e.opcoes.map((o, i) => `<div class="${forte(i) ? 'lider' : ''}" style="--p:${fs[i].pct / 100};--i:${i}"><span>${o}</span><i><u></u></i><b>${fs[i].texto}</b></div>`).join('')}</div>`; };
+const degrau = (r, ordem) => `<div class="degrau d${ordem}">${avatar(r, {vivo:true, humor: ordem === 1 ? 'vitoria' : ''})}<div><b>${r.posicao}º</b><h2>${r.nome}</h2><p>${meses(r.meses)} de fôlego</p></div></div>`;
+
+const cenas = {
+  lobby: () => `<div class="lobby"><section class="entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=d" alt="QR code para entrar">
+      <p>ou entre em</p><p id="url"></p><div class="senha"><span>Senha da sala</span><b id="senha"></b></div></section>
+    <section class="estudio"><div id="destaque"></div>
+      <div class="linha-titulo"><h2>Equipe de reportagem</h2><span id="escolhendo"></span></div><div class="parede"></div></section></div>`,
+  abertura: () => racha('O caso dos R$ 50', e.texto, 'Escolha um lado no celular: seu herói vai para lá.'),
+  espelho: () => pergunta('Sobre você', 'Sem certo ou errado. A resposta é secreta.'),
+  espelho_r: () => `<div class="materia"><section class="noticia">${link()}${barras()}<h1>${e.resultado.manchete}</h1><p class="recado">${e.texto}</p></section>${coletiva}</div>`,
+  desafio: () => pergunta('Desafio: vale 1 mês', 'Responda no celular.'),
+  desafio_r: () => `<div class="materia certa"><section class="noticia">${link()}${e.resultado.fatias ? barras(e.certa) : discreto()}
+    <h1>Resposta: ${e.opcoes[e.certa]}</h1><p class="manchetinha">${e.resultado.manchete}</p><p class="recado">${e.explicacao}</p><p class="plantao">${e.plantao}</p></section>${coletiva}</div>`,
+  parcial: () => e.ranking.length ? `<div class="parcial"><div class="tabela-fogo"><div class="linha-titulo"><span class="selo">Meio do caminho</span><h1>Quem tem mais fôlego até agora</h1></div>
+    <ol>${e.ranking.slice(0, 5).map((r, i) => `<li style="--i:${i}"><b>${r.posicao}º</b>${avatar(r)}<span>${r.nome}</span><em>${meses(r.meses)}</em></li>`).join('')}</ol><p class="recado">Nestor já achou R$ 22 em notinhas. Faltam R$ 28 e três lugares.</p></div>${coletiva}</div>`
+    : chamada('Meio do caminho', 'Ninguém marcou ainda. Nem o Nestor.', 'Faltam três lugares e R$ 28. Dá tempo de virar.'),
+  conta: () => `<div class="calculo"><span class="selo">Agora é com você</span><h1>Sem renda a partir de hoje, quanto dura a sua reserva?</h1>
+    <div class="formula"><div>O que você tem guardado</div><i>÷</i><div>O que você gasta por mês</div><i>=</i><div>Seus meses de fôlego</div></div>
+    <p>Faça a conta no seu celular. Os valores não saem do aparelho. Não sabe o valor exato? Chute. Qualquer número já é um começo.</p>${rodape}</div>`,
+  raiox: () => e.retrato.length ? `<div class="raiox"><div class="linha-titulo"><span class="selo">Raio-x da turma</span><h1>O que a turma conhece do próprio dinheiro</h1></div>
+    <div class="quadros">${e.retrato.map((r, i) => `<div style="--p:${r.pct};--i:${i}"><b>${r.texto}</b><p>${r.frase}</p></div>`).join('')}</div><p class="recado">O seu raio-x aparece só no seu celular. Nestor fez o dele: de 6 notinhas, lembrava de zero.</p>${rodape}</div>`
+    : chamada('Raio-x', 'Olhe o seu celular', 'Turma pequena: os números ficam fora do ar. O seu raio-x está só na sua tela.'),
+  podio: () => { const r = e.ranking;
+    return r.length ? `<div class="podio"><div class="linha-titulo"><span class="selo">Caso encerrado</span><h1>Os heróis com mais fôlego no jogo</h1></div>
+      <div class="palco">${[1, 0, 2].filter(i => r[i]).map(i => degrau(r[i], i + 1)).join('')}</div>
+      <p class="recado">Nestor ganhou outros R$ 50. Dessa vez já anotou: café, R$ 5.</p>${rodape}</div>`
+      : chamada('Fim da reportagem', 'O fôlego fica para a próxima', 'O próximo passo de cada um está no celular.'); },
+};
+// Cenário de cada fase. Nas perguntas ele vem do servidor: cada lugar tem um para a pergunta e outro para o desafio.
+const CENARIO = {lobby:'entrada', abertura:'praca', parcial:'investigacao', conta:'caderno', raiox:'cofre', podio:'festa'};
+const telas = cenas;
+let cenaNoAr = null;
+programa.aoPintar = nova => {
+  const id = e.cena || CENARIO[e.fase]; assentar();
+  if (nova && id !== cenaNoAr) { cenaNoAr = id; levarCena(id, desenharCena(CENAS[id], id)); }
+};
+// O chão do desenho fica logo acima das tarjas: as peças e os heróis nunca somem atrás do texto.
+function assentar() {
+  const t = $('.externa .manchete'), m = $('#app').getBoundingClientRect();
+  $('#cenario').style.setProperty('--piso', t ? `${m.bottom - t.getBoundingClientRect().top}px` : $('#racha') ? `${$('#racha').clientHeight * .26}px` : '7rem');
+}
+addEventListener('resize', () => e && assentar());
+</script><script src="/static/estudio.js"></script><script src="/static/pecas.js"></script><script src="/static/abertura.js"></script><script>abrirComVinheta();</script></body></html>

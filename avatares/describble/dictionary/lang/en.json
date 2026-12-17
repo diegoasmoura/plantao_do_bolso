@@ -1,0 +1,2222 @@
+{
+  "$schema": "../schema/language.schema.json",
+  "language": "en",
+  "name": "English",
+  "concepts": {
+    "hair:short": [
+      "short hair",
+      "short haircut",
+      "short haired",
+      "cropped hair",
+      "short cut"
+    ],
+    "hair:long": [
+      "long hair",
+      "witch",
+      "queen",
+      "princess",
+      "elf",
+      "rocker",
+      "long haired",
+      "longhair",
+      "shoulder length hair",
+      "waist length hair",
+      "flowing hair",
+      "long locks",
+      "flowing locks"
+    ],
+    "hair:spiky": [
+      "spiky",
+      "spikes",
+      "spiked hair",
+      "spikey",
+      "spikey hair",
+      "anime hair",
+      "gelled spikes"
+    ],
+    "hair:curly": [
+      "perm",
+      "permed",
+      "afro",
+      "curly",
+      "curls",
+      "wavy",
+      "clown",
+      "angel",
+      "curly haired",
+      "ringlets",
+      "coily",
+      "coily hair",
+      "frizzy",
+      "frizzy hair",
+      "waves",
+      "wavy waves",
+      "voluminous hair"
+    ],
+    "hair:bald": [
+      "bald",
+      "shaved head",
+      "grandpa",
+      "balding",
+      "bald head",
+      "hairless",
+      "baldie",
+      "chrome dome",
+      "bold",
+      "baldy",
+      "bald guy"
+    ],
+    "hair:ponytail": [
+      "ponytail",
+      "pony tail",
+      "ponytailed"
+    ],
+    "hair:bun": [
+      "chignon",
+      "bun",
+      "top knot",
+      "grandma",
+      "man bun",
+      "top bun",
+      "tied up hair",
+      "hair bun",
+      "topknot"
+    ],
+    "hair:mohawk": [
+      "mohawk",
+      "mohican",
+      "punk",
+      "fauxhawk",
+      "faux hawk",
+      "punk hair"
+    ],
+    "hair:messy": [
+      "messy",
+      "unkempt",
+      "tousled",
+      "crazy hair",
+      "zombie",
+      "scientist",
+      "bed head",
+      "bedhead",
+      "unkempt hair",
+      "tousled hair",
+      "scruffy hair",
+      "disheveled",
+      "windblown",
+      "windswept",
+      "wind blown hair",
+      "blown hair",
+      "fluffy hair",
+      "pluffy hair",
+      "fluffy",
+      "floofy hair",
+      "poofy hair",
+      "puffy hair",
+      "genius"
+    ],
+    "hair:braids": [
+      "braids",
+      "braid",
+      "braided hair",
+      "plaits",
+      "plait",
+      "cornrows",
+      "box braids"
+    ],
+    "hair:emo": [
+      "emo",
+      "side fringe",
+      "side bangs",
+      "emo fringe",
+      "scene hair"
+    ],
+    "hair:dreads": [
+      "dread",
+      "dreads"
+    ],
+    "hair:afro": [
+      "afro",
+      "big afro",
+      "fro"
+    ],
+    "hair:bob": [
+      "bob",
+      "bob cut",
+      "bob haircut",
+      "lob",
+      "chin length hair"
+    ],
+    "hair:bangs": [
+      "bangs",
+      "fringe",
+      "straight bangs",
+      "blunt bangs",
+      "bowl cut",
+      "bowl haircut",
+      "bowl"
+    ],
+    "hair:quiff": [
+      "banana",
+      "pompadour",
+      "quiff",
+      "chad",
+      "rockabilly hair",
+      "greaser hair"
+    ],
+    "hair:buzz": [
+      "buzz cut",
+      "crew cut",
+      "buzzcut",
+      "soldier",
+      "buzzed",
+      "buzzed hair",
+      "army cut",
+      "shaved",
+      "shaved hair",
+      "shaved short",
+      "faded hair",
+      "fade haircut",
+      "skin fade",
+      "faded haircut",
+      "fade"
+    ],
+    "hair:pigtails": [
+      "due code",
+      "pigtails",
+      "twin tails",
+      "twin tail",
+      "bunches"
+    ],
+    "hair:sidepart": [
+      "parted hair",
+      "parted on the side",
+      "side part",
+      "slicked",
+      "combed",
+      "vampire",
+      "campire",
+      "left parting",
+      "right parting",
+      "side parting",
+      "parting",
+      "comb over",
+      "combover",
+      "combed over",
+      "left part",
+      "right part",
+      "sidepart"
+    ],
+    "hair:undercut": [
+      "undercut",
+      "shaved sides",
+      "half shaved",
+      "half shaved head",
+      "half-shaved",
+      "shaved on one side",
+      "side shave",
+      "cyberpunk"
+    ],
+    "eyes:almond": [
+      "almond eyes",
+      "narrow eyes",
+      "almond shaped eyes",
+      "cat eyes"
+    ],
+    "eyes:round": [
+      "round eyes"
+    ],
+    "ears:big": [
+      "big ears",
+      "large ears",
+      "sticking out ears",
+      "jug ears",
+      "protruding ears"
+    ],
+    "ears:small": [
+      "small ears"
+    ],
+    "ears:elf": [
+      "elf ears",
+      "pointy ears",
+      "elf",
+      "elven",
+      "elvish",
+      "pointed ears"
+    ],
+    "face:round": [
+      "round face",
+      "chubby",
+      "chubby face",
+      "full face",
+      "baby face",
+      "round cheeks",
+      "double chin",
+      "obese",
+      "fat face",
+      "plump",
+      "chunky"
+    ],
+    "face:square": [
+      "square jaw",
+      "square face",
+      "strong jaw",
+      "chad",
+      "buff",
+      "muscular",
+      "jacked",
+      "jawline",
+      "chiseled",
+      "strong chin",
+      "square chin",
+      "defined jaw",
+      "defined jawline",
+      "sharp jaw",
+      "sharp jawline",
+      "angular jaw",
+      "stocky",
+      "stalky",
+      "strong",
+      "broad shoulders"
+    ],
+    "face:long": [
+      "skinny",
+      "slim",
+      "thin",
+      "thin face",
+      "long face",
+      "oval face",
+      "narrow face",
+      "long oval face"
+    ],
+    "face:pointy": [
+      "pointy chin",
+      "sharp chin",
+      "pointed chin",
+      "sharp face",
+      "angular face",
+      "angled face",
+      "pointy face"
+    ],
+    "nose:button": [
+      "button nose",
+      "small nose",
+      "cute nose",
+      "tiny nose",
+      "round nose",
+      "button nosed",
+      "small nosed"
+    ],
+    "nose:long": [
+      "long nose"
+    ],
+    "nose:big": [
+      "big nose",
+      "large nose",
+      "huge nose",
+      "schnoz",
+      "schnozz",
+      "bulbous nose",
+      "protruding nose",
+      "big nouse",
+      "large nouse",
+      "huge nouse",
+      "wide nose",
+      "big nosed",
+      "large nosed",
+      "broad nose"
+    ],
+    "nose:pointy": [
+      "pointy nose",
+      "hooked nose",
+      "sharp nose",
+      "hook nosed",
+      "pointy nosed",
+      "hooknose"
+    ],
+    "brows:thick": [
+      "bushy eyebrows",
+      "thick eyebrows",
+      "thick brows",
+      "bushy brows",
+      "big eyebrows",
+      "bold eyebrows",
+      "bold brows",
+      "strong eyebrows",
+      "heavy eyebrows",
+      "thick eyebrow",
+      "eyebrows bushy"
+    ],
+    "brows:thin": [
+      "thin eyebrows",
+      "thin brows",
+      "plucked eyebrows"
+    ],
+    "mood:happy": [
+      "happy",
+      "cheerful",
+      "joyful",
+      "glad",
+      "ride",
+      "laughing",
+      "laughs",
+      "bloomer",
+      "jolly",
+      "delighted",
+      "in a good mood",
+      "excited",
+      "thrilled",
+      "enthusiastic",
+      "wide smile",
+      "big smile",
+      "grinning",
+      "grin"
+    ],
+    "mood:sad": [
+      "sad",
+      "crying",
+      "gloomy",
+      "depressed",
+      "melancholic",
+      "miserable",
+      "unhappy",
+      "upset",
+      "heartbroken"
+    ],
+    "mood:angry": [
+      "angry",
+      "mad",
+      "furious",
+      "mean",
+      "grumpy",
+      "looks mean",
+      "annoyed",
+      "pissed",
+      "irritated",
+      "raging",
+      "fuming",
+      "agreesive",
+      "aggressive"
+    ],
+    "mood:tired": [
+      "tired",
+      "sleepy",
+      "exhausted",
+      "worn out",
+      "drowsy",
+      "half closed eyes",
+      "half open eyes",
+      "stoned",
+      "dead tired",
+      "burnt out",
+      "burned out",
+      "sleep deprived",
+      "drugged",
+      "drunk",
+      "tipsy",
+      "hungover",
+      "dreamy"
+    ],
+    "mood:asleep": [
+      "asleep",
+      "sleeping",
+      "eyes closed",
+      "closed eyes",
+      "napping",
+      "dozing"
+    ],
+    "mood:surprised": [
+      "surprised",
+      "shocked",
+      "astonished",
+      "amazed",
+      "stunned"
+    ],
+    "mood:scared": [
+      "scared",
+      "afraid",
+      "frightened",
+      "terrified",
+      "spooked",
+      "horrified",
+      "embarrassed",
+      "nervous",
+      "awkward",
+      "shy"
+    ],
+    "mood:bored": [
+      "bored",
+      "apathetic",
+      "unimpressed",
+      "deadpan",
+      "uninterested",
+      "meh"
+    ],
+    "mood:smug": [
+      "smug",
+      "sarcastic",
+      "cocky",
+      "sly",
+      "chad",
+      "pleased with himself",
+      "self satisfied",
+      "arrogant",
+      "confident",
+      "self confident",
+      "evil",
+      "evil smile",
+      "smirking",
+      "smirk",
+      "wonky smile",
+      "wonky grin",
+      "villainous"
+    ],
+    "mood:blank": [
+      "thousand yard stare",
+      "blank stare",
+      "blank",
+      "dead inside",
+      "expressionless",
+      "doomer",
+      "poker face",
+      "emotionless",
+      "dead",
+      "dead eyes",
+      "dead eyed",
+      "vacant"
+    ],
+    "mood:despair": [
+      "despair",
+      "desperate",
+      "sobbing",
+      "wailing",
+      "hopeless",
+      "devastated"
+    ],
+    "mood:disgusted": [
+      "disgusted",
+      "grossed out",
+      "disgust",
+      "eww"
+    ],
+    "mouth:smile": [
+      "ride",
+      "smile",
+      "smiling",
+      "grin",
+      "grinning",
+      "laughing",
+      "laughs",
+      "chill",
+      "relaxed",
+      "friendly",
+      "gentile",
+      "kind",
+      "smiley",
+      "big smile"
+    ],
+    "mouth:smirk": [
+      "smirk",
+      "smirking",
+      "crooked smile",
+      "half smile",
+      "sly smile",
+      "devilish",
+      "devilish smile",
+      "devilish grin",
+      "evil grin",
+      "wonky smile",
+      "wonky grin"
+    ],
+    "mouth:frown": [
+      "frown",
+      "frowning",
+      "pout",
+      "scowl",
+      "pouting"
+    ],
+    "mouth:open": [
+      "open mouth",
+      "mouth open",
+      "wide open",
+      "screaming",
+      "yelling",
+      "shouting"
+    ],
+    "eyes:big": [
+      "big eyes",
+      "large eyes",
+      "wide eyes",
+      "alien",
+      "cute",
+      "anime",
+      "sparkly",
+      "sparkling",
+      "huge eyes",
+      "anime eyes",
+      "doe eyes",
+      "wide eyed",
+      "wide open eyes",
+      "alian"
+    ],
+    "eyes:small": [
+      "small eyes",
+      "beady eyes",
+      "tiny eyes"
+    ],
+    "eyewear:glasses": [
+      "thick glasses",
+      "glasses",
+      "spectacles",
+      "specs",
+      "programmer",
+      "scientist",
+      "grandpa",
+      "grandma",
+      "framed glasses",
+      "prescription glasses",
+      "eyeglasses",
+      "nerd glasses",
+      "rimmed glasses",
+      "bespectacled",
+      "four eyes",
+      "rectangular glasses",
+      "rectangle glasses",
+      "rimless glasses",
+      "rimless",
+      "square glasses",
+      "transparent glasses",
+      "clear glasses",
+      "genius",
+      "geek",
+      "bookish",
+      "teacher",
+      "rims"
+    ],
+    "eyewear:round": [
+      "round glasses",
+      "harry potter",
+      "hipster",
+      "nerd",
+      "nerdy",
+      "circle glasses",
+      "harry potter glasses",
+      "oval glasses",
+      "rounded glasses",
+      "round lenses"
+    ],
+    "eyewear:monocle": [
+      "monocle",
+      "eyeglass",
+      "single lens"
+    ],
+    "eyewear:sunglasses": [
+      "aviator",
+      "aviators",
+      "aviator sunglasses",
+      "sunglasses",
+      "shades",
+      "hacker",
+      "rocker",
+      "rapper",
+      "trapper",
+      "boss",
+      "sun glasses",
+      "dark glasses",
+      "cool glasses",
+      "aviator glasses",
+      "wayfarers",
+      "blind"
+    ],
+    "facial:beard": [
+      "beard",
+      "bearded",
+      "hipster",
+      "lumberjack",
+      "woodcutter",
+      "full beard",
+      "bearded man",
+      "beardy",
+      "thick beard",
+      "trimmed beard",
+      "neat beard",
+      "neckbeard",
+      "neckbird",
+      "neck beard",
+      "salt and pepper beard"
+    ],
+    "facial:longBeard": [
+      "barbone",
+      "long beard",
+      "big beard",
+      "wizard beard",
+      "wizard",
+      "santa",
+      "huge beard",
+      "viking beard"
+    ],
+    "facial:stubble": [
+      "stubble",
+      "five o clock shadow",
+      "unshaven",
+      "chad",
+      "scruffy beard",
+      "scruff",
+      "short beard"
+    ],
+    "facial:moustache": [
+      "mustache",
+      "grandpa",
+      "big mustache",
+      "mustached",
+      "moustached",
+      "tache",
+      "pornstache"
+    ],
+    "facial:goatee": [
+      "goatee",
+      "goatee beard",
+      "chin beard"
+    ],
+    "hat:beanie": [
+      "thief",
+      "burglar",
+      "sailor",
+      "fisherman",
+      "beanie",
+      "wool hat",
+      "knit hat",
+      "hipster",
+      "doomer",
+      "lumberjack",
+      "woodcutter",
+      "toque",
+      "winter hat",
+      "knitted hat",
+      "skull cap",
+      "watch cap"
+    ],
+    "hat:cap": [
+      "cap",
+      "baseball cap",
+      "flat cap",
+      "cop",
+      "police",
+      "baseball hat",
+      "ball cap",
+      "trucker hat",
+      "trucker cap",
+      "snapback",
+      "dad hat",
+      "ballcap",
+      "baseballcap"
+    ],
+    "hat:hood": [
+      "hood",
+      "hooded",
+      "hacker",
+      "mysterious",
+      "hood up",
+      "hooded sweatshirt"
+    ],
+    "hat:tophat": [
+      "top hat",
+      "stovepipe hat",
+      "magician hat"
+    ],
+    "hat:cowboy": [
+      "cowboy hat",
+      "cowboy",
+      "ten gallon hat"
+    ],
+    "hat:crown": [
+      "crown",
+      "tiara",
+      "queen",
+      "princess",
+      "re",
+      "king",
+      "prince",
+      "royal crown",
+      "royal"
+    ],
+    "hat:generic": [
+      "hat",
+      "detective",
+      "sherlock",
+      "gangster",
+      "farmer"
+    ],
+    "hat:santa": [
+      "santa hat",
+      "santa",
+      "christmas hat",
+      "xmas hat"
+    ],
+    "hat:chef": [
+      "chef",
+      "chef hat",
+      "toque blanche",
+      "cook hat",
+      "cook"
+    ],
+    "hat:catEars": [
+      "cat ears",
+      "kitty ears",
+      "cat ear headband"
+    ],
+    "hat:viking": [
+      "viking",
+      "viking helmet",
+      "horned helmet"
+    ],
+    "hat:pointy": [
+      "pointy hat",
+      "witch hat",
+      "wizard hat",
+      "wizard",
+      "witch",
+      "pointed hat",
+      "sorcerer"
+    ],
+    "hat:beret": [
+      "beret",
+      "painter",
+      "artist",
+      "french beret",
+      "artist hat"
+    ],
+    "hat:halo": [
+      "halo",
+      "angel"
+    ],
+    "hat:horns": [
+      "horns",
+      "devil"
+    ],
+    "hat:bandana": [
+      "bandana",
+      "headband",
+      "pirate",
+      "ninja",
+      "head bandana",
+      "do rag",
+      "durag"
+    ],
+    "clothes:hoodie": [
+      "hoodie",
+      "developer",
+      "dev",
+      "coder",
+      "programmer",
+      "gamer",
+      "doomer",
+      "hooded top",
+      "pullover hoodie",
+      "zip hoodie"
+    ],
+    "clothes:jacket": [
+      "jacket",
+      "blazer",
+      "bomber",
+      "punk",
+      "rocker",
+      "studs",
+      "leather jacket",
+      "studded",
+      "biker jacket",
+      "jean jacket",
+      "bomber jacket",
+      "windbreaker"
+    ],
+    "clothes:suit": [
+      "smoking",
+      "suit",
+      "tuxedo",
+      "gangster",
+      "boss",
+      "elegant",
+      "classy",
+      "business suit",
+      "three piece suit",
+      "formal wear",
+      "businessman",
+      "business man",
+      "millionaire",
+      "rich",
+      "billionaire",
+      "sport jacket",
+      "sport coat"
+    ],
+    "clothes:tshirt": [
+      "t shirt",
+      "tee",
+      "footballer",
+      "soccer player",
+      "jersey",
+      "skater",
+      "t-shirt",
+      "tshirt",
+      "tee shirt",
+      "graphic tee"
+    ],
+    "clothes:tank": [
+      "tank top",
+      "sleeveless",
+      "buff",
+      "muscular",
+      "jacked",
+      "sleeveless shirt",
+      "wife beater",
+      "singlet",
+      "muscle shirt"
+    ],
+    "pattern:stripes": [
+      "thief",
+      "burglar",
+      "sailor",
+      "pajamas",
+      "pyjamas",
+      "pjs",
+      "striped",
+      "stripes",
+      "stripy",
+      "pinstripes",
+      "pinstriped"
+    ],
+    "pattern:dots": [
+      "polka dots",
+      "polka dot",
+      "dotted",
+      "polka dotted",
+      "spotty"
+    ],
+    "pattern:flowers": [
+      "floral",
+      "flowers",
+      "hawaiian",
+      "flowery",
+      "flower print"
+    ],
+    "pattern:plaid": [
+      "checked",
+      "check shirt",
+      "plaid",
+      "checkered",
+      "flannel",
+      "tartan",
+      "farmer",
+      "lumberjack",
+      "woodcutter",
+      "gingham"
+    ],
+    "clothes:shirt": [
+      "blouse",
+      "blouses",
+      "buttonup",
+      "button-up",
+      "pajamas",
+      "pyjamas",
+      "pjs",
+      "shirt",
+      "button up",
+      "farmer",
+      "lumberjack",
+      "woodcutter",
+      "blous",
+      "smart casual"
+    ],
+    "clothes:sweater": [
+      "sweater",
+      "jumper",
+      "cardigan",
+      "wool sweater",
+      "knit sweater"
+    ],
+    "clothes:coat": [
+      "trench",
+      "coat",
+      "overcoat",
+      "raincoat",
+      "detective",
+      "sherlock",
+      "trench coat",
+      "trenchcoat",
+      "winter coat",
+      "peacoat"
+    ],
+    "clothes:uniform": [
+      "uniform",
+      "lab coat",
+      "scrubs",
+      "fireman",
+      "pilot",
+      "dentist",
+      "scientist",
+      "dottore",
+      "doctor",
+      "nurse",
+      "cop",
+      "police",
+      "soldier",
+      "medical uniform",
+      "genius"
+    ],
+    "detail:cigarette": [
+      "cigarette",
+      "cigar",
+      "smoking a",
+      "smokes",
+      "doomer",
+      "gangster",
+      "smoker",
+      "ciggy",
+      "cig",
+      "fag in mouth",
+      "vape"
+    ],
+    "detail:pipe": [
+      "pipe",
+      "detective",
+      "sherlock",
+      "tobacco pipe",
+      "smoking pipe",
+      "pipe smoker"
+    ],
+    "detail:earring": [
+      "earring",
+      "earrings",
+      "cross earring",
+      "cross earrings",
+      "triangle earring",
+      "triangle earrings",
+      "jewellery",
+      "jewelry",
+      "diamond"
+    ],
+    "detail:piercing": [
+      "piercing",
+      "nose ring",
+      "punk",
+      "tanti piercing",
+      "pierced",
+      "lots of piercings",
+      "many piercings",
+      "heavily pierced"
+    ],
+    "detail:scar": [
+      "cicatrice",
+      "scar",
+      "scarred",
+      "battle scar",
+      "facial scar",
+      "forehead scar",
+      "scar on forehead"
+    ],
+    "detail:freckles": [
+      "freckles",
+      "freckled",
+      "bloomer",
+      "freckly",
+      "sun spots"
+    ],
+    "detail:headphones": [
+      "headphones",
+      "headset",
+      "over ear headphones",
+      "big headphones",
+      "cans"
+    ],
+    "detail:tattoo": [
+      "tattoo",
+      "tattoos",
+      "tattooed",
+      "trapper",
+      "tatted",
+      "inked",
+      "neck tattoo",
+      "tatto",
+      "tattoed"
+    ],
+    "detail:bags": [
+      "bags under",
+      "dark circles",
+      "eye bags",
+      "zombie",
+      "doomer",
+      "bags under the eyes",
+      "baggy eyes"
+    ],
+    "detail:mask": [
+      "mask",
+      "dentist",
+      "dottore",
+      "doctor",
+      "face mask",
+      "surgical mask",
+      "medical mask",
+      "criminal"
+    ],
+    "detail:eyepatch": [
+      "eye patch",
+      "patch",
+      "eyepatch"
+    ],
+    "detail:wrinkles": [
+      "wrinkles",
+      "wrinkled",
+      "wrinkly",
+      "crows feet"
+    ],
+    "detail:scarf": [
+      "scarf",
+      "neck scarf",
+      "wool scarf",
+      "muffler"
+    ],
+    "detail:tears": [
+      "sobbing",
+      "crying",
+      "tears",
+      "in tears",
+      "teary"
+    ],
+    "detail:sweat": [
+      "sweating",
+      "sweat",
+      "sweaty",
+      "nervous sweat"
+    ],
+    "detail:bandaid": [
+      "band aid",
+      "plaster"
+    ],
+    "detail:clownNose": [
+      "clown",
+      "clown nose"
+    ],
+    "detail:tie": [
+      "tie",
+      "necktie",
+      "neck tie",
+      "businessman",
+      "business man"
+    ],
+    "detail:sideburns": [
+      "sideburns"
+    ],
+    "detail:acne": [
+      "acne",
+      "pimples",
+      "spots"
+    ],
+    "detail:unibrow": [
+      "unibrow",
+      "monobrow",
+      "one eyebrow"
+    ],
+    "detail:lipstick": [
+      "full lips",
+      "lipstick",
+      "red lips",
+      "lip gloss"
+    ],
+    "detail:necklace": [
+      "necklace",
+      "chain",
+      "rapper",
+      "trapper",
+      "perle",
+      "pearls",
+      "pearl necklace",
+      "chain necklace",
+      "pendant",
+      "bling",
+      "cross necklace",
+      "cross pendant",
+      "crucifix"
+    ],
+    "gender:female": [
+      "feminine",
+      "nun",
+      "girl",
+      "woman",
+      "lady",
+      "female",
+      "she",
+      "her",
+      "witch",
+      "queen",
+      "princess",
+      "grandma",
+      "gal",
+      "girly",
+      "femme",
+      "chick",
+      "cowgirl",
+      "women",
+      "womens",
+      "bombshell"
+    ],
+    "hair:wavyLong": [
+      "long wavy hair",
+      "wavy long hair",
+      "surfer",
+      "beach waves"
+    ],
+    "hair:spaceBuns": [
+      "due chignon",
+      "space buns",
+      "double buns",
+      "two buns"
+    ],
+    "hair:pixie": [
+      "pixie",
+      "pixie cut",
+      "pixie haircut"
+    ],
+    "hair:sidePonytail": [
+      "side ponytail",
+      "side pony",
+      "ponytail on the side"
+    ],
+    "hat:pompom": [
+      "pon pon",
+      "pompon",
+      "pom pom",
+      "bobble hat"
+    ],
+    "hat:capBack": [
+      "backwards",
+      "backwards cap",
+      "rapper",
+      "trapper",
+      "skater",
+      "backwards hat",
+      "cap backwards",
+      "reversed cap"
+    ],
+    "hat:turban": [
+      "turban"
+    ],
+    "hat:bunnyEars": [
+      "bunny ears",
+      "bunny",
+      "rabbit ears"
+    ],
+    "hat:foxEars": [
+      "fox ears",
+      "fox"
+    ],
+    "hat:flowers": [
+      "flower crown"
+    ],
+    "hat:alice": [
+      "hairband",
+      "alice band"
+    ],
+    "eyewear:pixel": [
+      "thug life",
+      "deal with it",
+      "deal with it glasses",
+      "8 bit glasses"
+    ],
+    "eyewear:vr": [
+      "vr",
+      "vr headset",
+      "oculus",
+      "virtual reality headset",
+      "vr goggles"
+    ],
+    "eyewear:visor": [
+      "visor",
+      "cyberpunk",
+      "futuristic visor",
+      "goggles",
+      "visior"
+    ],
+    "clothes:dress": [
+      "dress",
+      "gown",
+      "evening dress",
+      "sundress",
+      "frock"
+    ],
+    "clothes:armor": [
+      "armor",
+      "knight",
+      "plate armor",
+      "chainmail",
+      "knight armor"
+    ],
+    "print:code": [
+      "code",
+      "developer",
+      "dev",
+      "coder",
+      "programmer",
+      "coding shirt"
+    ],
+    "print:heart": [
+      "heart",
+      "heart print"
+    ],
+    "print:star": [
+      "star",
+      "star print"
+    ],
+    "print:skull": [
+      "skull",
+      "skull print"
+    ],
+    "print:lightning": [
+      "fulmine",
+      "lightning",
+      "bolt",
+      "lightning bolt",
+      "lightning print"
+    ],
+    "detail:headset": [
+      "headset",
+      "gaming headset",
+      "gamer",
+      "streamer",
+      "headset with mic",
+      "microphone headset"
+    ],
+    "detail:cyborg": [
+      "robot",
+      "android",
+      "cybor",
+      "cyborg"
+    ],
+    "detail:ninja": [
+      "ninja",
+      "balaclava",
+      "ninja mask"
+    ],
+    "detail:warpaint": [
+      "war paint",
+      "face paint"
+    ],
+    "detail:beautyMark": [
+      "neo",
+      "beauty mark",
+      "mole"
+    ],
+    "detail:choker": [
+      "choker"
+    ],
+    "detail:gauges": [
+      "plug",
+      "gauges",
+      "ear gauges",
+      "stretched ears",
+      "stretched lobes",
+      "ear tunnels",
+      "plugs",
+      "tanti piercing",
+      "pierced",
+      "lots of piercings",
+      "many piercings",
+      "heavily pierced"
+    ],
+    "detail:helix": [
+      "helix",
+      "helix piercing",
+      "ear piercings",
+      "cartilage piercing",
+      "tanti piercing",
+      "pierced",
+      "lots of piercings",
+      "many piercings",
+      "heavily pierced"
+    ],
+    "detail:industrial": [
+      "industrial",
+      "piercing industrial",
+      "industrial piercing",
+      "ear bar"
+    ],
+    "detail:septum": [
+      "septum",
+      "septum ring",
+      "septum piercing",
+      "bull ring",
+      "punk",
+      "tanti piercing",
+      "pierced",
+      "lots of piercings",
+      "many piercings",
+      "heavily pierced"
+    ],
+    "detail:browPiercing": [
+      "eyebrow piercing",
+      "brow piercing",
+      "pierced eyebrow",
+      "tanti piercing",
+      "pierced",
+      "lots of piercings",
+      "many piercings",
+      "heavily pierced"
+    ],
+    "detail:bridgePiercing": [
+      "bridge",
+      "bridge piercing"
+    ],
+    "detail:lipRing": [
+      "lip ring",
+      "lip piercing",
+      "snake bites",
+      "snakebites",
+      "tanti piercing",
+      "pierced",
+      "lots of piercings",
+      "many piercings",
+      "heavily pierced"
+    ],
+    "detail:labret": [
+      "labret",
+      "chin piercing",
+      "labret piercing"
+    ],
+    "detail:monroe": [
+      "madonna piercing",
+      "monroe piercing"
+    ],
+    "detail:nostril": [
+      "nose stud",
+      "nostril piercing",
+      "nostril stud"
+    ],
+    "clothes:tracksuit": [
+      "track jacket",
+      "track suit",
+      "zip up",
+      "zip-up",
+      "trainer",
+      "fitness",
+      "sport",
+      "soccer",
+      "sporty"
+    ],
+    "eyewear:reading": [
+      "reading glasses",
+      "half moon glasses",
+      "half-moon glasses",
+      "granny glasses"
+    ],
+    "detail:curlers": [
+      "curlers",
+      "hair curlers",
+      "hair rollers",
+      "rollers"
+    ],
+    "clothes:clerical": [
+      "priest",
+      "vicar",
+      "clerical collar"
+    ],
+    "hat:helmet": [
+      "fireman",
+      "helmet",
+      "hard hat",
+      "builder",
+      "construction worker",
+      "construction helmet",
+      "safety helmet",
+      "contruction",
+      "construction",
+      "contruction worker"
+    ],
+    "hat:bowler": [
+      "bowler",
+      "bowler hat",
+      "derby hat"
+    ],
+    "hat:graduation": [
+      "graduation cap",
+      "mortarboard",
+      "graduate",
+      "graduation"
+    ],
+    "hat:veil": [
+      "nun",
+      "nun veil"
+    ],
+    "detail:braces": [
+      "braces",
+      "dental braces"
+    ],
+    "detail:backpack": [
+      "rucksack",
+      "school bag",
+      "student",
+      "backpack"
+    ],
+    "detail:stethoscope": [
+      "stethoscope",
+      "dottore",
+      "doctor"
+    ],
+    "detail:hoops": [
+      "hoop earrings",
+      "hoops",
+      "big hoops"
+    ],
+    "detail:bow": [
+      "bow",
+      "hair bow"
+    ],
+    "detail:hairclip": [
+      "scrunchie",
+      "hair clip",
+      "barrette"
+    ],
+    "detail:cape": [
+      "cape",
+      "cloak",
+      "vampire",
+      "superhero cape",
+      "campire"
+    ],
+    "detail:lashes": [
+      "lashes",
+      "eyelashes",
+      "long lashes",
+      "long eyelashes",
+      "mascara"
+    ],
+    "detail:eyeshadow": [
+      "make up",
+      "goth",
+      "eyeshadow",
+      "eye shadow",
+      "smoky eyes",
+      "liner",
+      "eye liner"
+    ],
+    "detail:fangs": [
+      "fangs",
+      "vampire teeth",
+      "vampire",
+      "sharp teeth",
+      "campire",
+      "sharp fangs"
+    ],
+    "skin:green": [
+      "goblin",
+      "green skin",
+      "alien",
+      "orc",
+      "green skinned",
+      "alian"
+    ],
+    "skin:blue": [
+      "blue skin"
+    ],
+    "skin:grey": [
+      "zombie",
+      "grey skin",
+      "gray skin",
+      "ghoul",
+      "undead"
+    ],
+    "skin:purple": [
+      "purple skin"
+    ],
+    "eyewear:eyepatch": [
+      "pirate",
+      "pirate patch"
+    ],
+    "hairColor:white": [
+      "santa",
+      "scientist",
+      "genius"
+    ],
+    "hatColor:black": [
+      "doomer"
+    ],
+    "clothesColor:black": [
+      "doomer",
+      "rocker",
+      "goth"
+    ],
+    "detail:gum": [
+      "bubble gum",
+      "gum",
+      "chewing gum"
+    ],
+    "detail:lollipop": [
+      "lollipop",
+      "lolly"
+    ],
+    "detail:toothpick": [
+      "toothpick",
+      "straw in mouth"
+    ],
+    "detail:rose": [
+      "rose in mouth",
+      "rose between teeth"
+    ],
+    "detail:bowtie": [
+      "papillon",
+      "bow tie",
+      "waiter",
+      "waitress",
+      "bow-tie",
+      "dickie bow"
+    ],
+    "detail:badge": [
+      "badge",
+      "lanyard",
+      "id badge",
+      "developer",
+      "dev",
+      "programmer"
+    ],
+    "detail:pencilEar": [
+      "pencil behind ear",
+      "pencil"
+    ],
+    "detail:flowerEar": [
+      "flower behind ear",
+      "flower in hair"
+    ],
+    "detail:sunglassesHead": [
+      "sunglasses on head",
+      "shades on head"
+    ],
+    "detail:earbuds": [
+      "earbuds",
+      "earphones",
+      "in ear headphones"
+    ],
+    "face:heart": [
+      "heart shaped face",
+      "heart face"
+    ],
+    "face:wide": [
+      "testone",
+      "wide face",
+      "broad face"
+    ],
+    "brows:raised": [
+      "raised eyebrow",
+      "eyebrow raised",
+      "suspicious",
+      "skeptical",
+      "one eyebrow raised",
+      "sceptical"
+    ],
+    "detail:doubleChin": [
+      "double chin"
+    ],
+    "detail:dimples": [
+      "fossette",
+      "dimples",
+      "dimple",
+      "dimpled"
+    ],
+    "detail:cheekbones": [
+      "cheekbones",
+      "high cheekbones"
+    ],
+    "clothesColor:blue": [
+      "cop",
+      "police"
+    ],
+    "hatColor:blue": [
+      "cop",
+      "police"
+    ],
+    "hairColor:black": [
+      "goth"
+    ],
+    "hairColor:blond": [
+      "surfer"
+    ],
+    "clothesColor:green": [
+      "soldier"
+    ],
+    "hatColor:yellow": [
+      "farmer"
+    ],
+    "clothesColor:red": [
+      "lumberjack",
+      "woodcutter"
+    ],
+    "hairColor:grey": [
+      "grandma"
+    ],
+    "hair:mullet": [
+      "mullet",
+      "business in front party in the back",
+      "mullet haircut",
+      "business in the front"
+    ],
+    "hair:middlePart": [
+      "middle part",
+      "curtain bangs",
+      "curtains",
+      "center part",
+      "centre part",
+      "middle parting",
+      "parted in the middle"
+    ],
+    "hair:shag": [
+      "wolf cut",
+      "shag",
+      "shaggy",
+      "shaggy hair",
+      "layered hair"
+    ],
+    "hair:highPonytail": [
+      "high ponytail"
+    ],
+    "hair:afroPuffs": [
+      "afro puffs",
+      "puffs",
+      "afro buns"
+    ],
+    "hat:bucket": [
+      "bucket hat",
+      "bucket",
+      "fishing hat",
+      "fisherman hat"
+    ],
+    "hat:party": [
+      "party hat",
+      "birthday",
+      "birthday hat",
+      "party cone"
+    ],
+    "hat:fedora": [
+      "fedora",
+      "trilby",
+      "italian hat",
+      "gangster hat",
+      "detective hat",
+      "noir hat"
+    ],
+    "eyewear:hearts": [
+      "heart glasses",
+      "heart shaped glasses",
+      "heart sunglasses",
+      "love glasses"
+    ],
+    "facial:handlebar": [
+      "curly mustache"
+    ],
+    "clothes:overalls": [
+      "overalls",
+      "dungarees",
+      "mechanic",
+      "bib overalls",
+      "carpenter",
+      "tradie"
+    ],
+    "clothes:puffer": [
+      "puffer",
+      "puffer jacket",
+      "down jacket",
+      "puffy jacket",
+      "quilted jacket"
+    ],
+    "clothes:polo": [
+      "polo",
+      "polo shirt"
+    ],
+    "clothes:vest": [
+      "vest",
+      "waistcoat"
+    ],
+    "clothes:apron": [
+      "apron",
+      "chef",
+      "baker",
+      "kitchen apron",
+      "barista apron"
+    ],
+    "clothes:varsity": [
+      "college jacket",
+      "varsity",
+      "varsity jacket",
+      "baseball jacket"
+    ],
+    "clothes:openShirt": [
+      "open shirt",
+      "unbuttoned shirt"
+    ],
+    "eyewear:slim": [
+      "matrix glasses",
+      "matrix sunglasses",
+      "matrix",
+      "slim sunglasses",
+      "narrow sunglasses",
+      "tiny sunglasses"
+    ],
+    "age:child": [
+      "kid",
+      "child",
+      "little boy",
+      "little girl",
+      "little kid",
+      "toddler",
+      "young kid",
+      "tween",
+      "baby",
+      "infant",
+      "toddler girl",
+      "toddler boy"
+    ],
+    "age:young": [
+      "young",
+      "teen",
+      "youth",
+      "girl",
+      "boy",
+      "young adult",
+      "youngster",
+      "yong",
+      "younger"
+    ],
+    "age:old": [
+      "old",
+      "elderly",
+      "grandpa",
+      "grandma",
+      "old man",
+      "senior",
+      "aged",
+      "elderly man",
+      "pensioner",
+      "boomer"
+    ],
+    "skin:dark": [
+      "dark skin",
+      "dark skinned",
+      "black skin",
+      "brown skin",
+      "dark complexion",
+      "darker skin",
+      "very dark skin",
+      "deep skin"
+    ],
+    "skin:tan": [
+      "tan",
+      "tanned",
+      "olive skin",
+      "surfer",
+      "tan skin",
+      "suntanned",
+      "olive skinned",
+      "light brown skin",
+      "medium skin",
+      "medium brown skin",
+      "dusky",
+      "dusky skin"
+    ],
+    "skin:pale": [
+      "pale",
+      "fair skin",
+      "pale skin",
+      "vampire",
+      "goth",
+      "pale skinned",
+      "very pale",
+      "light skin",
+      "ghostly",
+      "fair",
+      "fair skinned",
+      "lighter skin",
+      "very light skin",
+      "porcelain skin",
+      "campire"
+    ],
+    "clothes:turtleneck": [
+      "turtleneck",
+      "turtle neck",
+      "roll neck",
+      "polo neck"
+    ]
+  },
+  "colors": {
+    "black": [
+      "black",
+      "dark",
+      "corvine",
+      "jet black",
+      "drak"
+    ],
+    "white": [
+      "white",
+      "platinum",
+      "whute",
+      "whyte"
+    ],
+    "grey": [
+      "grey",
+      "gray",
+      "silver",
+      "greay"
+    ],
+    "brown": [
+      "brown",
+      "beige",
+      "camel",
+      "browner",
+      "brownish"
+    ],
+    "red": [
+      "red",
+      "bordeaux",
+      "maroon",
+      "burgundy",
+      "crimson"
+    ],
+    "orange": [
+      "orange"
+    ],
+    "yellow": [
+      "yellow",
+      "gold",
+      "golden"
+    ],
+    "green": [
+      "green",
+      "khaki",
+      "olive",
+      "army green",
+      "neon green",
+      "emerald"
+    ],
+    "blue": [
+      "celeste",
+      "blue",
+      "denim",
+      "di jeans",
+      "navy",
+      "turquoise",
+      "teal",
+      "cyan",
+      "baby blue"
+    ],
+    "purple": [
+      "purple",
+      "lilac",
+      "lavender",
+      "violet",
+      "purplish",
+      "purpley"
+    ],
+    "pink": [
+      "pink",
+      "magenta",
+      "fuchsia",
+      "rosa shocking",
+      "neon pink",
+      "hot pink",
+      "pinkish",
+      "rosey",
+      "rosy"
+    ]
+  },
+  "hairOnlyColors": {
+    "blond": [
+      "blonde",
+      "platinum blonde",
+      "fair hair",
+      "fair haired"
+    ],
+    "brown": [
+      "brunette"
+    ],
+    "red": [
+      "ginger",
+      "redhead"
+    ],
+    "grey": [
+      "salt and pepper",
+      "salt n pepper"
+    ]
+  },
+  "colorNouns": {
+    "background": [
+      "background",
+      "bg"
+    ],
+    "hair": [
+      "hair",
+      "gair",
+      "jair",
+      "hairs"
+    ],
+    "eye": [
+      "eyes",
+      "eyed"
+    ],
+    "clothes": [
+      "dressed",
+      "clothes",
+      "outfit",
+      "top",
+      "dress",
+      "skirt"
+    ],
+    "skin": [
+      "skin",
+      "skin tone",
+      "skin color",
+      "skin colour",
+      "skinned",
+      "complexion",
+      "skincolor"
+    ]
+  },
+  "contextual": {
+    "hair:long": [
+      "long"
+    ],
+    "clothes:openShirt": [
+      "open",
+      "unbuttoned"
+    ],
+    "hair:short": [
+      "short"
+    ],
+    "eyes:big": [
+      "big",
+      "large"
+    ],
+    "eyes:small": [
+      "small",
+      "tiny"
+    ]
+  },
+  "ignored": [
+    "mad scientist",
+    "man",
+    "guy",
+    "male",
+    "dude",
+    "person",
+    "from",
+    "than",
+    "sorry",
+    "huge",
+    "enormous",
+    "bigger",
+    "dad",
+    "rosy cheeks",
+    "extremely",
+    "three",
+    "outside",
+    "blush",
+    "blushing",
+    "thick",
+    "wearing",
+    "slightly",
+    "fairly",
+    "regular",
+    "real",
+    "both",
+    "around",
+    "that",
+    "while",
+    "full",
+    "half",
+    "chin",
+    "ears",
+    "cheeks",
+    "teeth",
+    "nose",
+    "nouse",
+    "adult",
+    "human",
+    "body",
+    "beautiful",
+    "pretty",
+    "ugly",
+    "soft",
+    "smooth skin",
+    "realistic",
+    "eyebrows",
+    "eyebrow",
+    "sharp",
+    "wide",
+    "light",
+    "round",
+    "rounded",
+    "curved",
+    "angled",
+    "angular",
+    "oval",
+    "narrow",
+    "handsome",
+    "hansome",
+    "attractive",
+    "funny",
+    "modern",
+    "rare",
+    "straight",
+    "straight hair",
+    "year",
+    "years",
+    "year old",
+    "years old",
+    "old year",
+    "left",
+    "right",
+    "little",
+    "semi",
+    "somewhat",
+    "ultra",
+    "well",
+    "tall",
+    "high",
+    "five",
+    "side",
+    "middle",
+    "down",
+    "bottom",
+    "north",
+    "west",
+    "world",
+    "your",
+    "show",
+    "showing",
+    "second",
+    "split",
+    "soul",
+    "mount",
+    "hear",
+    "call",
+    "care",
+    "color",
+    "colour",
+    "colored",
+    "coloured",
+    "defined",
+    "cracked",
+    "crispy",
+    "trimmed",
+    "trim",
+    "locks",
+    "hairy",
+    "lens",
+    "lenses",
+    "iris",
+    "pupil",
+    "pupils",
+    "triangle",
+    "cross",
+    "eatting",
+    "eating",
+    "crawling",
+    "migrated",
+    "worker",
+    "engineer",
+    "supervisor",
+    "seductive",
+    "kissable",
+    "blown",
+    "blushy",
+    "rose",
+    "fcae",
+    "fsce",
+    "rectangular",
+    "bulbous",
+    "bushy",
+    "comb",
+    "nosed",
+    "pluffy",
+    "protruding",
+    "transparent",
+    "button",
+    "double",
+    "ball",
+    "shoulder",
+    "sign",
+    "about",
+    "absolutely",
+    "every",
+    "easily",
+    "things",
+    "ideas",
+    "direction",
+    "wears",
+    "arms",
+    "legs",
+    "mouth",
+    "terrible",
+    "intelligence",
+    "hatred",
+    "aesthetic",
+    "alternative",
+    "avatar",
+    "build",
+    "business",
+    "cartoon",
+    "centred",
+    "centered",
+    "clean",
+    "clothing",
+    "complex",
+    "composition",
+    "details",
+    "drawn",
+    "expression",
+    "expressive",
+    "facing",
+    "features",
+    "framing",
+    "hairstyle",
+    "home",
+    "imperfect",
+    "looking",
+    "loose",
+    "minimal",
+    "neatly",
+    "normal",
+    "outlines",
+    "plain",
+    "shading",
+    "stands",
+    "style",
+    "subtle",
+    "striking",
+    "symmetrical",
+    "asymetric",
+    "tight",
+    "visible",
+    "visble",
+    "want",
+    "vision",
+    "length",
+    "layers",
+    "delicate",
+    "hard",
+    "sticking",
+    "stick",
+    "strands",
+    "faded",
+    "voluminous",
+    "calm",
+    "haircut"
+  ],
+  "negations": [
+    "no",
+    "non",
+    "without",
+    "not",
+    "never",
+    "remove",
+    "drop"
+  ],
+  "scopeBreakers": [
+    "but",
+    "however",
+    "only"
+  ]
+}

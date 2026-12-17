@@ -1,0 +1,5 @@
+/* O mesmo lugar do telão aparece no alto do celular e escurece para o texto ser lido. */
+body{background:var(--noite)}
+#fundo{--tinta:#15131c;position:fixed;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--cor) 68%,#fff),var(--cor) 45%)}
+#fundo .base{height:46%}#fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--noite) 35%,transparent),color-mix(in srgb,var(--noite) 80%,transparent) 40%,var(--noite) 48%)}
+.cel>h2{background:var(--gelo);color:var(--k);padding:12px 14px;font-style:normal;text-transform:none;font-size:23px;line-height:1.12}

@@ -1,0 +1,1858 @@
+{
+  "$schema": "../schema/language.schema.json",
+  "language": "it",
+  "name": "Italiano",
+  "concepts": {
+    "hair:short": [
+      "capelli corti",
+      "a spazzola",
+      "npc",
+      "cortissimi"
+    ],
+    "hair:long": [
+      "capelli lunghi",
+      "chioma lunga",
+      "strega",
+      "regina",
+      "principessa",
+      "elfo",
+      "rockstar",
+      "metallaro",
+      "metalhead",
+      "capelli lunghissimi",
+      "lunghissimi",
+      "capelli fino alle spalle",
+      "capellone",
+      "capellona"
+    ],
+    "hair:spiky": [
+      "a punte",
+      "spettinato a punte",
+      "a punta",
+      "capelli a punta",
+      "capelli sparati",
+      "sparati",
+      "capelli dritti"
+    ],
+    "hair:curly": [
+      "permanente",
+      "ricci",
+      "riccio",
+      "ricciolo",
+      "crespi",
+      "pagliaccio",
+      "mossi",
+      "angelo",
+      "ricciolino",
+      "ricciolina",
+      "riccioli",
+      "capelli ricci",
+      "crespo",
+      "crespa",
+      "ricciolone",
+      "ricciolona"
+    ],
+    "hair:bald": [
+      "calvo",
+      "pelato",
+      "stempiato",
+      "testa rasata",
+      "nonno",
+      "testa pelata",
+      "pelatone",
+      "calvizie",
+      "zucca pelata"
+    ],
+    "hair:ponytail": [
+      "coda di cavallo",
+      "codino",
+      "coda",
+      "codina"
+    ],
+    "hair:bun": [
+      "crocchia",
+      "nonna",
+      "capelli raccolti",
+      "raccolti",
+      "tuppo"
+    ],
+    "hair:mohawk": [
+      "cresta",
+      "cresta punk",
+      "moicano",
+      "cresta alla moicana"
+    ],
+    "hair:messy": [
+      "spettinato",
+      "scompigliati",
+      "arruffati",
+      "disordinati",
+      "capelli pazzi",
+      "scienziato",
+      "zombi",
+      "capelli arruffati",
+      "arruffato",
+      "capelli in disordine"
+    ],
+    "hair:braids": [
+      "trecce",
+      "treccia",
+      "treccine",
+      "capelli intrecciati"
+    ],
+    "hair:emo": [
+      "frangia di lato",
+      "ciuffo sull occhio",
+      "frangia emo",
+      "ciuffo emo"
+    ],
+    "hair:dreads": [
+      "dreadlocks",
+      "rasta",
+      "locs",
+      "dreadlock",
+      "treccine rasta"
+    ],
+    "hair:afro": [
+      "capelli afro",
+      "crespi",
+      "afro grande"
+    ],
+    "hair:bob": [
+      "caschetto",
+      "carré",
+      "caschetto corto"
+    ],
+    "hair:bangs": [
+      "frangia",
+      "frangetta",
+      "frangia dritta"
+    ],
+    "hair:quiff": [
+      "ciuffo",
+      "ciuffo alto"
+    ],
+    "hair:buzz": [
+      "rasato",
+      "rasati",
+      "capelli rasati",
+      "a spazzola",
+      "soldato",
+      "militare",
+      "rasatura",
+      "tagliati a zero",
+      "a zero"
+    ],
+    "hair:pigtails": [
+      "codini",
+      "twintails",
+      "due codini",
+      "codine"
+    ],
+    "hair:sidepart": [
+      "riga di lato",
+      "con la riga",
+      "capelli con la riga",
+      "riga laterale",
+      "pettinato",
+      "leccato",
+      "gelatina",
+      "vampiro",
+      "dracula",
+      "riga"
+    ],
+    "hair:undercut": [
+      "rasato ai lati",
+      "lati rasati",
+      "rasati ai lati",
+      "rasata ai lati",
+      "capelli rasati ai lati",
+      "capelli rasato ai lati",
+      "rasati di lato",
+      "capelli rasati di lato",
+      "capelli rasati da un lato",
+      "rasata di lato",
+      "rasato di lato",
+      "rasati da un lato",
+      "sidecut"
+    ],
+    "eyes:almond": [
+      "occhi a mandorla",
+      "occhi sottili"
+    ],
+    "eyes:round": [
+      "occhi tondi",
+      "occhi rotondi"
+    ],
+    "ears:big": [
+      "orecchie a sventola",
+      "orecchie grandi",
+      "orecchione",
+      "orecchioni",
+      "dumbo ears"
+    ],
+    "ears:small": [
+      "orecchie piccole"
+    ],
+    "ears:elf": [
+      "orecchie a punta",
+      "orecchie da elfo",
+      "elfo",
+      "elfa"
+    ],
+    "face:round": [
+      "viso tondo",
+      "faccia tonda",
+      "viso rotondo",
+      "paffuto",
+      "paffutello",
+      "cicciottello",
+      "paffuta",
+      "cicciottella"
+    ],
+    "face:square": [
+      "mascella squadrata",
+      "viso squadrato",
+      "mascellone",
+      "mascella forte",
+      "muscoloso",
+      "muscolosa",
+      "palestrato",
+      "palestrata",
+      "mento pronunciato",
+      "mento squadrato",
+      "mento forte"
+    ],
+    "face:long": [
+      "viso lungo",
+      "magro",
+      "magra",
+      "magri",
+      "magre",
+      "smilzo",
+      "smilza",
+      "faccia lunga",
+      "viso allungato"
+    ],
+    "face:pointy": [
+      "mento a punta",
+      "viso affilato",
+      "mento appuntito"
+    ],
+    "nose:button": [
+      "nasino",
+      "naso piccolo",
+      "naso all insu",
+      "naso alla francese"
+    ],
+    "nose:long": [
+      "naso lungo"
+    ],
+    "nose:big": [
+      "nasone",
+      "naso grande",
+      "naso a patata",
+      "naso grosso"
+    ],
+    "nose:pointy": [
+      "naso a punta",
+      "naso appuntito",
+      "naso aquilino"
+    ],
+    "brows:thick": [
+      "sopracciglia folte",
+      "sopraccigliona",
+      "sopracciglioni",
+      "sopracciglia spesse",
+      "folte sopracciglia"
+    ],
+    "brows:thin": [
+      "sopracciglia sottili"
+    ],
+    "mood:happy": [
+      "felice",
+      "contento",
+      "gioioso",
+      "sereno",
+      "ridendo",
+      "😀",
+      "😊",
+      "allegro",
+      "contenta",
+      "felicissimo",
+      "felicissima",
+      "allegra",
+      "gioiosa",
+      "di buon umore",
+      "entusiasta",
+      "eccitato",
+      "eccitata",
+      "gasato",
+      "gasata"
+    ],
+    "mood:sad": [
+      "triste",
+      "malinconico",
+      "depresso",
+      "abbattuto",
+      "piange",
+      "piangendo",
+      "in lacrime",
+      "cries",
+      "😢",
+      "tristissimo",
+      "tristissima",
+      "giù di morale",
+      "depressa",
+      "abbattuta",
+      "malinconica"
+    ],
+    "mood:angry": [
+      "arrabbiato",
+      "incazzato",
+      "cattivo",
+      "minaccioso",
+      "scontroso",
+      "guarda male",
+      "😠",
+      "furioso",
+      "arrabbiata",
+      "incazzata",
+      "furiosa",
+      "nervoso",
+      "nervosa",
+      "scocciato",
+      "scocciata"
+    ],
+    "mood:tired": [
+      "stanco",
+      "stanchi",
+      "stanche",
+      "assonnato",
+      "esausto",
+      "sfinito",
+      "appena sveglio",
+      "sguardo spento",
+      "occhi socchiusi",
+      "occhi mezzi chiusi",
+      "😴",
+      "stanco morto",
+      "stanca morta",
+      "assonnata",
+      "esausta",
+      "sfinita"
+    ],
+    "mood:asleep": [
+      "addormentato",
+      "dorme",
+      "dormendo",
+      "occhi chiusi",
+      "addormentata",
+      "che dorme"
+    ],
+    "mood:surprised": [
+      "sorpreso",
+      "stupito",
+      "scioccato",
+      "sbalordito",
+      "😮",
+      "sorpresa",
+      "stupita",
+      "scioccata",
+      "sbalordita"
+    ],
+    "mood:scared": [
+      "spaventato",
+      "impaurito",
+      "terrorizzato",
+      "😱",
+      "spaventata",
+      "impaurita",
+      "terrorizzata",
+      "inorridito",
+      "inorridita"
+    ],
+    "mood:bored": [
+      "annoiato",
+      "apatico",
+      "indifferente",
+      "annoiata",
+      "svogliato",
+      "svogliata"
+    ],
+    "mood:smug": [
+      "sarcastico",
+      "ironico",
+      "beffardo",
+      "furbo",
+      "😏",
+      "compiaciuto",
+      "compiaciuta",
+      "soddisfatto",
+      "sornione",
+      "spavaldo",
+      "spavalda",
+      "arrogante",
+      "presuntuoso",
+      "presuntuosa",
+      "sicuro di sé",
+      "sicura di sé"
+    ],
+    "mood:blank": [
+      "sguardo vuoto",
+      "sguardo perso",
+      "vuoto",
+      "inespressivo",
+      "morto dentro",
+      "npc",
+      "inespressiva",
+      "faccia da poker",
+      "impassibile"
+    ],
+    "mood:despair": [
+      "disperato",
+      "disperata",
+      "piange a dirotto",
+      "singhiozza"
+    ],
+    "mood:disgusted": [
+      "schifato",
+      "disgustato",
+      "🤢",
+      "disgustata",
+      "schifata"
+    ],
+    "mouth:smile": [
+      "sorriso",
+      "sorride",
+      "sorridente",
+      "ridendo",
+      "tranquillo",
+      "tranquilla",
+      "rilassato",
+      "rilassata",
+      "simpatico",
+      "simpatica",
+      "sorrisone"
+    ],
+    "mouth:smirk": [
+      "sorrisetto",
+      "ghigno",
+      "smorfia",
+      "bocca storta",
+      "mezzo sorriso"
+    ],
+    "mouth:frown": [
+      "imbronciato",
+      "broncio",
+      "imbronciata"
+    ],
+    "mouth:open": [
+      "bocca aperta",
+      "urla",
+      "urlando",
+      "a bocca aperta",
+      "che urla"
+    ],
+    "eyes:big": [
+      "occhi grandi",
+      "occhioni",
+      "alieno",
+      "carino",
+      "kawaii",
+      "luccicanti",
+      "brillanti",
+      "carina",
+      "occhi enormi"
+    ],
+    "eyes:small": [
+      "occhi piccoli",
+      "occhietti"
+    ],
+    "eyewear:glasses": [
+      "occhiali",
+      "occhialini",
+      "occhiali spessi",
+      "occhiali grossi",
+      "programmatore",
+      "programmatrice",
+      "scienziato",
+      "scienziata",
+      "nonno",
+      "nonna",
+      "occhiali da vista",
+      "occhialuto",
+      "occhialuta",
+      "quattrocchi"
+    ],
+    "eyewear:round": [
+      "occhiali tondi",
+      "occhiali rotondi",
+      "secchione"
+    ],
+    "eyewear:monocle": [
+      "monocolo"
+    ],
+    "eyewear:sunglasses": [
+      "occhiali da sole",
+      "occhiali da aviatore",
+      "occhiali a goccia",
+      "occhiali scuri",
+      "rockstar",
+      "occhiali scuri da sole",
+      "occhiali a specchio"
+    ],
+    "facial:beard": [
+      "barba",
+      "barbuto",
+      "boscaiolo",
+      "woodchopper",
+      "taglialegna",
+      "barba folta",
+      "con la barba",
+      "barba piena"
+    ],
+    "facial:longBeard": [
+      "barba lunga",
+      "barbona",
+      "barba da mago",
+      "mago",
+      "babbo natale",
+      "barba lunghissima"
+    ],
+    "facial:stubble": [
+      "barba di tre giorni",
+      "barba di 3 giorni",
+      "barba incolta",
+      "barbetta",
+      "barba sfatta",
+      "barba trascurata",
+      "barba corta",
+      "mal rasato"
+    ],
+    "facial:moustache": [
+      "baffi",
+      "baffetti",
+      "moustache",
+      "stache",
+      "nonno",
+      "baffoni",
+      "big moustache",
+      "baffuto",
+      "baffone"
+    ],
+    "facial:goatee": [
+      "pizzetto",
+      "barbetta sul mento"
+    ],
+    "hat:beanie": [
+      "berretto",
+      "berretta",
+      "ladro",
+      "ladra",
+      "marinaio",
+      "pescatore",
+      "cuffia di lana",
+      "boscaiolo",
+      "woodchopper",
+      "taglialegna",
+      "cuffia",
+      "berretto di lana",
+      "cappello di lana",
+      "zuccotto"
+    ],
+    "hat:cap": [
+      "cappellino",
+      "visiera",
+      "coppola",
+      "poliziotto",
+      "poliziotta",
+      "cappello con visiera",
+      "cappellino da baseball"
+    ],
+    "hat:hood": [
+      "cappuccio",
+      "incappucciato",
+      "incappucciata",
+      "misterioso",
+      "misteriosa",
+      "con il cappuccio"
+    ],
+    "hat:tophat": [
+      "cilindro",
+      "cappello a cilindro"
+    ],
+    "hat:cowboy": [
+      "cappello da cowboy",
+      "stetson",
+      "cowgirl"
+    ],
+    "hat:crown": [
+      "regina",
+      "principessa",
+      "principe",
+      "corona",
+      "diadema"
+    ],
+    "hat:generic": [
+      "cappello",
+      "investigatore",
+      "mafioso",
+      "contadino",
+      "cappello di paglia"
+    ],
+    "hat:santa": [
+      "cappello di babbo natale",
+      "babbo natale",
+      "cappello natalizio"
+    ],
+    "hat:chef": [
+      "cappello da cuoco",
+      "cuoco",
+      "cuoca"
+    ],
+    "hat:catEars": [
+      "orecchie da gatto",
+      "orecchie da gattino",
+      "neko",
+      "orecchie di gatto",
+      "cerchietto da gatto"
+    ],
+    "hat:viking": [
+      "vichingo",
+      "elmo vichingo",
+      "vichinga"
+    ],
+    "hat:pointy": [
+      "cappello a punta",
+      "cappello da strega",
+      "cappello da mago",
+      "mago",
+      "strega"
+    ],
+    "hat:beret": [
+      "basco",
+      "berretto basco",
+      "pittore",
+      "pittrice",
+      "artista",
+      "basco francese"
+    ],
+    "hat:horns": [
+      "corna",
+      "cornetti",
+      "diavolo",
+      "diavoletto"
+    ],
+    "hat:bandana": [
+      "biker",
+      "motociclista",
+      "pirata",
+      "fascia in testa"
+    ],
+    "clothes:hoodie": [
+      "felpa",
+      "sweatshirt",
+      "programmatore",
+      "programmatrice",
+      "sviluppatore",
+      "videogiocatore",
+      "studente",
+      "studentessa",
+      "felpa con cappuccio",
+      "felpona",
+      "felpa con zip"
+    ],
+    "clothes:jacket": [
+      "giacca",
+      "biker",
+      "motociclista",
+      "giubbotto",
+      "giubbino",
+      "chiodo",
+      "rockstar",
+      "borchie",
+      "giacca di pelle",
+      "giubbotto di pelle",
+      "chiodo di pelle"
+    ],
+    "clothes:suit": [
+      "completo",
+      "in giacca e cravatta",
+      "mafioso",
+      "elegante",
+      "abito elegante",
+      "vestito elegante",
+      "completo elegante"
+    ],
+    "clothes:tshirt": [
+      "maglietta",
+      "maglia da calcio",
+      "calciatore",
+      "calciatrice",
+      "metallaro",
+      "metalhead",
+      "skateboarder",
+      "maglietta a maniche corte"
+    ],
+    "clothes:tank": [
+      "canottiera",
+      "canotta",
+      "smanicato",
+      "muscoloso",
+      "palestrato"
+    ],
+    "clothes:turtleneck": [
+      "dolcevita",
+      "collo alto",
+      "maglione a collo alto"
+    ],
+    "pattern:stripes": [
+      "a righe",
+      "ladro",
+      "ladra",
+      "marinaio",
+      "pigiama",
+      "in pigiama",
+      "righe",
+      "rigato",
+      "rigata",
+      "a strisce"
+    ],
+    "pattern:flowers": [
+      "a fiori",
+      "fiori",
+      "fiorata",
+      "floreale",
+      "hawaiana",
+      "hawaiano"
+    ],
+    "pattern:plaid": [
+      "a quadri",
+      "quadri",
+      "quadretti",
+      "scozzese",
+      "flanella",
+      "contadino",
+      "boscaiolo",
+      "woodchopper",
+      "taglialegna",
+      "a scacchi"
+    ],
+    "clothes:shirt": [
+      "camicia",
+      "camicetta",
+      "pigiama",
+      "in pigiama",
+      "contadino",
+      "boscaiolo",
+      "woodchopper",
+      "taglialegna"
+    ],
+    "clothes:sweater": [
+      "maglione",
+      "pullover",
+      "maglione di lana",
+      "golf"
+    ],
+    "clothes:coat": [
+      "cappotto",
+      "impermeabile",
+      "investigatore",
+      "cappotto lungo",
+      "giaccone"
+    ],
+    "clothes:uniform": [
+      "uniforme",
+      "divisa",
+      "camice",
+      "pompiere",
+      "vigile del fuoco",
+      "firefighter",
+      "pilota",
+      "dentista",
+      "scienziato",
+      "scienziata",
+      "dottoressa",
+      "infermiera",
+      "poliziotto",
+      "poliziotta",
+      "soldato",
+      "militare",
+      "medico"
+    ],
+    "detail:cigarette": [
+      "sigaretta",
+      "sigaro",
+      "fuma",
+      "fumando",
+      "mafioso",
+      "che fuma",
+      "fumatore",
+      "fumatrice",
+      "sigaretta in bocca",
+      "paglia",
+      "svapo"
+    ],
+    "detail:pipe": [
+      "investigatore",
+      "pipa",
+      "pipa in bocca",
+      "con la pipa"
+    ],
+    "detail:earring": [
+      "orecchino",
+      "orecchini"
+    ],
+    "detail:piercing": [
+      "anello al naso",
+      "pieno di piercing",
+      "piena di piercing",
+      "tantissimi piercing",
+      "piercing ovunque"
+    ],
+    "detail:scar": [
+      "sfregio",
+      "cicatrice sul viso",
+      "sfregiato",
+      "sfregiata"
+    ],
+    "detail:freckles": [
+      "lentiggini",
+      "efelidi",
+      "lentigginoso",
+      "lentigginosa"
+    ],
+    "detail:headphones": [
+      "cuffie",
+      "cuffie grandi",
+      "cuffione"
+    ],
+    "detail:tattoo": [
+      "tatuaggio",
+      "tatuaggi",
+      "tatuato",
+      "tatuata",
+      "tatuaggio sul collo"
+    ],
+    "detail:bags": [
+      "occhiaie",
+      "borse sotto gli occhi",
+      "zombi"
+    ],
+    "detail:mask": [
+      "mascherina",
+      "maschera",
+      "dentista",
+      "dottoressa",
+      "medico",
+      "mascherina chirurgica",
+      "mascherina ffp2",
+      "maschera da hockey"
+    ],
+    "detail:eyepatch": [
+      "benda sull occhio",
+      "eyepatch",
+      "benda"
+    ],
+    "detail:wrinkles": [
+      "rughe",
+      "rugoso",
+      "rugosa",
+      "zampe di gallina"
+    ],
+    "detail:scarf": [
+      "sciarpa",
+      "sciarpa di lana",
+      "sciarpone"
+    ],
+    "detail:tears": [
+      "disperato",
+      "disperata",
+      "piange a dirotto",
+      "singhiozza",
+      "lacrime",
+      "piange",
+      "piangendo",
+      "in lacrime",
+      "cries",
+      "che piange"
+    ],
+    "detail:sweat": [
+      "sudato",
+      "suda",
+      "goccia di sudore",
+      "sudore",
+      "sudata"
+    ],
+    "detail:bandaid": [
+      "cerotto",
+      "bandaid"
+    ],
+    "detail:clownNose": [
+      "naso rosso",
+      "naso da clown",
+      "pagliaccio"
+    ],
+    "detail:tie": [
+      "cravatta"
+    ],
+    "detail:sideburns": [
+      "basette"
+    ],
+    "detail:acne": [
+      "brufoli",
+      "zits",
+      "brufoloso",
+      "brufolosa"
+    ],
+    "detail:unibrow": [
+      "monociglio"
+    ],
+    "detail:lipstick": [
+      "rossetto",
+      "labbra rosse",
+      "labbra rifatte",
+      "labbra carnose",
+      "lucidalabbra"
+    ],
+    "detail:necklace": [
+      "collana",
+      "catenina",
+      "catena d oro",
+      "catenona",
+      "tamarro",
+      "tamarra",
+      "collana di perle",
+      "catena",
+      "ciondolo"
+    ],
+    "gender:female": [
+      "ragazza",
+      "femminile",
+      "suora",
+      "monaca",
+      "signora",
+      "signorina",
+      "tipa",
+      "femmina",
+      "programmatrice",
+      "strega",
+      "vampira",
+      "regina",
+      "principessa",
+      "scienziata",
+      "dottoressa",
+      "infermiera",
+      "poliziotta",
+      "nonna",
+      "studentessa",
+      "donna",
+      "donna giovane",
+      "bimba",
+      "piccola",
+      "ragazzina",
+      "anziana",
+      "vecchia",
+      "vecchietta",
+      "nonnina",
+      "pensionata",
+      "cuoca",
+      "vichinga",
+      "fumatrice",
+      "tatuata",
+      "sudata",
+      "truccata",
+      "lentigginosa",
+      "sfregiata",
+      "brufolosa",
+      "occhialuta",
+      "pallida",
+      "abbronzata",
+      "olivastra",
+      "paffuta",
+      "cicciottella",
+      "ricciolina",
+      "capellona",
+      "ricciolona"
+    ],
+    "hair:wavyLong": [
+      "capelli lunghi mossi",
+      "lunghi e mossi",
+      "boccoli",
+      "surfista",
+      "capelli mossi lunghi",
+      "capelli ondulati"
+    ],
+    "hair:spaceBuns": [
+      "doppio chignon",
+      "codini a palla",
+      "odango"
+    ],
+    "hair:pixie": [
+      "capelli cortissimi",
+      "taglio corto",
+      "taglio pixie"
+    ],
+    "hair:sidePonytail": [
+      "coda laterale",
+      "coda di lato"
+    ],
+    "hat:pompom": [
+      "pompom",
+      "berretto con pon pon"
+    ],
+    "hat:capBack": [
+      "al contrario",
+      "tamarro",
+      "tamarra",
+      "cappellino al contrario",
+      "girato",
+      "skateboarder",
+      "cappello al contrario",
+      "visiera dietro"
+    ],
+    "hat:hijab": [
+      "hijab",
+      "velo islamico",
+      "headscarf",
+      "velo"
+    ],
+    "hat:turban": [
+      "turbante"
+    ],
+    "hat:bunnyEars": [
+      "orecchie da coniglio",
+      "coniglietta",
+      "coniglietto"
+    ],
+    "hat:foxEars": [
+      "orecchie da volpe",
+      "volpe",
+      "kitsune"
+    ],
+    "hat:flowers": [
+      "coroncina di fiori",
+      "corona di fiori",
+      "fiori in testa"
+    ],
+    "hat:alice": [
+      "cerchietto",
+      "fascia per capelli"
+    ],
+    "eyewear:pixel": [
+      "occhiali pixel",
+      "occhiali pixelati",
+      "pixel glasses",
+      "pixel shades"
+    ],
+    "eyewear:vr": [
+      "visore",
+      "visore vr",
+      "realta virtuale",
+      "visore per la realtà virtuale"
+    ],
+    "eyewear:visor": [
+      "visiera cyber",
+      "occhiali cyber",
+      "cyber visor"
+    ],
+    "clothes:dress": [
+      "vestitino",
+      "abito da sera",
+      "abitino",
+      "vestito lungo"
+    ],
+    "clothes:armor": [
+      "armatura",
+      "corazza",
+      "armour",
+      "cavaliere",
+      "cotta di maglia"
+    ],
+    "print:code": [
+      "codice",
+      "logo del codice",
+      "programmatore",
+      "programmatrice",
+      "sviluppatore"
+    ],
+    "print:heart": [
+      "cuore",
+      "cuoricino"
+    ],
+    "print:star": [
+      "stellina",
+      "stella"
+    ],
+    "print:skull": [
+      "teschio",
+      "metallaro",
+      "metalhead"
+    ],
+    "print:lightning": [
+      "saetta"
+    ],
+    "detail:headset": [
+      "cuffie con microfono",
+      "cuffie da gaming",
+      "microfono",
+      "mic",
+      "videogiocatore",
+      "cuffie da gamer"
+    ],
+    "detail:cyborg": [
+      "cyborg",
+      "occhio bionico",
+      "occhio robotico",
+      "androide",
+      "bionic eye"
+    ],
+    "detail:ninja": [
+      "passamontagna",
+      "maschera da ninja"
+    ],
+    "detail:warpaint": [
+      "pittura di guerra",
+      "pittura facciale"
+    ],
+    "detail:beautyMark": [
+      "neo sulla guancia"
+    ],
+    "detail:choker": [
+      "girocollo",
+      "collarino"
+    ],
+    "detail:gauges": [
+      "dilatatori",
+      "dilatatore",
+      "dilatatori al lobo",
+      "tunnel alle orecchie",
+      "lobi dilatati",
+      "pieno di piercing",
+      "piena di piercing",
+      "tantissimi piercing",
+      "piercing ovunque"
+    ],
+    "detail:helix": [
+      "piercing all orecchio",
+      "piercing all elice",
+      "orecchie piene di piercing",
+      "pieno di piercing",
+      "piena di piercing",
+      "tantissimi piercing",
+      "piercing ovunque"
+    ],
+    "detail:industrial": [
+      "barra all orecchio"
+    ],
+    "detail:septum": [
+      "anello al setto",
+      "setto",
+      "piercing al setto",
+      "anello da toro",
+      "pieno di piercing",
+      "piena di piercing",
+      "tantissimi piercing",
+      "piercing ovunque"
+    ],
+    "detail:browPiercing": [
+      "piercing al sopracciglio",
+      "sopracciglio forato",
+      "pieno di piercing",
+      "piena di piercing",
+      "tantissimi piercing",
+      "piercing ovunque"
+    ],
+    "detail:bridgePiercing": [
+      "piercing al ponte",
+      "piercing tra gli occhi"
+    ],
+    "detail:lipRing": [
+      "anello al labbro",
+      "piercing al labbro",
+      "labbro forato",
+      "pieno di piercing",
+      "piena di piercing",
+      "tantissimi piercing",
+      "piercing ovunque"
+    ],
+    "detail:labret": [
+      "piercing al mento",
+      "piercing sotto il labbro"
+    ],
+    "detail:monroe": [
+      "monroe",
+      "piercing sopra il labbro"
+    ],
+    "detail:nostril": [
+      "brillantino al naso",
+      "brillantino",
+      "punto luce al naso",
+      "piercing alla narice",
+      "narice"
+    ],
+    "clothes:tracksuit": [
+      "tuta",
+      "tuta da ginnastica",
+      "tuta acetata",
+      "tuta sportiva",
+      "giacca della tuta",
+      "tracksuit"
+    ],
+    "eyewear:reading": [
+      "occhiali a mezzaluna",
+      "occhiali da lettura",
+      "occhiali da presbite",
+      "occhiali da nonna",
+      "occhiali da nonno"
+    ],
+    "detail:curlers": [
+      "bigodini",
+      "bigodino",
+      "bigodi"
+    ],
+    "clothes:clerical": [
+      "prete",
+      "sacerdote",
+      "parroco",
+      "collarino da prete"
+    ],
+    "hat:helmet": [
+      "elmetto",
+      "pompiere",
+      "vigile del fuoco",
+      "firefighter",
+      "casco da cantiere",
+      "caschetto giallo",
+      "muratore",
+      "operaio",
+      "hardhat",
+      "casco",
+      "elmetto da cantiere"
+    ],
+    "hat:bowler": [
+      "bombetta"
+    ],
+    "hat:graduation": [
+      "tocco",
+      "cappello da laurea",
+      "laurea",
+      "laureato",
+      "laureata"
+    ],
+    "hat:veil": [
+      "suora",
+      "monaca",
+      "velo da suora"
+    ],
+    "detail:braces": [
+      "apparecchio",
+      "apparecchio ai denti",
+      "apparecchio dentale"
+    ],
+    "detail:backpack": [
+      "zaino",
+      "zainetto",
+      "cartella",
+      "studente",
+      "studentessa"
+    ],
+    "detail:stethoscope": [
+      "stetoscopio",
+      "fonendoscopio",
+      "dottoressa",
+      "medico"
+    ],
+    "detail:hoops": [
+      "orecchini a cerchio",
+      "cerchi alle orecchie"
+    ],
+    "detail:bow": [
+      "fiocco",
+      "fiocchetto"
+    ],
+    "detail:hairclip": [
+      "elastico per capelli",
+      "fermaglio",
+      "mollettina",
+      "molletta",
+      "hairclip"
+    ],
+    "detail:cape": [
+      "mantello",
+      "colletto alto",
+      "vampiro",
+      "vampira",
+      "dracula",
+      "mantellina"
+    ],
+    "detail:lashes": [
+      "ciglia",
+      "ciglia lunghe",
+      "ciglione",
+      "ciglia finte"
+    ],
+    "detail:eyeshadow": [
+      "ombretto",
+      "trucco",
+      "truccata",
+      "makeup",
+      "eyeliner",
+      "matita nera"
+    ],
+    "detail:fangs": [
+      "canini",
+      "zanne",
+      "denti da vampiro",
+      "vampiro",
+      "vampira",
+      "dracula"
+    ],
+    "skin:green": [
+      "pelle verde",
+      "alieno",
+      "aliena",
+      "orco"
+    ],
+    "skin:blue": [
+      "pelle blu",
+      "pelle azzurra"
+    ],
+    "skin:grey": [
+      "pelle grigia",
+      "npc",
+      "zombi"
+    ],
+    "skin:purple": [
+      "pelle viola"
+    ],
+    "eyewear:eyepatch": [
+      "pirata",
+      "benda da pirata"
+    ],
+    "hairColor:white": [
+      "babbo natale",
+      "scienziato"
+    ],
+    "clothesColor:black": [
+      "rockstar",
+      "metallaro",
+      "metalhead"
+    ],
+    "detail:gum": [
+      "gomma da masticare",
+      "bolla di gomma",
+      "palloncino di gomma",
+      "cicca"
+    ],
+    "detail:lollipop": [
+      "lecca lecca",
+      "leccalecca",
+      "chupa chups"
+    ],
+    "detail:toothpick": [
+      "stuzzicadenti",
+      "filo d erba",
+      "filo di paglia"
+    ],
+    "detail:rose": [
+      "rosa tra i denti",
+      "rosa in bocca"
+    ],
+    "detail:bowtie": [
+      "farfallino",
+      "bowtie",
+      "cameriere",
+      "cameriera"
+    ],
+    "detail:badge": [
+      "cartellino",
+      "tesserino",
+      "programmatore",
+      "programmatrice",
+      "sviluppatore"
+    ],
+    "detail:pencilEar": [
+      "matita dietro l orecchio",
+      "matita"
+    ],
+    "detail:flowerEar": [
+      "fiore dietro l orecchio",
+      "fiore nei capelli",
+      "fiore all orecchio"
+    ],
+    "detail:sunglassesHead": [
+      "occhiali in testa",
+      "occhiali sulla testa",
+      "occhiali da sole in testa"
+    ],
+    "detail:earbuds": [
+      "auricolari",
+      "airpods",
+      "cuffiette"
+    ],
+    "face:heart": [
+      "viso a cuore",
+      "faccia a cuore"
+    ],
+    "face:wide": [
+      "viso largo",
+      "faccia larga",
+      "faccione"
+    ],
+    "brows:raised": [
+      "sopracciglio alzato",
+      "un sopracciglio alzato",
+      "sospettoso",
+      "sospettosa",
+      "scettico",
+      "scettica"
+    ],
+    "detail:doubleChin": [
+      "doppio mento"
+    ],
+    "detail:dimples": [
+      "fossetta"
+    ],
+    "detail:cheekbones": [
+      "zigomi",
+      "zigomi alti",
+      "zigomi pronunciati"
+    ],
+    "clothesColor:blue": [
+      "poliziotto",
+      "poliziotta"
+    ],
+    "hatColor:blue": [
+      "poliziotto",
+      "poliziotta"
+    ],
+    "hairColor:black": [
+      "metallaro",
+      "metalhead"
+    ],
+    "hairColor:blond": [
+      "surfista"
+    ],
+    "clothesColor:green": [
+      "soldato",
+      "militare"
+    ],
+    "hatColor:yellow": [
+      "contadino"
+    ],
+    "clothesColor:red": [
+      "boscaiolo",
+      "woodchopper",
+      "taglialegna"
+    ],
+    "hairColor:grey": [
+      "nonna"
+    ],
+    "hair:mullet": [
+      "capelli a triglia",
+      "triglia",
+      "taglio mullet"
+    ],
+    "hair:middlePart": [
+      "riga in mezzo",
+      "riga centrale",
+      "frangia a tendina"
+    ],
+    "hair:shag": [
+      "scalato",
+      "scalati",
+      "capelli scalati",
+      "taglio sfilato",
+      "sfilati"
+    ],
+    "hair:highPonytail": [
+      "coda alta"
+    ],
+    "hair:afroPuffs": [
+      "due palle afro"
+    ],
+    "hat:bucket": [
+      "cappello da pescatore",
+      "pescatora",
+      "cappellino da pescatore"
+    ],
+    "hat:party": [
+      "cappellino da festa",
+      "cappello da festa",
+      "compleanno",
+      "festa"
+    ],
+    "hat:fedora": [
+      "borsalino",
+      "cappello italiano",
+      "capello italiano"
+    ],
+    "eyewear:hearts": [
+      "occhiali a cuore",
+      "occhiali cuore",
+      "occhiali a forma di cuore"
+    ],
+    "detail:earmuffs": [
+      "paraorecchie",
+      "scaldaorecchie",
+      "earmuffs"
+    ],
+    "facial:handlebar": [
+      "baffi a manubrio",
+      "baffoni a manubrio",
+      "baffi arricciati",
+      "handlebar mustache",
+      "handlebar moustache"
+    ],
+    "clothes:overalls": [
+      "salopette",
+      "tuta da lavoro",
+      "meccanico",
+      "meccanica"
+    ],
+    "clothes:puffer": [
+      "piumino",
+      "piumino imbottito",
+      "giubbotto imbottito"
+    ],
+    "clothes:polo": [
+      "maglia polo"
+    ],
+    "clothes:vest": [
+      "gilet",
+      "panciotto"
+    ],
+    "clothes:apron": [
+      "grembiule",
+      "grembiulino",
+      "cuoco",
+      "barista",
+      "fornaio",
+      "grembiule da cucina"
+    ],
+    "clothes:varsity": [
+      "giubbotto college",
+      "giacca college",
+      "letterman jacket"
+    ],
+    "clothes:openShirt": [
+      "camicia aperta",
+      "camicia sbottonata",
+      "camicia slacciata"
+    ],
+    "eyewear:slim": [
+      "occhiali da matrix",
+      "occhiali alla matrix",
+      "occhiali sottili",
+      "occhialini da sole",
+      "occhiali da sole sottili"
+    ],
+    "age:child": [
+      "bambina",
+      "bimbo",
+      "ragazzino",
+      "bambino",
+      "bimba",
+      "piccola",
+      "ragazzina",
+      "bambino piccolo"
+    ],
+    "age:young": [
+      "giovane",
+      "ragazzo",
+      "ragazza",
+      "adolescente",
+      "studente",
+      "studentessa",
+      "teenager",
+      "giovanotto",
+      "ragazzo giovane"
+    ],
+    "age:old": [
+      "vecchio",
+      "anziano",
+      "nonno",
+      "nonna",
+      "vecchietto",
+      "anziana",
+      "vecchia",
+      "vecchietta",
+      "nonnino",
+      "nonnina",
+      "pensionato",
+      "pensionata",
+      "signore anziano"
+    ],
+    "skin:dark": [
+      "pelle scura",
+      "carnagione scura",
+      "pelle nera",
+      "di colore"
+    ],
+    "skin:tan": [
+      "abbronzato",
+      "olivastro",
+      "surfista",
+      "abbronzata",
+      "pelle abbronzata",
+      "olivastra"
+    ],
+    "skin:pale": [
+      "pallido",
+      "pelle chiara",
+      "carnagione chiara",
+      "vampiro",
+      "vampira",
+      "dracula",
+      "pallida",
+      "pelle chiarissima",
+      "cadaverico"
+    ],
+    "hat:halo": [
+      "aureola",
+      "angelo"
+    ],
+    "pattern:dots": [
+      "a pois",
+      "pois",
+      "a pallini"
+    ]
+  },
+  "colors": {
+    "black": [
+      "nero",
+      "nera",
+      "nere",
+      "scuro",
+      "scura",
+      "scuri",
+      "scure",
+      "corvino",
+      "corvini",
+      "neri",
+      "corvina"
+    ],
+    "white": [
+      "bianche",
+      "platino",
+      "platinati",
+      "platinata",
+      "bianco",
+      "bianca",
+      "bianchi"
+    ],
+    "grey": [
+      "grigio",
+      "grigia",
+      "grigi",
+      "grigie",
+      "argento",
+      "argentato",
+      "argentati",
+      "argentata"
+    ],
+    "brown": [
+      "marrone",
+      "marroni",
+      "cammello",
+      "cuoio"
+    ],
+    "red": [
+      "rosso",
+      "rossa",
+      "rossi",
+      "rosse",
+      "bordò",
+      "borgogna",
+      "cremisi"
+    ],
+    "orange": [
+      "arancione",
+      "arancioni"
+    ],
+    "yellow": [
+      "giallo",
+      "gialla",
+      "gialli",
+      "gialle",
+      "oro",
+      "dorato",
+      "dorata",
+      "dorati"
+    ],
+    "green": [
+      "verde",
+      "verdi",
+      "verde militare",
+      "verde oliva",
+      "cachi",
+      "verde fluo",
+      "verde neon",
+      "smeraldo",
+      "kaki"
+    ],
+    "blue": [
+      "blu",
+      "azzurro",
+      "azzurra",
+      "azzurri",
+      "azzurre",
+      "turchese",
+      "turchesi",
+      "ciano",
+      "petrolio",
+      "blu scuro"
+    ],
+    "purple": [
+      "lilla",
+      "lavanda",
+      "viola",
+      "malva"
+    ],
+    "pink": [
+      "fucsia",
+      "fuxia",
+      "rosa fluo",
+      "rosa"
+    ]
+  },
+  "hairOnlyColors": {
+    "blond": [
+      "biondo",
+      "bionda",
+      "biondi",
+      "blond",
+      "biondo platino",
+      "bionda platino",
+      "biondi platino",
+      "platinum blond"
+    ],
+    "brown": [
+      "castano",
+      "castana",
+      "castani",
+      "bruna",
+      "moro",
+      "mora"
+    ],
+    "grey": [
+      "brizzolato",
+      "grigiastro"
+    ],
+    "red": [
+      "rosso di capelli",
+      "rossiccio"
+    ]
+  },
+  "colorNouns": {
+    "background": [
+      "sfondo"
+    ],
+    "hair": [
+      "capelli",
+      "chioma"
+    ],
+    "eye": [
+      "occhi",
+      "occhio"
+    ],
+    "clothes": [
+      "vestito",
+      "vestita",
+      "vestiti",
+      "maglia",
+      "abito",
+      "gonna"
+    ],
+    "skin": [
+      "pelle",
+      "carnagione",
+      "incarnato"
+    ]
+  },
+  "contextual": {
+    "hair:long": [
+      "lungo",
+      "lunga",
+      "lunghi",
+      "lunghe"
+    ],
+    "clothes:openShirt": [
+      "aperta",
+      "aperte",
+      "sbottonata"
+    ],
+    "hair:short": [
+      "corto",
+      "corti",
+      "corte",
+      "corta"
+    ],
+    "eyes:big": [
+      "grande",
+      "grandi"
+    ],
+    "eyes:small": [
+      "piccoli",
+      "piccolo"
+    ]
+  },
+  "ignored": [
+    "scienziato pazzo",
+    "uomo",
+    "maschio",
+    "tizio",
+    "tipo",
+    "https",
+    "describble",
+    "enorme",
+    "enormi",
+    "papà",
+    "mom",
+    "guance rosse",
+    "guance rosa",
+    "persona",
+    "mamma",
+    "volto",
+    "sulla",
+    "sullo",
+    "sul",
+    "davanti",
+    "fronte",
+    "mento",
+    "sopracciglia",
+    "orecchie",
+    "orecchie nascoste",
+    "nascoste",
+    "occidentale",
+    "guance",
+    "denti",
+    "naso",
+    "testa",
+    "tanti",
+    "tante",
+    "pupilla",
+    "pupille",
+    "iride",
+    "folte",
+    "hockey"
+  ],
+  "negations": [
+    "senza",
+    "niente",
+    "nessun",
+    "nessuna",
+    "togli",
+    "togliere",
+    "rimuovi",
+    "leva",
+    "mai"
+  ],
+  "scopeBreakers": [
+    "pero",
+    "ma",
+    "solo"
+  ]
+}

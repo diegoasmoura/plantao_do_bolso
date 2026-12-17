@@ -1,0 +1,11 @@
+/* De Olho no Bolso: cor e transição de cada fase (telão e celular). As estampas dão lugar às fotos. */
+[data-fase=espelho]{--t:215}[data-fase=espelho_r]{--t:165}[data-fase=desafio]{--t:285}[data-fase=desafio_r]{--t:145}
+[data-fase=parcial]{--t:80}[data-fase=conta]{--t:250}[data-fase=raiox]{--t:320}[data-fase=podio]{--t:25}
+[data-para=espelho]::view-transition-old(cena){animation-name:cena-empurra-sai}[data-para=espelho]::view-transition-new(cena){animation-name:cena-empurra}
+[data-para=espelho_r]::view-transition-new(cena){animation-name:cena-varre}
+[data-para=desafio]::view-transition-new(cena){animation-name:cena-diagonal}
+[data-para=desafio_r]::view-transition-old(cena){animation-name:cena-carimbo-sai}[data-para=desafio_r]::view-transition-new(cena){animation-name:cena-carimbo}
+[data-para=parcial]::view-transition-old(cena){animation-name:cena-sobe-sai}[data-para=parcial]::view-transition-new(cena){animation-name:cena-sobe}
+[data-para=conta]::view-transition-new(cena){animation-name:cena-iris}
+[data-para=raiox]::view-transition-new(cena){animation-name:cena-quadros}
+[data-para=podio]::view-transition-new(cena){animation-name:cena-portas}

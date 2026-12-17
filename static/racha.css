@@ -1,0 +1,18 @@
+/* Tela dividida: duas metades, e cada herói anda para o lado escolhido no celular. */
+.dividida{display:grid;grid-template-rows:auto minmax(0,1fr);gap:1.2rem}
+.dividida .manchete h1{font-size:4.4rem;flex:none;padding:1rem 1.8rem}.dividida .manchete .selo{font-size:2.2rem;padding:.6rem 1.4rem .5rem}
+#racha{position:relative;display:grid;grid-template:minmax(0,1fr) 26%/1fr 1fr;min-height:0;min-width:0;overflow:clip}
+.metade{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.2rem 1.8rem;background:color-mix(in srgb,var(--alta) 62%,transparent);color:var(--tinta)}
+.metade.m1{background:color-mix(in srgb,var(--alerta) 66%,transparent);color:#fff;flex-direction:row-reverse}
+.metade h2{line-height:1}.metade b{font:700 5.4rem/1 var(--placar)}
+.m0 b{margin-right:7.5rem}.m1 b{margin-left:7.5rem}
+#racha #relogio-grande{grid-area:auto;position:absolute;left:50%;top:0;width:13rem;height:7rem;transform:translateX(-50%);z-index:70}
+#racha #relogio-grande #tempo{height:7rem;font-size:6rem;padding-top:.4rem}
+.espera{grid-column:1/-1;background:var(--barra);text-align:center;font:700 2rem/1 var(--cond);font-stretch:condensed;padding:.8rem;color:var(--suave)}
+#racha>span{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.45,.05,.3,1);z-index:2}
+#racha>span .avatar{background:none;overflow:visible}
+#racha>.anda{z-index:60!important}#racha>.anda .avatar{animation:racha-passo .25s 4 alternate}
+@keyframes racha-passo{to{transform:translateY(-14%) rotate(6deg)}}
+@media(max-aspect-ratio:1/1){.metade{padding:1.2rem}.metade h2{--teto:2.8rem}.metade b{font-size:3.6rem}#racha #relogio-grande{width:8rem}.m0 b{margin-right:4rem}.m1 b{margin-left:4rem}}
+@media(prefers-reduced-motion:reduce){#racha>span{transition:none}}
+main:has(.dividida){padding-bottom:1.6rem!important}.metade h2{background:var(--claro);color:var(--tinta);padding:.6rem 1.2rem}.metade b{text-shadow:0 .2rem 0 #0006}.metade{color:#fff}

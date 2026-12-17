@@ -1,0 +1,28 @@
+/* Plantão do Bolso no celular: respostas, perfil e mesa, sobre o visual da versão B */
+.cel header{min-height:70px}.cel header b{font-size:18px}
+.ops{display:grid;gap:10px}
+.op{min-height:62px;padding:12px 16px;border:3px solid #3b7383;background:var(--papel);color:var(--gelo);font-size:18px;font-weight:700;line-height:1.25;text-align:left}
+.op[aria-pressed=true]{background:var(--gelo);color:var(--k);border-color:var(--fogo);box-shadow:inset 10px 0 0 var(--fogo);padding-left:24px}
+.numeros{grid-template-columns:repeat(3,1fr)}.numeros .op{font:italic 900 40px/1 var(--tit);text-align:center;min-height:92px;padding:12px}
+.checagem{grid-template-columns:1fr 1fr}.checagem .op{min-height:118px;text-align:center;font-size:20px;padding:10px}
+.op.fato{background:#22cfc2;border-color:#22cfc2;color:var(--k)}.op.boato{background:var(--fogo);border-color:var(--fogo);color:#fff}
+.op.palpite{background:none;color:var(--gelo);min-height:84px;font-size:18px}
+.checagem .op[aria-pressed=true]{box-shadow:0 0 0 4px var(--noite),0 0 0 9px #fff;z-index:1}
+.op.fato.palpite[aria-pressed=true]{background:#14595c}.op.boato.palpite[aria-pressed=true]{background:#6d1c12}
+.recado{text-align:center;font-size:16px;margin-top:4px}
+.cartao p+h1,.cartao h1+p,.cartao p+h2{margin-top:8px}.cel .centro p{font-size:17px;line-height:1.4}
+.passo{width:100%;background:var(--gelo);color:var(--k);padding:14px 18px;text-align:left}.passo b{color:#b3230f}
+.mesa{width:100%;background:var(--fogo);color:#fff;padding:12px;display:flex;align-items:center;justify-content:center;gap:16px;font:italic 900 34px/1 var(--tit);text-transform:uppercase}
+.mesa b{font-size:130px;line-height:.85}
+.colegas{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.colegas div{min-width:0}.colegas span{display:block;margin-top:5px;font-size:14px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.lados{grid-template-columns:1fr 1fr}.lados .op{min-height:38vh;text-align:center;font:italic 900 30px/1.05 var(--tit);text-transform:uppercase;padding:12px;background:#22cfc2;border-color:#22cfc2;color:var(--k)}
+.lados .op:last-child{background:var(--fogo);border-color:var(--fogo);color:#fff}.lados .op[aria-pressed=true]{padding:12px;box-shadow:0 0 0 4px var(--noite),0 0 0 9px #fff;z-index:1}
+/* confirmar: fica sempre à vista, no pé da tela */
+.confirmar,.feito{position:sticky;bottom:0;z-index:2;margin:auto -14px -14px;padding:12px 14px 14px;background:var(--k);text-align:center}
+.confirmar .botao.larga{position:static;min-height:62px;font-size:22px}.confirmar p{min-height:22px;margin-top:8px;font-size:16px}
+.feito{background:#22cfc2;color:var(--k);animation:feito .35s both cubic-bezier(.3,1.5,.5,1)}.feito b{display:block;font:italic 900 28px/1.1 var(--tit);text-transform:uppercase}.feito b::before{content:"✓ "}.feito span{font-size:17px;font-weight:600}
+@keyframes feito{from{transform:translateY(40%)}}
+.op:disabled{color:inherit;cursor:default;opacity:.45}.op[aria-pressed=true]:disabled{opacity:1;color:var(--k)}.op.boato[aria-pressed=true]:disabled,.lados .op:last-child[aria-pressed=true]:disabled,.op.palpite[aria-pressed=true]:disabled{color:#fff}
+.lados .op{min-height:34vh}
+/* o aviso "Voltar ao meu lugar" ocupa o pé da tela: a confirmação fica logo acima dele */
+body:has(#voltar) .cel{min-height:calc(100dvh - 48px)}body:has(#voltar) :is(.confirmar,.feito){bottom:48px}

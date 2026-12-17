@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Telão: Sobreviva ao Mercado</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/estilo.css"></head>
+<body><div class="telao"><div class="topo"><span class="tit">SOBREVIVA AO MERCADO</span><b id="info"></b><span id="tempo" hidden></span></div>
+<main id="app"></main>
+<div class="pe"><span id="msg" role="status"></span><span><button class="botao claro" id="reiniciar">Reiniciar</button>
+<button class="botao claro" id="auto"></button> <button class="botao" id="avancar"></button></span></div></div>
+<div class="aviso" role="status">Reconectando...</div>
+<script src="/static/comum.js"></script><script>
+let e = null, url = '', herois = [], vagas = [];
+const elenco = fetch('/herois').then(r => r.json()).then(l => { herois = l; });
+const chave = new URLSearchParams(location.search).get('chave') || '';
+const con = conectar(() => '/ws/telao?chave=' + encodeURIComponent(chave), async m => {
+  await elenco;
+  if (m.tipo === 'erro') { $('#msg').textContent = m.texto; return; }
+  const mudou = !e || e.fase !== m.fase || e.rodada !== m.rodada;
+  if (mudou) liberado = performance.now() + 800;
+  e = m; marcarTempo(m); $('#msg').textContent = '';
+  if (mudou) $('#app').innerHTML = telas[m.fase]();
+  if (m.fase === 'lobby') { ajustarGrade(); atualizarGrade(); }
+  $('#info').textContent = m.fase === 'lobby' ? `${m.total} de ${m.maximo} na sala · ${m.jogadores.length} já escolheram`
+    : m.fase === 'decisao' ? `Rodada ${m.rodada} de ${m.rodadas} · ${m.confirmados} de ${m.online} já investiram`
+    : m.fase === 'final' ? 'Fim de jogo' : `Rodada ${m.rodada} de ${m.rodadas}`;
+  $('#auto').textContent = m.automatico ? 'Pausar avanço' : 'Avanço automático';
+  $('#avancar').textContent = {lobby:'Começar', decisao:'Fechar mercado'}[m.fase] || 'Avançar';
+  $('#avancar').hidden = $('#auto').hidden = m.fase === 'final';
+  $('#reiniciar').hidden = m.fase === 'lobby';
+});
+fetch('/endereco').then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; const x = $('#url'); if (x) x.textContent = url; });
+// Trava curta: um clique duplo não pode pular a tela que acabou de abrir.
+let liberado = 0;
+$('#avancar').onclick = () => {
+  if (performance.now() < liberado) return;
+  liberado = performance.now() + 800; con.enviar({acao:'avancar', fase:e.fase});
+};
+$('#auto').onclick = () => con.enviar({acao:'automatico'});
+$('#reiniciar').onclick = () => confirm('Voltar ao início e zerar a partida?') && con.enviar({acao:'reiniciar'});
+
+function ajustarGrade() {
+  const g = $('.grade'), n = herois.length, L = g.clientWidth, A = g.clientHeight, vao = innerWidth * .004;
+  let lado = 0, col = 1;
+  for (let c = 1; c <= n; c++) {
+    const l = Math.min((L - vao * (c - 1)) / c, (A / Math.ceil(n / c) - vao) / 1.38);
+    if (l > lado) { lado = l; col = c; }
+  }
+  g.style.setProperty('--col', col); g.style.setProperty('--lado', lado + 'px');
+}
+function vaga(h) {
+  const p = e.jogadores.find(j => j.heroi === h.heroi);
+  return p ? `<button class="heroi pego ${p.online ? '' : 'fora'}" title="Clique para remover" onclick="confirm('Remover este herói?')&&con.enviar({acao:'remover',heroi:${h.heroi}})">${avatar(h)}<span>${h.nome}</span></button>`
+    : `<div class="heroi vago">${avatar(h)}<span>${h.nome}</span></div>`;
+}
+// Só troca as vagas que mudaram, para a animação tocar apenas em quem acabou de entrar.
+function atualizarGrade() {
+  herois.forEach((h, i) => {
+    const novo = vaga(h), el = $('.grade').children[i];
+    if (vagas[i] !== novo) { vagas[i] = novo; el.outerHTML = novo; }
+  });
+}
+addEventListener('resize', () => e?.fase === 'lobby' && ajustarGrade());
+
+const telas = {
+  lobby: () => `<div class="lobby"><div class="quadro entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=o" alt="QR code para entrar"><p id="url">${url}</p></div>
+    <div class="grade">${(vagas = herois.map(vaga)).join('')}</div></div>`,
+  decisao: () => `<div class="quadro manchete"><h1>${e.manchete}</h1><p>${e.pista}</p><p><b>Onde você põe seu dinheiro? Decida no celular.</b></p></div>`,
+  turma: () => {
+    const l = [...e.ativos, {id:'parado', nome:'Sem investir', icone:'😴', cor:'#b9ad8e'}], max = Math.max(...l.map(a => e.divisao[a.id]), 1);
+    return `<div class="quadro barras"><h1 style="font-size:2.4em">Onde a turma colocou o dinheiro</h1>${l.map(a =>
+      `<div class="barra"><span>${a.icone} ${a.nome}</span><div class="trilho"><i style="left:0;width:${e.divisao[a.id]/max*100}%;background:${a.cor}"></i></div><span class="val">${Math.round(e.divisao[a.id])}%</span></div>`).join('')}</div>`;
+  },
+  revelacao: () => {
+    const v = Object.values(e.retornos), lo = Math.min(0, ...v), hi = Math.max(0, ...v), t = hi - lo, z = -lo / t * 100;
+    return `<div class="revela"><div class="quadro barras">${e.ativos.map(a => { const r = e.retornos[a.id], w = Math.abs(r) / t * 100;
+      return `<div class="barra"><span>${a.icone} ${a.nome}</span><div class="trilho zero" style="--z:${z}%"><i style="left:${r < 0 ? z - w : z}%;width:${w}%;background:${a.cor}"></i></div><span class="val ${sinal(r)}">${pct(r)}</span></div>`; }).join('')}</div>
+      <aside><div class="quadro"><p>Isso aconteceu em</p><div class="ano">${e.ano}</div></div>
+      ${e.imprevisto ? `<div class="quadro"><h2 style="font-size:1.9em">${e.imprevisto.icone} ${e.imprevisto.titulo}</h2><p>Todos pagam ${reais(e.imprevisto.valor)}. Quem não tinha reserva paga 20% a mais sobre o que faltou.</p></div>` : ''}
+      <div class="quadro licao">${e.licao}</div></aside></div>`;
+  },
+  ranking: () => `<div class="rank">${e.ranking.map(p => { const d = p.anterior ? p.anterior - p.posicao : 0;
+    return `<div class="quadro pos"><span class="num">${p.posicao ?? '–'}</span>${avatar(p, {vivo:true, humor: p.posicao === 1 ? 'vitoria' : d < 0 ? 'derrota' : ''})}<span class="nome">${p.nome}${d ? `<small class="${sinal(d)}">${d > 0 ? '▲ subiu' : '▼ caiu'} ${Math.abs(d)}</small>` : ''}</span><span class="grana">${reais(p.patrimonio)}</span></div>`; }).join('')}</div>`,
+  final: () => `<div class="final">${e.premios.map(p => `<div class="quadro premio"><span class="ic">${p.icone}</span><h2>${p.titulo}</h2>${avatar(p.jogador, {vivo:true, humor: p.titulo === 'Mão de alface' ? 'derrota' : 'vitoria'})}<b>${p.jogador.nome}</b><p>${p.motivo}</p></div>`).join('')}</div>`,
+};
+</script></body></html>

@@ -1,0 +1,70 @@
+/* Cada fase tem a sua cor, a sua estampa e a sua transição. Para trocar, edite a tabela abaixo.
+   A claridade é sempre a mesma: muda só o tom (--t), então o contraste do texto não varia.
+   --n é o número da pergunta ou da rodada: cada uma puxa o tom um pouco mais. */
+[data-fase=lobby]{--t:200}
+[data-fase=abertura]{--t:25}
+[data-fase=aposta]{--t:300}
+[data-fase=apostou]{--t:335}
+[data-fase=habito]{--t:255}
+[data-fase=habito_r]{--t:160}
+[data-fase=virada]{--t:40}
+[data-fase=fato]{--t:285}
+[data-fase=checando]{--t:230}
+[data-fase=fato_r]{--t:145}
+[data-fase=placar]{--t:80}
+[data-fase=retrato]{--t:320}
+[data-fase=perfil]{--t:180}
+[data-fase=mesas]{--t:60}
+[data-fase=missao]{--t:265}
+[data-fase=fim]{--t:15}
+[data-fase=decisao]{--t:255}
+[data-fase=turma]{--t:160}
+[data-fase=revelacao]{--t:300}
+[data-fase=ranking]{--t:80}
+[data-fase=final]{--t:25}
+[data-fase=fato_r][data-tom=boato]{--t:20}
+@supports (color:oklch(.2 .1 20)){
+[data-fase]{--H:calc(var(--t) + var(--n,0)*14);--fundo-tv:oklch(.25 .075 var(--H));--barra:oklch(.16 .045 var(--H));--placa:oklch(.335 .08 var(--H));
+ --placa2:oklch(.42 .09 var(--H));--risco:oklch(.48 .085 var(--H));--suave:oklch(.86 .045 var(--H));--traco:oklch(.295 .085 var(--H))}
+}
+
+/* telão: a estampa desliza por trás do conteúdo */
+.telao main{position:relative;isolation:isolate;overflow:clip;background:var(--fundo-tv);view-transition-name:cena}
+.telao main::before{content:"";position:absolute;inset:-24rem;z-index:-1;pointer-events:none;animation:cena-desliza 16s linear infinite}
+@keyframes cena-desliza{to{transform:translate(12rem,12rem)}}
+@keyframes cena-respira{to{transform:scale(1.12)}}
+[data-fase=lobby] .telao main::before,[data-fase=fato_r] .telao main::before{background:repeating-linear-gradient(135deg,var(--traco) 0 25%,transparent 0 50%) 0 0/12rem 12rem}
+[data-fase=aposta] .telao main::before,[data-fase=retrato] .telao main::before{background:radial-gradient(circle,var(--traco) 30%,transparent 31%) 0 0/6rem 6rem}
+[data-fase=habito] .telao main::before,[data-fase=mesas] .telao main::before{background:linear-gradient(var(--traco) .4rem,transparent 0) 0 0/6rem 6rem,linear-gradient(90deg,var(--traco) .4rem,transparent 0) 0 0/6rem 6rem}
+[data-fase=habito_r] .telao main::before,[data-fase=checando] .telao main::before,[data-fase=turma] .telao main::before{background:linear-gradient(var(--traco) 50%,transparent 0) 0 0/100% 6rem}
+[data-fase=virada] .telao main::before,[data-fase=missao] .telao main::before,[data-fase=final] .telao main::before{background:conic-gradient(var(--traco) 25%,transparent 0 50%,var(--traco) 0 75%,transparent 0) 0 0/12rem 12rem}
+[data-fase=abertura] .telao main::before,[data-fase=perfil] .telao main::before,[data-fase=decisao] .telao main::before{background:linear-gradient(135deg,var(--traco) 25%,transparent 0) 0 0/6rem 12rem,linear-gradient(45deg,var(--traco) 25%,transparent 0) 0 0/6rem 12rem}
+[data-fase=fato] .telao main::before,[data-fase=fim] .telao main::before,[data-fase=revelacao] .telao main::before{background:linear-gradient(135deg,var(--traco) 50%,transparent 0) 0 0/6rem 6rem}
+[data-fase=apostou] .telao main::before,[data-fase=placar] .telao main::before,[data-fase=ranking] .telao main::before{background:repeating-radial-gradient(circle at 78% 70%,var(--traco) 0 3rem,transparent 0 7rem);animation:cena-respira 5s ease-in-out infinite alternate}
+
+/* transições: a tela antiga fica embaixo, a nova entra por cima */
+:root{view-transition-name:none}
+.cel{view-transition-name:cena}
+::view-transition-group(cena){overflow:clip;animation-duration:.01s}
+::view-transition-old(cena),::view-transition-new(cena){mix-blend-mode:normal;animation:none;animation-duration:.65s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.6,0,.2,1)}
+@property --abre{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes cena-varre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}[data-para=lobby]::view-transition-new(cena){animation-name:cena-varre}
+@keyframes cena-iris{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(72% at 50% 50%)}}[data-para=abertura]::view-transition-new(cena),[data-para=perfil]::view-transition-new(cena),[data-para=revelacao]::view-transition-new(cena){animation-name:cena-iris}
+@keyframes cena-portas{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}[data-para=virada]::view-transition-new(cena),[data-para=fim]::view-transition-new(cena),[data-para=final]::view-transition-new(cena){animation-name:cena-portas}
+@keyframes cena-diagonal{from{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%)}to{clip-path:polygon(0 0,140% 0,100% 100%,0 100%)}}[data-para=fato]::view-transition-new(cena),[data-para=decisao]::view-transition-new(cena){animation-name:cena-diagonal}
+@keyframes cena-quadros{from{clip-path:inset(50% 50%)}50%{clip-path:inset(38% 0)}to{clip-path:inset(0)}}[data-para=retrato]::view-transition-new(cena){animation-name:cena-quadros}
+@keyframes cena-empurra-sai{to{transform:translateX(-100%)}}[data-para=habito]::view-transition-old(cena),[data-para=mesas]::view-transition-old(cena){animation-name:cena-empurra-sai}
+@keyframes cena-empurra{from{transform:translateX(100%)}}[data-para=habito]::view-transition-new(cena),[data-para=mesas]::view-transition-new(cena){animation-name:cena-empurra}
+@keyframes cena-sobe-sai{to{transform:translateY(-100%)}}[data-para=placar]::view-transition-old(cena),[data-para=ranking]::view-transition-old(cena){animation-name:cena-sobe-sai}
+@keyframes cena-sobe{from{transform:translateY(100%)}}[data-para=placar]::view-transition-new(cena),[data-para=ranking]::view-transition-new(cena){animation-name:cena-sobe}
+@keyframes cena-queda-sai{to{transform:translateY(12%) scale(.92);filter:brightness(.3)}}[data-para=aposta]::view-transition-old(cena),[data-para=missao]::view-transition-old(cena){animation-name:cena-queda-sai}
+@keyframes cena-queda{from{transform:translateY(-100%)}70%{transform:none}84%{transform:translateY(-3%)}to{transform:none}}[data-para=aposta]::view-transition-new(cena),[data-para=missao]::view-transition-new(cena){animation-name:cena-queda}
+@keyframes cena-zoom-sai{to{transform:scale(1.7);opacity:0}}[data-para=apostou]::view-transition-old(cena){animation-name:cena-zoom-sai}
+@keyframes cena-zoom{from{transform:scale(.55);opacity:0}}[data-para=apostou]::view-transition-new(cena){animation-name:cena-zoom}
+@keyframes cena-carimbo-sai{to{filter:brightness(.4)}}[data-para=fato_r]::view-transition-old(cena){animation-name:cena-carimbo-sai}
+@keyframes cena-carimbo{from{transform:scale(1.5) rotate(-5deg);opacity:0}60%{opacity:1}to{transform:none}}[data-para=fato_r]::view-transition-new(cena){animation-name:cena-carimbo}
+@keyframes cena-persiana{from{--abre:0%}to{--abre:100%}}[data-para=habito_r]::view-transition-new(cena),[data-para=turma]::view-transition-new(cena){animation-name:cena-persiana;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(var(--abre)*.125),transparent 0 12.5%);mask:repeating-linear-gradient(90deg,#000 0 calc(var(--abre)*.125),transparent 0 12.5%)}
+@keyframes cena-chuvisco{0%{clip-path:inset(0 0 92% 0)}20%{clip-path:inset(60% 0 12% 0)}40%{clip-path:inset(18% 0 55% 0)}60%{clip-path:inset(35% 0 5% 0)}80%{clip-path:inset(5% 0 30% 0)}to{clip-path:inset(0)}}[data-para=checando]::view-transition-new(cena){animation-name:cena-chuvisco;animation-timing-function:steps(1,end)}
+
+@media(max-width:600px){::view-transition-old(cena),::view-transition-new(cena){animation-duration:.4s}}
+@media(prefers-reduced-motion:reduce){.telao main::before{animation:none}}

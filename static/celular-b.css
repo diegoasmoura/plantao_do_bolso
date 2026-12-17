@@ -1,0 +1,31 @@
+/* Celular, versão B: Torneio de luta */
+:root{--k:#0b0f12;--papel:#143543;--fogo:#e0301a;--verde:#22cfc2;--rubro:#ff7a5e;--gelo:#eef7f5;--noite:#0a1b25;
+ --tit:"Avenir Next Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",Arial,sans-serif}
+body{--noite:var(--fundo-tv,#0a1b25);--papel:var(--placa,#143543);background:linear-gradient(98deg,transparent 0 45%,var(--traco,#0e2531) 45% 80%,transparent 80%) fixed var(--noite);color:var(--gelo);font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+h1,h2{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:0;line-height:1}
+.quadro{border:0;box-shadow:none;background:var(--papel)}
+.botao{border:0;box-shadow:none;background:var(--fogo);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:0;min-height:54px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.botao:active{transform:scale(.97);box-shadow:none}.botao:disabled{background:var(--placa2,#1f4a5a);color:#a9c3c9}
+.claro{background:var(--gelo);color:var(--k)}
+.cel header{margin:-14px -14px 0;padding:0 14px 0 0;background:linear-gradient(98deg,var(--fogo) 0 76px,var(--k) 76.5px)}
+.cel header .avatar{width:70px;background:none}
+.grana{font-weight:900;color:#22cfc2}
+.cel #tempo{border:0;border-radius:0;width:70px;height:52px;font-size:34px;font-weight:900;background:var(--gelo);color:var(--k);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}.cel #tempo.urgente{background:var(--fogo);color:#fff}
+.linha{border-color:var(--placa2,#1f4a5a)}.mm{border:0;background:var(--placa2,#1f4a5a);color:#fff}.linha output{font-weight:900}
+/* retrato recortado, com contorno branco */
+.avatar.vivo{border:0;border-radius:0;background:none;overflow:visible;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 -3px #fff)}
+.cel .centro{width:100%}.cel .centro>.avatar{position:relative;width:min(64vw,32vh,280px);margin-bottom:-14px}
+.cel .centro>.avatar+*{position:relative;width:100%;padding:12px 14px;background:var(--fogo);color:#fff}
+.cel .centro>.avatar+.cartao{background:var(--papel);border-top:6px solid var(--fogo)}
+/* seleção: lutador em destaque e elenco inclinado */
+.lutador{top:0;margin:-14px -14px 0;padding:0;gap:0;grid-template-columns:47% 1fr;height:204px;min-height:0;align-items:end;overflow:hidden;background:linear-gradient(98deg,var(--fogo) 0 44%,var(--k) 44.3%)}
+#foto{align-self:end}#foto .avatar{width:112%;margin-left:-8%}
+.rotulo{display:block;position:absolute;right:0;top:12px;background:var(--gelo);color:var(--k);font:italic 900 15px/1 var(--tit);text-transform:uppercase;padding:7px 14px 6px 18px;clip-path:polygon(7px 0,100% 0,100% 100%,0 100%)}
+.ficha{align-self:stretch;padding:46px 12px 8px 14px;display:flex;flex-direction:column;justify-content:center}
+.lutador h1{font-size:27px}.lutador p{font-size:15px}.lutador #dica{font-size:15px;margin-top:4px}
+.elenco{gap:5px 0;padding:0 5px}
+.elenco button{border:0;background:none;margin:0 -3px;clip-path:polygon(13% 0,100% 0,87% 100%,0 100%)}
+.elenco .avatar{background:#22cfc2}.elenco button:nth-child(3n+1) .avatar{background:#a9ece5}.elenco button:nth-child(4n+2) .avatar{background:var(--gelo)}
+.elenco .mira{outline:0;transform:scale(1.2)}.elenco button.mira .avatar{background:var(--fogo)}
+.elenco button.pego{background:none}.elenco button.pego .avatar{background:#143543;filter:none;opacity:1}.elenco .pego i{filter:brightness(0);opacity:.45}
+.acoes{margin:0 -14px -14px;padding:10px 14px 14px;background:var(--k);z-index:2}

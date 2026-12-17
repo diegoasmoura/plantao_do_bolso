@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Telão: Plantão do Bolso</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/telao-a.css"><link rel="stylesheet" href="/static/plantao-telao.css"><link rel="stylesheet" href="/static/palco.css"><link rel="stylesheet" href="/static/cenario.css"><link rel="stylesheet" href="/static/abertura.css"></head>
+<body><div class="telao">
+<header class="topo"><span class="aovivo"><i></i>Ao vivo</span><span class="tit">Plantão do Bolso</span>
+<b id="info"></b><span id="vaga-tempo"><span id="tempo" role="timer" hidden></span></span></header>
+<div id="cenario" aria-hidden="true"></div><main id="app"></main><section id="gente" aria-hidden="true"></section>
+<footer class="pe"><span class="selo">Giro do elenco</span><div class="letreiro" aria-hidden="true"><div id="fita"></div></div>
+<div class="controles"><div id="duracao" role="radiogroup" aria-label="Duração do programa" hidden></div><button id="rever" onclick="tocarVinheta()">Abertura</button><button id="reiniciar">Reiniciar</button><button id="auto"></button><button id="avancar"></button></div></footer>
+<div id="msg" role="status"></div></div>
+<div class="aviso" role="status"><b>Perdemos o sinal.</b> Reconectando...</div>
+<script src="/static/comum.js"></script><script src="/static/baloes.js"></script><script>
+const programa = {
+  vinheta: {titulo:['Plantão', 'do Bolso'], saldo:['R$ 3', 'R$ 2', 'R$ 1'], rodape:'Ao vivo, enquanto durar o salário', tomadas:[
+    {cena:'lar', texto:'O salário chegou!', voam:['nota', 'nota', 'nota'], modo:'pousa', dura:2.5},
+    {cena:'esquina', texto:'E já foi.', voam:['nota', 'nota', 'nota'], modo:'foge', correm:[9, 21, 12], dura:1.9},
+    {cena:'esquina', texto:'O boleto ficou.', correm:[9, 21, 12], volta:true, persegue:'boletos', dura:2.9}]},
+  ws:'/ws/plantao/telao', fim:'fim',
+  botoes:{lobby:'Começar', abertura:'Encerrar respostas', pergunta:'Encerrar respostas', compromisso:'Encerrar respostas'},
+  info: m => `${m.tema ? `${m.tema} · ${m.texto ? 'pergunta ' : 'rodada '}${m.indice} de ${m.de}   ` : ''}${m.soma == null ? '' : `<span class="termo">Estimativa da turma <i style="--v:${m.soma}"></i><b>${m.soma}%</b></span>`}`,
+  semCorte: (a, m) => a && a.fase !== 'lobby' && m.fase !== 'lobby', aoPintar: nova => { montarCenario(); atualizarPalco(nova); mostrarDuracoes(); },
+  aoComecar: () => ({duracao: $('#duracao :checked')?.value})};
+// Duração: três números no rodapé, só na entrada. O telão lembra a última escolha.
+function mostrarDuracoes() {
+  const d = $('#duracao'); d.hidden = !e.duracoes; if (d.hidden || d.querySelector('input')) return;
+  const ultima = localStorage.getItem('duracao'), marcada = (e.duracoes.find(x => x.id === ultima) || e.duracoes[0]).id;
+  d.insertAdjacentHTML('beforeend', e.duracoes.map(x => `<label title="${x.nome}: até ${x.minutos} min, ${x.perguntas} perguntas. ${x.resumo}"><input type="radio" name="duracao" value="${x.id}" aria-label="${x.nome}, até ${x.minutos} minutos" ${x.id === marcada ? 'checked' : ''}><span>${x.minutos}</span></label>`).join('') + '<span>min</span>');
+  d.onchange = ev => localStorage.setItem('duracao', ev.target.value);
+}
+
+const arquib = '<div class="arquib"></div>';
+const tv = (selo, titulo, texto, lado = '', classe = '') => `<section class="tv ${classe}"><div><span class="selo">${selo}</span><h1>${titulo}</h1>${texto ? `<p>${texto}</p>` : ''}</div>${lado ? `<aside>${lado}</aside>` : ''}</section>`;
+const grande = (selo, titulo, texto, lado = '') => `<div class="palco cheio">${tv(selo, titulo, texto, lado, 'grande')}${arquib}</div>`;
+const relogioConta = '<div id="relogio-grande"></div><p id="conta"></p>';
+const ilhas = opcoes => `<div class="ilhas n${opcoes.length}">${opcoes.map((o, i) => `<div class="ilha c${i}"><div class="lugar"></div><div class="bloco"><i class="letra">${'AB'[i]}</i><span>${o}</span><b class="num"></b></div></div>`).join('')}</div>`;
+const SELOS = {abertura:'Para aquecer', fato:'Fato ou boato?', conta:'Pense rápido', sobre:'Sobre você', dilema:'Para pensar', compromisso:'Compromisso da turma'};
+const cena = (titulo, texto, lado, classe, selo = SELOS[e.tipoPergunta]) => `<div class="palco ${e.certa == null ? '' : 'resposta'}">${tv(selo, titulo, texto, lado, classe)}${ilhas(e.opcoes)}${arquib}</div>`;
+
+const telas = {
+  lobby: () => `<div class="lobby"><section class="entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=p" alt="QR code para entrar">
+      <p>ou entre em</p><p id="url"></p><div class="senha"><span>Senha da sala</span><b id="senha"></b></div></section>
+    <section class="estudio"><div id="destaque"></div>
+      <div class="linha-titulo"><h2>Elenco da transmissão</h2><span id="escolhendo"></span></div><div class="parede"></div></section></div>`,
+  abertura: () => cena(e.texto, '', relogioConta),
+  noticia: () => `<div class="palco cheio"><section class="tv grande jornal"><div><span class="selo">Rodada ${e.indice} de ${e.de}: ${e.tema}</span><h1><b>${e.destaque}</b> ${e.noticia}</h1><p>${e.gancho}</p><small>Fonte: ${e.fonte}</small></div></section>${arquib}</div>`,
+  pergunta: () => cena(e.texto, '', relogioConta),
+  resultado: () => cena(e.resultado.manchete, e.licao, '', 'veredito', e.tipoPergunta === 'dilema' ? 'Para pensar' : e.certa == null ? 'Retrato da turma' : `Resposta: ${e.opcoes[e.certa]}`),
+  conversa: () => grande('Conversa rápida', e.conversa, 'Vire para quem está do lado. Conte só o que quiser.', '<div id="relogio-grande"></div>'),
+  mesas: () => `<div class="salao"><div class="linha-titulo"><span class="selo">Elenco, às mesas!</span><h1>O número da sua mesa está no celular</h1></div>${mesas()}</div>`,
+  missao: () => grande('Missão das mesas', e.missao, '', '<div id="relogio-grande"></div>'),
+  compromisso: () => cena(e.texto, '', relogioConta),
+  fim: () => { const r = e.final; if (!r) return grande('Plantão encerrado', 'Ninguém respondeu desta vez', 'O estúdio continua de portas abertas.');
+    return `<div class="palco">${tv('Estimativa final', r.manchete, `${[r.acertos == null ? '' : `Acertos nas perguntas: ${r.acertos}%.`, r.conhece == null ? '' : `Conhecem os próprios números: ${r.conhece}%.`].join(' ')} Próximo passo: ${r.passo.charAt(0).toLowerCase()}${r.passo.slice(1)}`, `<b class="grandao">${r.geral}%</b><p>é quanto a turma já sabe</p>`, 'veredito final')}
+      <div class="ilhas n5">${r.temas.map((t, i) => `<div class="ilha c${i}"><div class="lugar"><i class="coluna" style="--p:${t.pct};--i:${i}"><b>${t.pct}%</b></i></div><div class="bloco"><span>${t.nome}</span></div></div>`).join('')}</div>${arquib}</div>`; },
+};
+function mesas() {
+  const n = e.mesas.length, col = [1, 2, 3, 2, 3, 3, 4, 4, 3, 4, 4, 4][n - 1] || 4;
+  const total = e.mesas.reduce((s, m) => s + m.herois.length, 0), nomes = n <= 6;
+  let k = 0; // os heróis entram um a um, mesa a mesa; a entrada toda leva no máximo 12 s
+  return `<div class="mesas ${nomes ? 'com-nomes' : ''}" style="--passo:${Math.min(.35, 12 / total)}s;--col:${col};--lin:${Math.ceil(n / col)}">${e.mesas.map(m => `<div class="mesa"><b>${m.mesa}</b><div>${m.herois.map(h => `<span style="--k:${k++}" title="${h.nome}">${avatar(h)}${nomes ? `<em>${h.nome}</em>` : ''}</span>`).join('')}</div></div>`).join('')}</div>`;
+}
+</script><script src="/static/estudio.js"></script><script src="/static/pecas.js"></script><script src="/static/cenarios.js"></script><script src="/static/palco.js"></script><script src="/static/abertura.js"></script><script>abrirComVinheta();</script></body></html>

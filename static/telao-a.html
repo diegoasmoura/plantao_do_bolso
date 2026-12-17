@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Telão: Sobreviva ao Mercado</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/telao-a.css"><link rel="stylesheet" href="/static/cena.css"></head>
+<body><div class="telao">
+<header class="topo"><span class="aovivo"><i></i>Ao vivo</span><span class="tit">Sobreviva ao Mercado</span>
+<b id="info"></b><span id="vaga-tempo"><span id="tempo" role="timer" hidden></span></span></header>
+<main id="app"></main>
+<footer class="pe"><span class="selo">Giro do elenco</span><div class="letreiro" aria-hidden="true"><div id="fita"></div></div>
+<div class="controles"><button id="reiniciar">Reiniciar</button><button id="auto"></button><button id="avancar"></button></div></footer>
+<div id="msg" role="status"></div></div>
+<div class="aviso" role="status"><b>Perdemos o sinal.</b> Reconectando...</div>
+<script src="/static/comum.js"></script><script src="/static/baloes.js"></script><script>
+const programa = {ws:'/ws/telao', botoes:{lobby:'Começar', decisao:'Fechar mercado'}, fim:'final', responderam:'já investiram',
+  info: m => m.fase === 'final' ? 'Fim de jogo' : `Rodada ${m.rodada} de ${m.rodadas}`};
+/* ---------- telas ---------- */
+const menos = t => t.replace('-', '−');
+const seta = v => v < 0 ? '▼' : v > 0 ? '▲' : '=';
+const tom = v => v ? sinal(v) : '';
+const fraseDe = p => herois[p.heroi].frase;
+const juntar = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l[0];
+const palhetas = v => `<span class="palhetas ${sinal(v)}" role="img" aria-label="${menos(pct(v))}">${[...menos(pct(v)).padStart(6)].map((c, i) =>
+  `<i class="${/[+−]/.test(c) ? 's' : ''}" style="--i:${i}">${c === ' ' ? '' : c}</i>`).join('')}</span>`;
+// Uma casa decimal só quando faz diferença; o que arredonda para zero vira 0, sem sinal.
+const desdeInicio = p => {
+  const v = (p.patrimonio / e.saldoInicial - 1) * 100, casas = Math.abs(v) < 10 ? 10 : 1, r = Math.round(v * casas) / casas || 0;
+  return `<span class="var ${tom(r)}">${seta(r)} ${menos(pct(r))}</span>`;
+};
+// Empate na ponta vale pelo patrimônio, porque quem chegou no meio ainda não tem posição.
+const naPonta = () => e.ranking.filter(p => p.patrimonio.toFixed(2) === e.ranking[0].patrimonio.toFixed(2));
+const quantos = n => n === 10 && e.total > 10 ? 'Vários heróis empatados' : `${n} heróis empatados`;
+const mosaico = ps => `<div class="mosaico n${Math.min(ps.length, 4)}">${ps.slice(0, 4).map(p => avatar(p, {vivo:true, humor:'vitoria'})).join('')}</div>`;
+
+// Ícones a nanquim, com a cor um pouco fora do traço, como nos heróis: [fundo, mancha de cor, traço].
+const TINTAS = {
+  rf: ['#d7f5c6', '<path fill="#3f9d6b" d="M27 8c5 3 9 4 14 4 1 14-3 24-14 30C16 37 12 27 12 13c6 0 11-2 15-5z"/>',
+    '<path d="M24 5c5 4 10 5 15 5 1 15-3 26-15 32C12 37 8 26 9 11c6 0 11-2 15-6z"/><path d="M16 24l6 7 11-14"/>'],
+  acoes: ['#ffd9a8', '<path fill="#e8543f" d="M41 8c-10 0-18 6-22 15l8 8c9-4 15-12 14-23z"/><path fill="#f2b233" d="M16 31c-5 1-8 6-8 11 5 0 10-3 11-8z"/>',
+    '<path d="M42 6c-11 0-20 7-24 17l7 7c10-4 18-13 17-24z"/><path d="M20 19c-6-1-10 2-13 8l10-1M29 28c1 6-2 10-8 13l1-10M15 31c-5 1-8 6-8 11 5 0 10-3 11-8"/><circle cx="31" cy="17" r="3.6"/>'],
+  fiis: ['#cfd4ff', '<path fill="#8a6fd6" d="M13 9l19-2v36H13z"/><path fill="#f2b233" d="M32 21h10v22H32z"/>',
+    '<path d="M10 42V8l20-3v37M30 19l11 2v21M5 42.5l39-.5"/><path d="M16 14h2M23 13h2M16 21h2M23 21h2M16 28h2M23 28h2M35.500 27h1M35.500 34h1M18 42v-6h5v6"/>'],
+  dolar: ['#b9f0e6', '<path fill="#5fae6e" d="M7 16l37-2v22L7 37z"/>',
+    '<path d="M4 14l39-2 1 22-39 2z"/><path d="M28 19c-2-2-8-2-8 1s8 3 8 6-6 4-9 1M23.500 15.500v17"/><path d="M10 20v1M38 27v1"/>'],
+  cripto: ['#fff0a3', '<circle cx="26" cy="26" r="17" fill="#f0972e"/>',
+    '<path d="M24 5c11 0 19 8 19 19s-8 19-19 19S5 35 5 24 13 5 24 5z"/><path d="M17 17h5v5h-5zM27 17h5M17 31h5M27 27h5v5h-5zM22 22l5 5"/>'],
+  parado: ['#ffc9de', '<path fill="#b98055" d="M7 22h34v21H7z"/>',
+    '<path d="M5 20l34-1 1 22-35 1zM5 20c0-4 2-5 6-5h14"/><path d="M40 27h-9c-4 0-4 7 0 7h9"/><path d="M28 8h6l-6 7h6M38 3h5l-5 6h5"/>'],
+};
+const icone = a => { const t = TINTAS[a.id];
+  return t ? `<i class="icone" style="background:${t[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${t[1]}<g fill="none" stroke="#1b1210" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${t[2]}</g></svg></i>` : `<i class="icone">${a.icone}</i>`; };
+
+const telas = {
+  lobby: () => `<div class="lobby"><section class="entrar"><h1>Aponte a câmera e escolha seu herói</h1><img src="/qr.svg?versao=a" alt="QR code para entrar">
+      <p>ou entre em</p><p id="url"></p><div class="senha"><span>Senha da sala</span><b id="senha"></b></div></section>
+    <section class="estudio"><div id="destaque"></div>
+      <div class="linha-titulo"><h2>Elenco da transmissão</h2><span id="escolhendo"></span></div><div class="parede"></div></section></div>`,
+
+  decisao: () => `<div class="urgente"><section class="manchete"><span class="selo">Urgente</span><h1>${e.manchete}</h1><p>${e.pista}</p></section>
+    <aside><p>Mercado fecha em</p><div id="relogio-grande"></div><p id="confirmados"></p><div class="medidor"><i id="medidor"></i></div></aside>
+    <section id="plateia" aria-hidden="true"></section>
+    <section class="opcoes"><h2>Onde você põe seu dinheiro? Decida no celular.</h2><div>${e.ativos.map(a => `<span>${icone(a)}${a.nome}</span>`).join('')}</div></section></div>`,
+
+  turma: () => {
+    const l = [...e.ativos, {id:'parado', nome:'Sem investir', icone:'😴'}], fatia = a => Math.round(e.divisao[a.id]);
+    const max = Math.max(...l.map(a => e.divisao[a.id]), 1), topo = Math.max(...l.map(fatia)), lideres = l.filter(a => fatia(a) === topo);
+    const recado = {rf:'A turma quer dormir em paz.', acoes:'A turma acordou corajosa.', fiis:'A turma quer viver de aluguel.', dolar:'A turma já está de malas prontas.',
+      cripto:'A turma gosta de emoção.', parado:'O dinheiro da turma foi tirar um cochilo.'}[lideres[0].id] || '';
+    const frase = lideres.length > 3 ? '<b>Turma dividida.</b> Cada um foi para um lado.'
+      : lideres.length > 1 ? `<b>Turma dividida.</b> Empate entre ${juntar(lideres.map(a => a.id === 'parado' ? 'quem não investiu' : a.nome))}.`
+      : `<b>${lideres[0].id === 'parado' ? 'A maior fatia ficou sem investir.' : lideres[0].nome + ' na frente.'}</b> ${recado}`;
+    return `<div class="pesquisa"><div class="linha-titulo"><span class="selo">Mercado fechado</span><h1>Onde a turma colocou o dinheiro</h1></div>
+      <div class="colunas">${l.map((a, i) => `<div class="coluna ${lideres.includes(a) ? 'lider' : ''}" style="--h:${e.divisao[a.id] / max};--i:${i}"><div class="haste"><b>${fatia(a)}%</b><i></i></div>
+        <span>${icone(a)}${a.nome}</span></div>`).join('')}</div><p class="recado">${frase}</p></div>`;
+  },
+
+  revelacao: () => {
+    const l = [...e.ativos].sort((a, b) => e.retornos[b.id] - e.retornos[a.id]);
+    return `<div class="revela"><section class="painel"><div class="cab"><span>Ativo</span><span>No ano</span><span>R$ 100 viraram</span></div>
+      ${l.map((a, i) => { const r = e.retornos[a.id];
+        return `<div class="cotacao" style="--l:${l.length - 1 - i}"><span class="nome">${icone(a)}${a.nome}</span><span class="valor"><em class="${sinal(r)}">${seta(r)}</em>${palhetas(r)}</span><b>${reais(100 + r)}</b></div>`; }).join('')}</section>
+      <aside class="${e.imprevisto ? 'cheio' : ''}"><div class="quando"><p>Isso aconteceu em</p><b>${e.ano}</b></div>
+      ${e.imprevisto ? `<div class="imprevisto"><span class="selo">Urgente</span><h2>${e.imprevisto.icone} ${e.imprevisto.titulo}</h2><p>Todos pagam <b>${reais(e.imprevisto.valor)}</b>. Quem não tinha reserva paga 20% a mais sobre o que faltou.</p></div>` : ''}
+      <div class="licao"><h2>O que fica de lição</h2><p>${e.licao}</p></div></aside></div>`;
+  },
+
+  ranking: () => {
+    const l = e.ranking, ponta = l.length ? naPonta() : [], p1 = l[0];
+    if (!p1) return '';
+    return `<div class="campeonato"><section class="ponta"><span class="selo">${ponta.length > 1 ? 'Empate na liderança' : 'Na liderança'}</span>${mosaico(ponta)}
+        <h2>${ponta.length > 1 ? quantos(ponta.length) : p1.nome}</h2><p>${ponta.length > 1 ? 'Dividem a ponta, mas não a conta.' : `“${fraseDe(p1)}”`}</p></section>
+      <section class="tabela"><div class="fila cab"><span>Pos.</span><span></span><span>Herói</span><span>Desde o início</span><span>Patrimônio</span></div>
+      ${l.map(p => { const d = p.anterior && p.posicao ? p.anterior - p.posicao : 0;
+        return `<div class="fila"><b class="num">${p.posicao ?? '–'}</b>${d ? `<span class="mov ${sinal(d)}" aria-label="${d > 0 ? 'subiu' : 'caiu'} ${Math.abs(d)}">${seta(d)} ${Math.abs(d)}</span>` : `<span class="mov" aria-label="sem mudança">${p.anterior ? '=' : ''}</span>`}
+          <span class="quem">${avatar(p)}<span>${p.nome}</span></span>${desdeInicio(p)}<b class="grana">${reais(p.patrimonio)}</b></div>`; }).join('')}
+      ${e.total > 10 ? '<p class="fora-do-top">Fora do top 10? Sua posição está no celular.</p>' : ''}</section></div>`;
+  },
+
+  // Os prêmios entram primeiro; o vencedor fica coberto até o fim (--v é a hora de descobrir).
+  final: () => {
+    const [c, ...resto] = e.premios;
+    if (!c) return '';
+    const ponta = naPonta(), empate = ponta.length > 1, outros = e.ranking.slice(ponta.length, ponta.length + 2);
+    const nomes = ponta.slice(0, 3).map(p => p.nome), sobra = ponta.length - 3;
+    const papel = Array.from({length:46}, (_, i) => `<i style="--x:${(i * 37) % 100};--t:${(i * 13) % 10 / 10};--g:${(i * 71) % 360};--c:var(--${['alerta', 'alta', 'salmao', 'risco'][i % 4]})"></i>`).join('');
+    return `<div class="final ${resto.length ? '' : 'sozinho'}" style="--v:${(.7 + resto.length * .9).toFixed(1)}s"><section class="campeao">
+        <span class="selo">Plantão: ${empate ? 'deu empate na ponta' : 'temos um vencedor'}</span>${mosaico(ponta)}
+        <div class="vencedor"><h1 style="${caber(empate ? quantos(ponta.length) : c.jogador.nome, 5, 35)}">${empate ? quantos(ponta.length) : c.jogador.nome}</h1>
+        <p>${empate ? sobra > 0 ? `${nomes.join(', ')} e outros, com` : `${juntar(nomes)}, com` : `${c.icone} ${c.titulo}:`} <b>${reais(e.ranking[0].patrimonio)}</b></p></div>
+        ${outros.length ? `<ol>${outros.map(p => `<li><b>${p.posicao ? p.posicao + 'º' : '–'}</b><span>${p.nome}</span><b>${reais(p.patrimonio)}</b></li>`).join('')}</ol>` : ''}
+        <div class="cortina" aria-hidden="true"><b>Plantão</b><span>Quem terminou com mais dinheiro?</span></div><div class="confete" aria-hidden="true">${papel}</div></section>
+      ${resto.length ? `<section class="trofeus">${resto.map((p, i) => `<div class="trofeu" style="--i:${i}">${avatar(p.jogador, {vivo:true, humor: p.titulo === 'Mão de alface' ? 'derrota' : 'vitoria'})}
+        <div><span class="selo">${p.icone} ${p.titulo}</span><h2 style="${caber(p.jogador.nome, 3.2, 28)}">${p.jogador.nome}</h2><p>${p.motivo}</p></div></div>`).join('')}</section>` : ''}</div>`;
+  },
+};
+</script><script src="/static/estudio.js"></script></body></html>

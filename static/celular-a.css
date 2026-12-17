@@ -1,0 +1,26 @@
+/* Celular, versão A: Plantão do Mercado */
+:root{--k:#05232b;--papel:#0b3741;--fogo:#d2301a;--verde:#7be6d3;--rubro:#ff9c87;--claro:#fff3e9;--suave:#a9cdd1;--salmao:#ffc9a6;--tinta:#1b1210;
+ --tit:"Avenir Next Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",Arial,sans-serif}
+body{--papel:var(--placa,#0b3741);background:var(--fundo-tv,#05232b);color:var(--claro);font-family:"Avenir Next","Segoe UI",system-ui,Arial,sans-serif}
+h1,h2{font-weight:800;letter-spacing:0}
+.quadro{border:0;box-shadow:none;background:var(--papel)}
+.botao{border:0;box-shadow:none;background:var(--fogo);font-weight:800;letter-spacing:0;min-height:54px}
+.botao:active{transform:none;box-shadow:none;filter:brightness(1.15)}.botao:disabled{background:var(--risco,#1f5f6b);color:var(--suave)}
+.claro{background:var(--claro);color:var(--tinta)}
+.cel header{background:#021519;margin:-14px -14px 0;padding:0 14px 0 0}.cel header .avatar{width:68px}
+.grana{color:var(--salmao);font-weight:700}
+.cel #tempo{border:0;border-radius:0;background:var(--claro);color:var(--tinta);width:62px;height:52px;font-size:32px;font-weight:700}.cel #tempo.urgente{background:var(--fogo);color:#fff}
+.avatar.vivo{border:0;border-radius:0}
+.linha{border-color:var(--risco,#1f5f6b)}.mm{border:0;background:var(--placa2,#12505c);color:var(--claro)}.linha output{font-weight:700}
+.cel .centro>h1{background:var(--claro);color:var(--tinta);padding:8px 18px}
+.cel .centro>.avatar+h1{margin-top:-14px}
+/* seleção: ficha de quem vai entrar no ar */
+.lutador{top:0;margin:-14px -14px 0;padding:0;gap:0;grid-template-columns:150px 1fr;min-height:150px;align-items:stretch;background:#0b3741;border-bottom:4px solid #05232b}
+.rotulo{display:block;position:absolute;left:150px;top:0;background:var(--fogo);color:#fff;font:700 15px/1 var(--tit);padding:7px 11px 6px}
+.ficha{padding-top:29px;display:flex;flex-direction:column}
+.lutador h1{background:var(--claro);color:var(--tinta);font-size:25px;padding:8px 12px;min-height:43px;display:flex;align-items:center}
+.lutador p{margin:0;padding:9px 12px 4px;font-size:16px}.lutador #dica{padding:0 12px 6px;font-size:15px}
+.elenco{gap:4px}.elenco button{border:0;background:none}
+.elenco .mira{outline:4px solid var(--fogo)}
+.elenco .pego{background:#0b3741}.elenco .pego .avatar{background:none;filter:brightness(0);opacity:.35}
+.acoes{margin:0 -14px -14px;padding:10px 14px 14px;background:#021519}

@@ -1,0 +1,59 @@
+<!DOCTYPE html><meta charset="utf-8"><script type="module">
+// Desenha um herói com o motor do Describble e devolve tiras de quadros em WebP.
+import { createStage } from './describble/app/src/stage.js';
+import { applyMessage, initialState, missesIn, sceneFor } from './describble/app/src/dialogue.js';
+import { catalog } from './describble/app/src/pieces.js';
+
+const espelho = d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${516 - x} ${y}`);
+const MASCARA = 'M172 244 C196 226 238 232 258 248 C278 232 320 226 344 244 C350 286 318 304 290 296 C274 291 266 278 258 278 C250 278 242 291 226 296 C198 304 166 286 172 244 Z';
+const CAPA = 'M212 408 C166 412 104 430 72 520 L150 520 C150 478 178 440 222 428 Z';
+// Peças novas, no mesmo formato das originais.
+catalog['heroi:mascara'] = { none: [], on: [{ layer: 'skinDetail', shapes: [{ d: MASCARA, color: 'heroi', exact: true }], calm: true, lines: [MASCARA.replace(' Z', '')] }] };
+catalog['heroi:capa'] = { none: [], on: [{ layer: 'bodyOver', shapes: [CAPA, espelho(CAPA)].map(d => ({ d, color: 'heroi' })), lines: [CAPA, espelho(CAPA)].map(d => d.replace(' Z', '')), dots: [{ x: 216, y: 420, r: 8, color: '#f2cf4a' }, { x: 300, y: 420, r: 8, color: '#f2cf4a' }] }] };
+
+const CAPAS = ['#e23d3d', '#2f6fd0', '#f2b01e', '#2f9e62', '#8a4fd0', '#f2711c', '#0fa3a3', '#e0559b'];
+const ROUPAS = ['blue', 'yellow', 'purple', 'red', 'green', 'black', 'orange', 'white'];
+const QUADROS = 12, LADO = 256;
+
+async function raster(svg) {
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
+  const img = new Image(); img.src = url; await img.decode(); URL.revokeObjectURL(url); return img;
+}
+window.gerar = async (i, frase) => {
+  let estado = { ...applyMessage({ ...initialState(), seed: 1000 + i * 7 }, frase).state, started: true, confirmed: true };
+  if (!estado.clothes.type) estado = { ...estado, clothes: { ...estado.clothes, type: 'tshirt', color: estado.clothes.color ?? ROUPAS[i % 8] } };
+  if (!estado.print && estado.clothes.type === 'tshirt' && !estado.pattern) estado = { ...estado, print: ['star', 'lightning', 'heart'][i % 3] };
+  const saida = { naoEntendi: missesIn(frase) };
+  for (const humor of ['base', 'vitoria', 'derrota']) {
+    const cena = sceneFor(estado);
+    cena.colors.heroi = CAPAS[i % 8]; cena.colors.background = 'none';
+    cena.slots['heroi:capa'] = { variant: 'on', c: 1, ink: 1 };
+    cena.slots['heroi:mascara'] = { variant: estado.eyewear ? 'none' : 'on', c: 1, ink: 1 };
+    if (humor !== 'base') { const h = humor === 'vitoria' ? 'felice' : 'triste'; cena.face.eyes = { [h]: 1 }; cena.face.mouth = { [h]: 1 }; }
+    if (humor === 'derrota') cena.slots['detail:sweat'] = { variant: 'on', c: 1, ink: 1 };
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', LADO); svg.setAttribute('height', LADO);
+    const palco = createStage(svg, { instant: true });
+    svg.querySelector('[data-layer=back] > rect').remove(); // papel: o fundo fica por conta do jogo
+    palco.update(cena, 0);
+    const tela = Object.assign(document.createElement('canvas'), { width: LADO * QUADROS, height: LADO }), ctx = tela.getContext('2d');
+    for (let q = 0; q < QUADROS; q++) {
+      const a = q / QUADROS * 2 * Math.PI;
+      palco.setPose(humor === 'derrota' ? { yaw: .5 * Math.sin(a), roll: 4 + 6 * Math.sin(a), bob: 10 + 5 * Math.sin(a) } // mesma amplitude dos outros humores
+        : humor === 'vitoria' ? { yaw: .5 * Math.sin(a), roll: 7 * Math.sin(a), bob: -7 * Math.abs(Math.sin(a)) }
+        : { yaw: .6 * Math.sin(a), roll: 3 * Math.sin(a), bob: 3 * Math.cos(2 * a) });
+      palco.setLife({ blink: humor === 'base' && q === 6 ? 1 : 0, gaze: [.8 * Math.sin(a), 0] });
+      palco.draw(1, q % 4);
+      ctx.drawImage(await raster(svg), q * LADO, 0);
+      if (humor === 'base' && q === 1) {
+        const foto = Object.assign(document.createElement('canvas'), { width: 176, height: 176 });
+        foto.getContext('2d').drawImage(await raster(svg), 0, 0, 176, 176);
+        saida.foto = foto.toDataURL('image/webp', .8);
+      }
+    }
+    saida[humor] = tela.toDataURL('image/webp', .72);
+  }
+  return JSON.stringify(saida);
+};
+document.title = 'pronto';
+</script>

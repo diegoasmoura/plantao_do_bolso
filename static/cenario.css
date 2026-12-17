@@ -1,0 +1,40 @@
+.quadro-cena{position:absolute;inset:0}
+/* câmera viva: cada camada desliza conforme a profundidade (--p) e a troca de cena é um travelling */
+.quadro-cena{background:linear-gradient(color-mix(in srgb,var(--cor,#1d6f86) 68%,#fff),var(--cor,#1d6f86) 75%)}
+.camada{position:absolute;inset:0 -3rem;animation:deriva 26s ease-in-out infinite alternate}
+@keyframes deriva{from{transform:translateX(calc(var(--p)*-.9rem))}to{transform:translateX(calc(var(--p)*.9rem))}}
+.chega{animation:chega 1.2s both cubic-bezier(.65,0,.2,1)}@keyframes chega{from{translate:100%}}.chega .camada{animation:deriva 26s ease-in-out infinite alternate,funda-e 1.5s both cubic-bezier(.5,0,.15,1)}@keyframes funda-e{from{translate:calc(var(--p)*34rem)}}
+.vai{animation:vai 1.2s both cubic-bezier(.65,0,.2,1)}@keyframes vai{to{translate:-100%}}
+.base{position:absolute;inset:0;width:100%;height:100%;stroke:var(--tinta);stroke-width:4;stroke-linejoin:round}.base path{vector-effect:non-scaling-stroke}
+.sombra{fill:#0002;stroke:none}.claro{fill:#ffffff30}.agua{fill:#2f86ad}.terra.traco{fill:color-mix(in srgb,var(--piso-cor) 88%,#15131c)}.morro.traco{fill:color-mix(in srgb,var(--piso-cor) 62%,var(--cor))}.traco{stroke:color-mix(in srgb,var(--cor) 60%,#15131c);stroke-width:2.5;fill:none}.sombra.traco{fill:color-mix(in srgb,var(--cor) 82%,#15131c)}.claro.traco{fill:color-mix(in srgb,var(--cor) 78%,#fff)}.agua.traco{fill:#2f86ad}.listra{stroke:#ffffff16;stroke-width:34;fill:none}.prega{stroke:#0003;stroke-width:22;fill:none}.fio{stroke:#0002;stroke-width:2.5;fill:none}.luz{stroke:#ffe9a8;stroke-width:6;stroke-linecap:round;animation:pisca-luz 4s ease-in-out infinite alternate}@keyframes pisca-luz{to{opacity:.45}}
+.peca{position:absolute;width:var(--l);left:clamp(calc(var(--l)/2 + 4.4rem),var(--x),calc(100% - var(--l)/2 - 4.4rem));bottom:calc(2.6rem + var(--y));transform:translateX(-50%)}
+.peca>svg{display:block;width:100%;overflow:visible;fill:none;stroke:color-mix(in srgb,var(--cor) 22%,var(--tinta));stroke-width:.24rem;filter:drop-shadow(.4rem .3rem 0 #15131c26);stroke-linejoin:round;stroke-linecap:round;transform-origin:50% 100%;animation:7s calc(var(--i)*-1.3s) ease-in-out infinite alternate}
+.peca>svg *{vector-effect:non-scaling-stroke}.perto .peca{filter:saturate(.8)}.longe .peca{opacity:.55}.longe .peca>svg{stroke-width:.15rem;stroke:color-mix(in srgb,var(--cor) 55%,var(--tinta))}
+.chaozinho{position:absolute;left:6%;right:6%;bottom:-.5rem;height:1.3rem;border-radius:50%;background:#0003}
+.peca>.v-flutua{animation-name:v-flutua;animation-duration:3.4s}@keyframes v-flutua{to{transform:translateY(-.9rem)}}
+.peca>.v-boia{animation-name:v-boia;animation-duration:4.5s}@keyframes v-boia{to{transform:translateY(-.5rem) rotate(1.4deg)}}
+.peca>.v-balanca{animation-name:v-balanca;animation-duration:3s}@keyframes v-balanca{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.peca>.v-vento{animation-name:v-vento;animation-duration:3.8s}@keyframes v-vento{from{transform:skewX(-1.6deg)}to{transform:skewX(2.2deg)}}
+.peca>.v-passa{animation-name:v-passa;animation-duration:16s}@keyframes v-passa{from{transform:translateX(-3rem)}to{transform:translateX(3rem)}}
+.peca>.v-voa{animation-name:v-voa;animation-duration:5s}@keyframes v-voa{from{transform:translate(-1.6rem,.5rem) rotate(-2deg)}to{transform:translate(1.6rem,-.5rem) rotate(2deg)}}
+.peca>.v-anda{animation-name:v-anda;animation-duration:9s}@keyframes v-anda{from{transform:translateX(-1rem)}to{transform:translateX(1rem)}}
+.peca>.v-motor{animation-name:v-motor;animation-duration:1.2s}@keyframes v-motor{to{transform:translateY(-.12rem)}}
+.peca>.v-respira{animation-name:v-respira;animation-duration:2.6s}@keyframes v-respira{to{transform:scale(1.03,1.05)}}
+.peca>.v-toca{animation:v-toca 8s infinite}@keyframes v-toca{0%,88%,97%,100%{transform:none}89.5%,92.5%,95.5%{transform:rotate(-3deg)}91%,94%{transform:rotate(3deg)}}
+.peca>.v-varre{animation-name:v-varre;animation-duration:5s}@keyframes v-varre{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.gira{transform-origin:50px 50px;animation:gira 12s linear infinite}.gira.lento{animation-duration:60s}@keyframes gira{to{transform:rotate(360deg)}}
+.respiro{transform-origin:50px 66px;animation:gira 40s linear infinite}.fumaca{animation:fumaca 2.2s ease-in-out infinite alternate}@keyframes fumaca{from{transform:translateY(3px);opacity:.25}to{transform:translateY(-3px);opacity:.9}}
+/* o que paira no ar: pouco e devagar */
+.ar{position:absolute;inset:0;overflow:hidden}.ar i{position:absolute;top:-6%;animation:cai calc(7s + var(--a)*6s) calc(var(--a)*-13s) linear infinite}@keyframes cai{to{transform:translate(4rem,60rem) rotate(400deg)}}
+.chuva i{width:.22rem;height:2.2rem;background:#e6f1ff88;animation:chove calc(.9s + var(--a)*.5s) calc(var(--a)*-2s) linear infinite}@keyframes chove{to{transform:translate(-4rem,60rem)}}
+.neve i{width:.8rem;height:.8rem;border-radius:50%;background:#ffffffcc}.folhas i{width:1.3rem;height:.8rem;border-radius:90% 0;background:#3f9a63aa;animation-duration:calc(11s + var(--a)*7s)}
+.confete i{width:.7rem;height:1.2rem;background:hsl(calc(var(--i)*67) 75% 62%/.8)}.brilho i{top:calc(var(--a)*70%);width:.5rem;height:.5rem;border-radius:50%;background:#ffe9a8;animation:brilha calc(2s + var(--a)*3s) calc(var(--i)*-.6s) ease-in-out infinite alternate}@keyframes brilha{from{opacity:.1;transform:scale(.5)}to{opacity:.95}}
+.luz-cena{position:absolute;inset:0;background:radial-gradient(90% 75% at 50% 8%,#fff3,#fff0 60%),linear-gradient(#15131c00 55%,#15131c38)}
+@media(prefers-reduced-motion:reduce){.quadro-cena,.camada,.peca>svg,.peca>svg *,.ar i{animation:none!important}}
+/* entrada no telão: parede lisa e iluminada. Nada desenhado atrás dos cartões, para não aparecer recortado entre eles */
+.telao [data-id=entrada]{background:radial-gradient(75% 95% at 64% 42%,#4fa3b5,#2b7890 55%,#1d5b74)}
+.telao [data-id=entrada] :is(.camada,.ar,.luz-cena){display:none}
+[data-fase=lobby] #cena{inset:0;height:auto;border:0}
+[data-fase=lobby] :is(.chao-tv,.refletor,.facho,.trelica,.op){display:none}
+[data-fase=lobby] #escolhendo{color:#fff3e0}
+[data-fase=lobby] #cenario:is(*,#x)::before,[data-fase=lobby] #cenario:is(*,#x)::after{display:none}

@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Plantão do Bolso</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/estilo.css"><link rel="stylesheet" href="/static/celular-b.css"><link rel="stylesheet" href="/static/plantao-celular.css"><link rel="stylesheet" href="/static/palco-celular.css"></head>
+<body><div class="cel" id="app"></div><div class="aviso" role="status">Reconectando...</div>
+<script src="/static/comum.js"></script><script>
+const tema = 'p', textos = {rotulo:'Escolha seu herói', escolher:'Entrar no ar'};
+const canal = {ws:'/ws/plantao/jogador', token:'token'};
+const topo = () => `<header class="quadro">${avatar(e.eu)}<div><b>${e.eu.nome}</b><small>Código de volta: ${meuCodigo}</small></div><span id="tempo" hidden></span></header>`;
+const meio = h => topo() + `<div class="centro">${h}</div>`;
+const cartao = h => `<div class="quadro cartao larga">${h}</div>`;
+const eu = humor => avatar(e.eu, {vivo:true, humor});
+const mesa = () => `<div class="mesa"><span>Mesa</span><b>${e.eu.mesa}</b></div>`;
+const olhe = (titulo, texto) => `${eu('')}${cartao(`<h1>${titulo}</h1><p>${texto}</p>`)}`;
+
+// O celular é só o controle: pergunta, opções e respostas ficam no telão. A cor e a letra são as da plataforma.
+const pergunta = () => `<p class="dica-telao">A pergunta está no telão</p><div class="ops ab">${['A', 'B'].map((t, i) => `<button class="op c${i}" aria-label="Opção ${t}" aria-pressed="${e.eu.resposta === i}" ${e.eu.confirmou ? 'disabled' : ''} onclick="responder(${i})">${t}</button>`).join('')}</div>`
+  + confirmacao('Toque e veja seu herói correr no telão.');
+const telas = {
+  noticia: () => olhe('Olhe para o telão', 'Tem notícia no ar.'),
+  resultado: () => olhe('Olhe para o telão', 'A resposta está lá.'),
+  conversa: () => olhe('Hora da conversa', 'O assunto está no telão.'),
+  mesas: () => `${mesa()}<p>Procure a sua mesa no telão.</p>`,
+  missao: () => `${mesa()}<p>A missão está no telão.</p>`,
+  fim: () => olhe('Valeu!', 'A estimativa final da turma está no telão.'),
+};
+function desenhar() {
+  const f = e.fase;
+  if (f === 'lobby') $('#app').innerHTML = e.eu.heroi == null || trocando ? selecao() : `<div class="centro">${eu('vitoria')}<h1>${e.eu.nome}</h1><p class="fala">“${herois[e.eu.heroi].frase}”</p>
+    <p>Você está no elenco. Olhe para o telão!</p><button class="botao claro" onclick="trocando=true;cursor=null;desenhar()">Trocar de herói</button>${codigoDeVolta()}</div>`;
+  else if (/^(abertura|pergunta|compromisso)$/.test(f)) $('#app').innerHTML = topo() + pergunta();
+  else $('#app').innerHTML = meio(telas[f]());
+}
+</script><script src="/static/elenco.js"></script></body></html>

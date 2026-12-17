@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Telão: Sobreviva ao Mercado</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/telao-c.css"></head>
+<body><div id="palco"><main id="app"></main><div id="info"></div>
+<div id="relogio" hidden><span id="tempo" hidden></span><div id="numero" aria-hidden="true"></div></div>
+<span id="msg" role="status"></span>
+<div class="pe"><button class="botao" id="reiniciar" hidden></button><button class="botao" id="auto" hidden></button><button class="botao" id="avancar" hidden></button></div></div>
+<div class="aviso" role="status">Reconectando...</div>
+<script src="/static/comum.js"></script>
+<script src="/static/caderno.js"></script>
+<script>
+/* ---------- Estado e conexão ---------- */
+let e = null, url = '', herois = [];
+const elenco = fetch('/herois').then(r => r.json()).then(l => { herois = l; });
+const chave = new URLSearchParams(location.search).get('chave') || '';
+const con = conectar(() => '/ws/telao?chave=' + encodeURIComponent(chave), receber);
+async function receber(m) {
+  await elenco;
+  if (m.tipo === 'erro') { $('#msg').textContent = m.texto; return; }
+  const mudou = !e || e.fase !== m.fase || e.rodada !== m.rodada;
+  if (mudou) liberado = performance.now() + 800;
+  e = m; marcarTempo(m); $('#msg').textContent = '';
+  if (mudou) {
+    const a = $('#app'); calar(); a.innerHTML = telas[m.fase](); a.className = ''; void a.offsetWidth; a.className = 'vira';
+    if (m.fase === 'lobby') { lugares.clear(); nivel = -1; }
+  }
+  if (m.fase === 'lobby') arquibancada(mudou);
+  if (m.fase === 'decisao') palitos();
+  cabecalho();
+  botao('#auto', m.automatico ? 'Pausar avanço' : 'Avanço automático');
+  botao('#avancar', {lobby:'Começar', decisao:'Fechar mercado'}[m.fase] || 'Avançar', true);
+  botao('#reiniciar', 'Reiniciar');
+  $('#avancar').hidden = $('#auto').hidden = m.fase === 'final';
+  $('#reiniciar').hidden = m.fase === 'lobby';
+}
+fetch('/endereco').then(r => r.json()).then(d => { url = `${d.url} · senha ${d.senha}`; mostrarUrl(); });
+function mostrarUrl() { const x = $('#url'); if (x) { x.textContent = url; x.style.fontSize = Math.max(19, Math.min(31, 620 / Math.max(url.length, 1))) + 'px'; } }
+// Trava curta: um clique duplo não pode pular a tela que acabou de abrir.
+let liberado = 0;
+$('#avancar').onclick = () => {
+  if (performance.now() < liberado) return;
+  liberado = performance.now() + 800; con.enviar({acao:'avancar', fase:e.fase});
+};
+$('#auto').onclick = () => con.enviar({acao:'automatico'});
+$('#reiniciar').onclick = () => confirm('Voltar ao início e zerar a partida?') && con.enviar({acao:'reiniciar'});
+
+// Só reescreve quando o conteúdo muda.
+const por = (el, k, html) => { if (el.dataset.k !== k) { el.dataset.k = k; el.innerHTML = html(); } };
+function botao(sel, t, forte) {
+  const b = $(sel); b.setAttribute('aria-label', t);
+  por(b, t, () => { const w = medir(limpo(t)) * .22 + 56, c = caixa(3, 3, w - 6, 50, t.length, 3);
+    return `<svg width="${w}" height="56" aria-hidden="true">${mancha(c, forte ? '#c5282e' : '#fff', 0, 0)}${tinta(c, forte ? 5 : 4, {tremor: 1})}${T(t, w / 2, 17, {cap: 22, peso: 19, al: 'c', cor: forte ? '#fff' : TINTA})}</svg>`; });
+}
+function cabecalho() {
+  const m = e, i = $('#info');
+  por(i, m.fase === 'lobby' ? `l${m.total}/${m.jogadores.length}` : m.fase, () => {
+    if (m.fase !== 'lobby') return '';
+    const a = escrever(String(m.total), 0, 6, {cap: 60, peso: 23, esp: 29, al: 'd', cor: RUBRO}), b = escrever(`de ${m.maximo} na sala`, 20, 6, {cap: 26}), c = escrever(`${m.jogadores.length} já escolheram`, 20, 46, {cap: 21, cor: '#45444e'});
+    const d = Math.max(b.w, c.w) + 24;
+    return `<svg width="${d + a.w + 20}" height="100" viewBox="${-a.w - 20} 0 ${d + a.w + 20} 100">${a.svg}${b.svg}${c.svg}</svg>`;
+  });
+}
+new MutationObserver(() => {
+  const t = $('#tempo'), r = $('#relogio'), dec = e?.fase === 'decisao', u = dec && t.classList.contains('urgente'), s = t.textContent;
+  r.hidden = t.hidden; r.className = (dec ? 'grande' : '') + (u ? ' urgente' : '');
+  if (s) por($('#numero'), s + dec + u, () => {
+    const cor = u ? RUBRO : TINTA; if (!dec) { const o = elipse(50, 50, 38, 39); return `<svg width="100" height="100">${mancha(o + 'Z', '#fff', 0, 0)}${tinta(o, 5, {tremor: 1.4})}${T(s, 50, 35, {cap: 32, peso: 20, al: 'c'})}</svg>`; }
+    const o = elipse(296, 88, 64, 78), f = Math.min(1, s / 45); // 45 s: tempo da decisão no servidor
+    return `<svg width="390" height="180">${mancha(o + 'Z', u ? '#ffdcdc' : '#fff', 0, 0)}<circle cx="298" cy="88" r="65" fill="none" stroke="${C.vermelho}" stroke-width="14" pathLength="100" stroke-dasharray="${f1(f * 100)} 100" transform="rotate(-90 298 88)"/>${tinta(o, 6, {cor, tremor: 1.5, duplo: true})}${T(s, 298, 60, {cap: 56, peso: 21, al: 'c', cor})}${T('Fecha em', 200, 74, {cap: 29, peso: 20, al: 'd', cor})}</svg>`; });
+}).observe($('#tempo'), {childList: true, attributes: true});
+
+function ajustar() { document.documentElement.style.setProperty('--e', Math.min(innerWidth / 1600, innerHeight / 900)); }
+addEventListener('resize', ajustar); ajustar();
+
+/* ---------- Lobby: cartaz com o QR e arquibancada ---------- */
+const NIVEIS = [ // linhas, colunas, largura do lugar, altura da fileira, retrato, tábua, letra
+  {l:2, c:5, w:208, h:272, av:204, t:74, cap:24}, {l:3, c:7, w:149, h:194, av:148, t:64, cap:20},
+  {l:4, c:9, w:116, h:147, av:115, t:54, cap:17.5}, {l:5, c:12, w:87, h:112, av:128, t:18}, // cheia: só rostos, o nome vai no balão
+];
+const CHAO = 812, MEIO = 1043;
+let nivel = -1; const lugares = new Map(); // herói -> lugar
+// Enche a partir do centro da primeira fila.
+const ordem = n => { const o = []; for (let l = n.l - 1; l >= 0; l--) for (let k = 0; k < n.c; k++) o.push([l, (Math.floor(n.c / 2) + (k % 2 ? -1 : 1) * Math.ceil(k / 2) + n.c) % n.c]); return o; };
+const posto = (n, [l, c]) => ({x: MEIO + (c - (n.c - 1) / 2) * n.w, y: CHAO - n.t - (n.l - 1 - l) * n.h});
+
+function montarArquibancada(n) {
+  const L = n.w * n.c, y0 = CHAO - n.t - (n.l - 1) * n.h, meia = l => L / 2 + 4 + l * 3;
+  const fundo = `M${MEIO - meia(0)} ${y0 - n.av * .62}L${MEIO + meia(0)} ${y0 - n.av * .66}L${MEIO + meia(n.l)} ${CHAO}L${MEIO - meia(n.l)} ${CHAO}Z`;
+  let h = svg(mancha(fundo, CLARO, 5, 3) + [-1, 1].map(s => {
+    const x = MEIO + s * (meia(0) + 2), y = y0 - n.av * .72, f = k => x - s * k, b = `M${x} ${y - 40}C${f(16)} ${y - 52} ${f(26)} ${y - 30} ${f(44)} ${y - 40}L${f(43)} ${y - 12}C${f(28)} ${y - 4} ${f(16)} ${y - 22} ${x} ${y - 12}Z`;
+    return mancha(b, C.vermelho, 2, 2) + tinta(`M${x} ${y - 44}L${x - 1} ${y0}` + b, 3.4, {tremor: 1});
+  }).join(''));
+  for (let l = 0; l < n.l; l++) {
+    const y = CHAO - n.t - (n.l - 1 - l) * n.h, m = meia(l), c = caixa(MEIO - m, y, m * 2, n.t, l + n.l, 2.5); let v = '';
+    for (let k = 0; k < n.c; k++) { // lugar vago: esboço a lápis
+      const {x} = posto(n, [l, k]), a = n.av / 176, q = (u, w) => `${f1(x + (u - 88) * a)} ${f1(y + (w - 176) * a)}`;
+      v += `<g class="vago" data-l="${l}-${k}">${tinta(`M${q(66, 128)}C${q(48, 100)} ${q(52, 48)} ${q(88, 46)}C${q(126, 48)} ${q(126, 104)} ${q(106, 128)}C${q(96, 140)} ${q(76, 140)} ${q(64, 126)}M${q(22, 174)}C${q(28, 150)} ${q(48, 142)} ${q(72, 138)}M${q(104, 138)}C${q(130, 144)} ${q(148, 152)} ${q(154, 174)}`, Math.max(2.6, 4.4 * a), {cor: C.lapis, tremor: 1})}</g>`;
+    }
+    h += svg(v, 'cena', `style="z-index:${l * 3}"`) + svg(mancha(c, '#fff', 0, 0) + mancha(`M${MEIO - m} ${y + n.t}L${MEIO + m + 5} ${y + n.t}L${MEIO + m + 5} ${y + n.t + 7}L${MEIO - m + 6} ${y + n.t + 7}Z`, '#a9c8e6', 0, 0) + tinta(c, 3.6, {tremor: 1.1, passo: 14, s: l}), 'cena', `style="z-index:${l * 3 + 1}"`);
+  }
+  $('#tabuas').innerHTML = h;
+}
+function nomeNaTabua(nome, n) {
+  if (!n.cap) return '';
+  const E = 17, t = limpo(nome), L = n.w - 9, u = n.cap / 100; let ls = [t];
+  if (medir(t, E) * u > L) { // melhor quebra em duas linhas
+    const p = t.split(/ |(?<=-)/); let m = Infinity, junta = a => a.join(' ').replace(/- /g, '-');
+    for (let i = 1; i < p.length; i++) { const a = [junta(p.slice(0, i)), junta(p.slice(i))], w = Math.max(...a.map(x => medir(x, E))) * (a[0].endsWith('-') ? 1.25 : 1); if (w < m) { m = w; ls = a; } }
+  }
+  const lh = 1.33, h = n.cap * (1 + (ls.length - 1) * lh);
+  return `<svg class="nome" width="${n.w}" height="${n.t}">${T(nome, n.w / 2, (n.t - h) / 2 - 1, {cap: n.cap, esp: E, peso: 18, al: 'c', linhas: ls, lh, cabe: L})}</svg>`;
+}
+function arquibancada(inicio) {
+  const js = e.jogadores, alvo = NIVEIS.findIndex(n => n.l * n.c >= js.length), nv = Math.max(nivel, alvo < 0 ? 3 : alvo);
+  const ids = new Set(js.map(j => j.heroi)), trocou = nv !== nivel;
+  for (const h of [...lugares.keys()]) if (!ids.has(h)) { if (falando === h) calar(); lugares.delete(h); $('#h' + h)?.remove(); }
+  const n = NIVEIS[nivel = nv], o = ordem(n);
+  if (trocou) { calar(); montarArquibancada(n); let i = 0; for (const h of lugares.keys()) lugares.set(h, i++); }
+  const usados = new Set(lugares.values());
+  js.forEach(j => {
+    const novo = !lugares.has(j.heroi); let el = $('#h' + j.heroi);
+    if (novo) {
+      let i = 0; while (usados.has(i)) i++; usados.add(i); lugares.set(j.heroi, i);
+      el = document.createElement('button'); el.id = 'h' + j.heroi; el.className = 'heroi' + (inicio ? '' : ' novo'); el.title = 'Clique para remover'; el.setAttribute('aria-label', `Remover ${j.nome}`);
+      el.onclick = () => confirm('Remover este herói?') && con.enviar({acao:'remover', heroi:j.heroi});
+      el.innerHTML = avatar(j); $('#gente').append(el);
+      if (!inicio) { fila.push(j.heroi); if (fila.length > 3) fila.splice(0, fila.length - 3); }
+    }
+    el.classList.toggle('fora', !j.online);
+    if (novo || trocou) {
+      const [l, c] = o[lugares.get(j.heroi)], p = posto(n, [l, c]), a = el.querySelector('.avatar');
+      el.style.cssText = `left:${p.x - n.w / 2}px;top:${p.y - n.av + 2}px;width:${n.w}px;height:${n.av}px`;
+      a.style.width = n.av + 'px'; a.style.zIndex = l * 3; el.querySelector('.nome')?.remove();
+      el.insertAdjacentHTML('beforeend', nomeNaTabua(j.nome, n)); const no = el.querySelector('.nome'); if (no) no.style.zIndex = l * 3 + 4;
+    }
+  });
+  const cheios = new Set([...lugares.values()].map(i => o[i].join('-')));
+  document.querySelectorAll('.vago').forEach(v => v.style.display = cheios.has(v.dataset.l) ? 'none' : '');
+  $('#convite').style.display = js.length ? 'none' : '';
+}
+
+/* Balão: fala quem acabou de chegar; sem novidade, alguém da arquibancada puxa assunto. */
+const jaFalou = new Map(); // quem falou há mais tempo fala de novo primeiro
+let fila = [], falando = null, fimFala = 0, proxima = 0;
+function calar() {
+  if (falando == null) return;
+  const el = $('#h' + falando); $('.balao')?.remove(); el?.classList.remove('fala');
+  const i = el?.querySelector('.avatar'); if (i) { i.classList.remove('vivo'); i.innerHTML = `<i style="background-image:url(/static/herois/${falando}-foto.webp)"></i>`; i.style.zIndex = i.dataset.z; }
+  falando = null; proxima = performance.now() + (nivel === 3 ? 250 : 2500);
+}
+function falar(h) {
+  calar(); const el = $('#h' + h), f = herois[h]?.frase; if (!el || !f) return;
+  const n = NIVEIS[nivel], [l, c] = ordem(n)[lugares.get(h)], p = posto(n, [l, c]), a = el.querySelector('.avatar');
+  falando = h; fimFala = performance.now() + (nivel === 3 ? 3000 : 4200); el.classList.remove('novo'); el.classList.add('fala');
+  a.dataset.z = a.style.zIndex;
+  const im = new Image(), src = `/static/herois/${h}-base.webp`; // troca só depois de carregar, sem piscar
+  im.onload = () => { if (falando === h) { a.classList.add('vivo'); a.innerHTML = `<i><u style="background-image:url(${src})"></u></i>`; } }; im.src = src;
+  jaFalou.set(h, performance.now());
+  const cheia = nivel === 3, no = escrever(herois[h].nome, 0, 0, {cap: cheia ? 31 : 24, peso: 21, al: 'c', cor: RUBRO}), yf = cheia ? 46 : 38, t = escrever(f, 0, yf, {cap: 28, larg: l ? 360 : 900, al: 'c', lh: 1.36, min: true});
+  const W = Math.max(t.w, no.w) + 52, H = yf + t.h + 32, topo = p.y - n.av * 1.06;
+  const cx = Math.max(506 + W / 2, Math.min(1584 - W / 2, p.x + (p.x > MEIO ? -W * .2 : W * .2))), x = cx - W / 2, y = Math.max(8, topo - H - 12), b = y + H, px = p.x, q = Math.max(x + 34, Math.min(x + W - 60, px - 12)), r = 24;
+  const d = `M${x + r} ${y + 2}Q${cx} ${y - 4} ${x + W - r} ${y + 1}Q${x + W + 2} ${y + 1} ${x + W} ${y + r}Q${x + W + 4} ${y + H / 2} ${x + W - 1} ${b - r}Q${x + W} ${b} ${x + W - r} ${b - 1}L${q + 30} ${b + 1}Q${q + 22} ${b + 14} ${px + 2} ${topo + 4}Q${q + 2} ${b + 14} ${q} ${b}L${x + r} ${b + 1}Q${x} ${b} ${x + 1} ${b - r}Q${x - 4} ${y + H / 2} ${x} ${y + r}Q${x} ${y} ${x + r} ${y + 2}Z`;
+  $('#gente').insertAdjacentHTML('beforeend', `<svg class="balao" viewBox="0 0 1600 900" width="1600" height="900" style="left:0;top:0;transform-origin:${px}px ${topo}px"><path d="${d}" fill="#fff"/>${tinta(d, 5, {tremor: .8})}${`<g transform="translate(${cx} ${y + 14})">${no.svg}${t.svg}</g>`}</svg>`);
+}
+setInterval(() => {
+  if (e?.fase !== 'lobby') return; const t = performance.now();
+  if (falando != null && t > (fila.length ? fimFala - 1800 : fimFala)) calar();
+  if (falando == null && fila.length) falar(fila.shift());
+  else if (falando == null && t > proxima) { const on = e.jogadores.filter(j => j.online); on.sort((a, b) => (jaFalou.get(a.heroi) || 0) - (jaFalou.get(b.heroi) || 0) || lugares.get(b.heroi) * 7 % 12 - lugares.get(a.heroi) * 7 % 12); if (on.length) falar(on[0].heroi); }
+}, 250);
+
+/* ---------- Telas ---------- */
+const CLARO = '#e3f0fa', CINZA = '#45444e';
+function topo() { // nome do jogo e as rodadas como bolinhas riscadas
+  let s = T('Sobreviva ao mercado', 70, 40, {cap: 23});
+  const x0 = 494; s += T(`Rodada ${e.rodada} de ${e.rodadas}`, x0, 40, {cap: 23});
+  for (let i = 0; i < e.rodadas; i++) { const x = x0 + 290 + i * 38, o = elipse(x, 51, 12);
+    s += (i === e.rodada - 1 ? mancha(o + 'Z', C.vermelho, 2, 1) : '') + tinta(o, 3.6, {s: i, tremor: 1, passo: 5}) + (i < e.rodada - 1 ? tinta(`M${x - 6} 51L${x - 1} 58L${x + 10} 40`, 4, {tremor: .4, passo: 4}) : ''); }
+  return s;
+}
+const titulo = (t, y, cor) => { const m = escrever(t, 70, y, {cap: 44, peso: 21, esp: 27}); return marcador(64, y + 24, m.w + 14, 28, cor, 3) + m.svg; };
+const aposta = (a, x, y, t) => desenho(icone(a), x, y, t, 6.5);
+const flecha = (sobe, x, y, t, cor, w) => tinta(sobe ? `M${x} ${y + t}L${x} ${y}M${x - t * .4} ${y + t * .42}L${x} ${y - 1}L${x + t * .4} ${y + t * .42}` : `M${x} ${y}L${x} ${y + t}M${x - t * .4} ${y + t * .58}L${x} ${y + t + 1}L${x + t * .4} ${y + t * .58}`, w, {cor, tremor: .4, passo: 5});
+const telas = {
+  lobby: () => {
+    const p = caixa(36, 116, 448, 616, 3, 3), cx = 260, t = escrever('Sobreviva ao mercado', 44, 32, {cap: 48, peso: 24, esp: 29});
+    return svg(`<path d="M30 ${CHAO + 2}C300 ${CHAO - 8} 900 ${CHAO + 8} 1590 ${CHAO}L1590 ${CHAO + 14}C1200 ${CHAO + 20} 500 ${CHAO + 12} 40 ${CHAO + 15}Z" fill="#c9e6d1"/>` + t.svg +
+      tinta(`M106 732L104 ${CHAO}M126 732L125 ${CHAO}M392 732L393 ${CHAO}M412 732L414 ${CHAO}`, 5, {tremor: 1}) +
+      mancha(p, '#fff', 0, 0) + tinta(p, 5.5, {tremor: 1.2, duplo: true}) +
+      T('Aponte a câmera', cx, 137, {cap: 34, peso: 20, al: 'c', cabe: 410, cor: RUBRO}) + T('e escolha seu herói', cx, 187, {cap: 26, al: 'c', cabe: 400})) +
+      `<img class="qr" src="/qr.svg?versao=c" alt="QR code para entrar" style="left:65px;top:244px;width:390px;height:390px"><p id="url" style="left:52px;top:656px;width:416px;height:64px"></p>
+      <div id="tabuas"></div>${svg(tinta(`M30 ${CHAO}C300 ${CHAO - 8} 900 ${CHAO + 6} 1590 ${CHAO}`, 4.5, {tremor: 1.5, passo: 16}), 'cena', 'style="z-index:20"')}<div id="gente"></div>
+      <div id="convite">${svg((() => { const b = caixa(756, 300, 574, 138, 8, 4);
+        return mancha(b, '#fff', 0, 0) + tinta(b, 5, {tremor: 1}) + T('A arquibancada está vazia', MEIO, 330, {cap: 26, al: 'c', cabe: 530}) + T('Quem chega primeiro?', MEIO, 382, {cap: 28, al: 'c', cor: RUBRO, peso: 20}) + seta('M750 372C680 360 590 380 512 414', 'M536 390L510 415L544 422', 6, RUBRO); })(), 'cena', 'style="z-index:30"')}</div>`;
+  },
+  decisao: () => {
+    let cap = 78, m, p; do { m = escrever(e.manchete, 106, 186, {cap, peso: 21, esp: 27, larg: 960, lh: 1.5}); p = escrever(e.pista, 106, 186 + m.h + 62, {cap: 37, larg: 950, lh: 1.42, min: true}); } while (m.h + p.h > 355 && (cap -= 3));
+    const ult = m.linhas.at(-1), y2 = 186 + m.h + 36, fim = Math.max(y2 + 26 + p.h + 44, 560), r = sorte(9); let rasgo = `M62 ${106}L1118 98L1126 ${fim}`;
+    for (let x = 1110; x > 56; x -= 21) rasgo += `L${x} ${f1(fim + r() * 17 - 4)}`;
+    rasgo += 'Z'; const cel = 'M1216 240C1216 222 1226 216 1244 215L1496 213C1516 213 1524 222 1524 240L1527 744C1527 766 1518 773 1498 773L1240 776C1220 776 1213 768 1213 748Z';
+    return svg(topo() + `<g transform="rotate(-.7 600 350)">${mancha(rasgo, '#eef0f2', 0, 0)}${tinta(rasgo, 4, {tremor: .8})}` +
+      T('Notícia do dia', 106, 126, {cap: 24, peso: 20, cor: RUBRO}) + tinta('M392 138L1086 133M104 163L1086 158', 3, {passo: 16}) +
+      marcador(98, ult.y + cap * .42, ult.w + 18, cap * .66, '#bfe0fb', 4) + m.svg + tinta(`M104 ${y2}L1086 ${y2 - 4}`, 3, {passo: 16}) + p.svg + '</g>' +
+      mancha(cel, '#fff', 0, 0) + tinta(cel, 7, {tremor: 1.5, duplo: true}) + tinta('M1336 232L1404 231', 5) +
+      T('Onde você põe', 1370, 258, {cap: 25, al: 'c', peso: 20}) + T('seu dinheiro?', 1370, 298, {cap: 25, al: 'c', peso: 20}) +
+      e.ativos.map((a, i) => aposta(a, 1240, 350 + i * 81, 62) + T(a.nome, 1320, 369 + i * 81, {cap: 26, cabe: 192})).join('') +
+      T('Decida no celular', 1370, 792, {cap: 24, al: 'c', cor: RUBRO, peso: 20})) + `<div id="palitos"></div>`;
+  },
+  turma: () => {
+    const l = [...e.ativos, {id:'parado', nome:'Sem investir', icone:'😴', cor:'#9aa0ad'}], max = Math.max(...l.map(a => e.divisao[a.id]), 1);
+    const un = [1, 2, 4, 5].find(u => max / u <= 17) || 10, H = Math.min(34, 380 / Math.max(max / un, 8)), base = 664, W = 244;
+    return svg(topo() + titulo('Onde a turma colocou o dinheiro', 106, '#cfe6f8') +
+      l.map((a, i) => {
+        const x = 190 + i * W, v = e.divisao[a.id], q = v > 0 ? Math.max(1, Math.round(Math.round(v) / un)) : 0, r = sorte(i + 3); let s = '', y = base - 12;
+        for (let k = 0; k < q; k++) { const dx = (r() - .5) * 12, w = 66, yy = y - k * H, h = H * .9, o = `M${x - w + dx} ${yy - h}C${x - w + dx} ${yy - h - 17} ${x + w + dx} ${yy - h - 17} ${x + w + dx} ${yy - h}L${x + w + dx} ${yy}C${x + w + dx} ${yy + 17} ${x - w + dx} ${yy + 17} ${x - w + dx} ${yy}Z`;
+          s += `<g class="moeda" style="--i:${k + i * 2}">${mancha(o, '#fff', 0, 0)}${mancha(o, a.cor, 3, 1, 'opacity=".82"')}${k === q - 1 ? mancha(elipse(x + dx, yy - h, w - 4, 11) + 'Z', '#fff', 2, 1, 'opacity=".45"') : ''}${tinta(o + `M${x - w + dx} ${yy - h}C${x - w + dx} ${yy - h + 17} ${x + w + dx} ${yy - h + 17} ${x + w + dx} ${yy - h}`, 3.8, {tremor: .8, s: k})}</g>`; }
+        const alto = q ? base - 12 - q * H - 22 : base - 8;
+        return s + T(Math.round(v) + '%', x + 2, alto - 48, {cap: 42, peso: 21, al: 'c', cls: 'depois'}) + aposta(a, x - 29, base + 24, 58) + T(a.nome, x, base + 98, {cap: 25, al: 'c', cabe: 226});
+      }).join('') + tinta(`M66 ${base + 8}C500 ${base + 2} 1000 ${base + 13} 1540 ${base + 5}`, 5.5, {tremor: 1.6, passo: 16, duplo: true}) +
+      T(`Cada moeda vale ${un}% do dinheiro`, 70, 842, {cap: 21, cor: CINZA}));
+  },
+  revelacao: () => {
+    const v = Object.values(e.retornos), lo = Math.min(0, ...v), hi = Math.max(0, ...v), yA = 182, yB = lo < 0 ? 644 : 690, k = (yB - yA) / (hi - lo), z = yA + hi * k, W = 190;
+    const im = e.imprevisto, vez = [...e.ativos].sort((a, b) => e.retornos[a.id] - e.retornos[b.id]).map(a => a.id), FIM = 3.2; // do pior para o melhor
+    const graf = e.ativos.map((a, i) => {
+      const r = e.retornos[a.id], x = 92 + i * W, w = 116, h = Math.max(8, Math.abs(r) * k), y = r < 0 ? z : z - h, c = caixa(x, y, w, h, i + 2, 2), cor = r < 0 ? RUBRO : VERDE, cx = x + w / 2, yv = r < 0 ? y + h + 20 : y - 54, t = escrever(pct(r), cx + 13, yv, {cap: 33, peso: 21, al: 'c', cor, cabe: 142}), xs = cx + 13 - t.w / 2 - 22, d = .15 + vez.indexOf(a.id) * .62;
+      return `<g class="cresce" style="--d:${d}s;transform-origin:0 ${f1(z)}px">${mancha(caixa(x, y, w, h, i + 9, 2), a.cor, 4, 3, 'opacity=".3"')}<g transform="translate(3 2)">${hachura(x, y, w, h, a.cor, i, 12, 8)}</g>${tinta(c, 5, {tremor: 1.2, duplo: true})}</g>
+        <g class="surge" style="--d:${d + .35}s">${t.svg}${flecha(r >= 0, xs, yv + 1, 32, cor, 7)}</g>` +
+        aposta(a, cx - 27, 712, 54) + T(a.nome, cx, 780, {cap: 24, al: 'c', cabe: 172});
+    }).join('');
+    const cl = im ? 31 : 37, yl = im ? 306 : 342, ano = escrever(String(e.ano), 1066, 152, {cap: im ? 108 : 128, peso: 23, esp: 30}), lt = escrever('Lição', 1066, yl, {cap: 29, peso: 21, cor: RUBRO});
+    const lic = escrever(e.licao, 1066, yl + 52, {cap: cl, larg: 490, lh: 1.36, min: true}), nota = caixa(1050, 582, 500, 232, 5, 4);
+    return svg(topo() + graf + tinta(`M60 ${z}C300 ${z - 3} 700 ${z + 4} 1000 ${z - 1}`, 5.5, {tremor: 1.4, passo: 16, duplo: true}) + T('0%', 46, z - 34, {cap: 20, cor: CINZA}) +
+      `<g class="surge" style="--d:${FIM}s">${T('Isso aconteceu em', 1066, 104, {cap: 25})}${marcador(1056, 152 + ano.h * .5, ano.w + 24, ano.h * .55, '#ffd766', 2)}${ano.svg}</g>
+      <g class="surge" style="--d:${FIM + .35}s">${lt.svg}${lic.svg}` +
+      (im ? mancha(nota, '#fff', 0, 0) + tinta(nota, 5, {tremor: 1.2, duplo: true}) + desenho(im.icone, 1068, 594, 82, 6) + T(im.titulo, 1166, 616, {cap: 29, peso: 21, cabe: 366}) + T(`Todos pagam ${reais(im.valor)}`, 1072, 686, {cap: 26, peso: 20, cor: RUBRO, cabe: 456}) +
+        T('Sem reserva, paga 20% a mais sobre o que faltou.', 1072, 730, {cap: 25, larg: 462, lh: 1.34, min: true}) : '') + '</g>');
+  },
+  ranking: () => {
+    const r = e.ranking, n = r.length, W = Math.min(260, 1484 / n), x0 = 70, av = Math.min(170, W), base = 818, mx = Math.max(...r.map(p => p.patrimonio), 1);
+    const topoDe = p => base - Math.max(252, 470 * p.patrimonio / mx); let g = '', h = '';
+    for (let i = n - 1; i >= 0; i--) {
+      const p = r[i], x = x0 + i * W, y = topoDe(p), d = p.anterior ? p.anterior - p.posicao : 0, c = caixa(x, y, W, base - y, i + 4, 2), m = x + W / 2, cap = 21, esp = 18; let ls, f = W + 26; do ls = quebrar(limpo(p.nome), f / cap * 100, esp); while (ls.length > 3 && (f += 12));
+      const yv = y + 84 + ls.length * cap * 1.42 + 6, yd = yv + 38, cor = d > 0 ? VERDE : RUBRO;
+      g += mancha(c, '#fff', 0, 0) + `<path d="${caixa(x + 3, y + 3, W - 3, base - y - 3, i, 1)}" fill="${p.posicao === 1 ? '#ffe08a' : CLARO}"/>` + tinta(c, 4.5, {tremor: 1.1, passo: 14}) +
+        T(String(p.posicao ?? '–') + 'º', m, y + 22, {cap: 40, peso: 23, esp: 28, al: 'c'}) + T(p.nome, m, y + 84, {cap, al: 'c', linhas: ls, lh: 1.42, esp, cabe: W - 20}) + T(reais(p.patrimonio), m, yv, {cap: 22, peso: 20, al: 'c', cabe: W - 20}) +
+        (d ? T(String(Math.abs(d)), m + 3, yd, {cap: 23, peso: 20, cor}) + flecha(d > 0, m - 16, yd, 22, cor, 5.5) : '');
+      h += `<div class="sobe-degrau" style="--i:${Math.min(i, 3)};left:${m - av / 2}px;top:${y - av + 2}px;width:${av}px;height:${av}px">${avatar(p, {vivo: i < 3, humor: p.posicao === 1 ? 'vitoria' : i < 3 && d < 0 ? 'derrota' : ''})}</div>`;
+    }
+    return svg(topo() + titulo('Quem está sobrevivendo', 96, '#cfe6f8') + (e.total > 10 ? T('Fora do top 10? Sua posição está no celular', 1554, 170, {cap: 22, al: 'd', cor: CINZA}) : '')) + h + svg(g);
+  },
+  final: () => {
+    const [c, ...ps] = e.premios, r = e.ranking || []; if (!c) return svg(T('Fim de jogo', 800, 400, {cap: 70, peso: 22, al: 'c'}));
+    const val = p => r.find(x => x.heroi === p.heroi)?.patrimonio, lider = val(c.jogador), empate = r.filter(p => p.posicao === 1).length > 1; let g = '', h = '';
+    const quadro = (p, x, y, s, humor, b, fundo) => {
+      const fora = caixa(x - b, y - b, s + b * 2, s + b * 2, s + b, 3), den = caixa(x, y, s, s, s, 2);
+      g += tinta(`M${x + s * .18} ${y - b}L${x + s / 2} ${y - b - s * .14}L${x + s * .84} ${y - b}`, 3.6) + mancha(fora, '#fff', 0, 0) + mancha(den, fundo, 2, 2) + tinta(fora, 5.5, {tremor: 1.2, duplo: true}) + tinta(`M${x - b} ${y - b}L${x} ${y}M${x + s + b} ${y - b}L${x + s} ${y}M${x - b} ${y + s + b}L${x} ${y + s}M${x + s + b} ${y + s + b}L${x + s} ${y + s}`, 3.4);
+      h += `<div class="foto" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px">${avatar(p.jogador, {vivo: true, humor})}</div>` + svg(tinta(den, 4.5, {tremor: 1, s: 4}) + (d => mancha(d, '#fff', 0, 0) + tinta(d, 4.5, {tremor: 1}))(elipse(x + s, y + s - 12, b + 20) + 'Z') + desenho(p.icone, x + s - b - 6, y + s - b - 18, b * 2 + 12, 6));
+    };
+    const so = !ps.length, cx = so ? 812 : 262, s = 304;
+    quadro(c, cx - s / 2, 104, s, 'vitoria', 20, '#ffe08a');
+    g += T(c.jogador.nome, cx, 458, {cap: 36, peso: 22, al: 'c', cabe: 440}) + T(empate ? `Empate em 1º: ${reais(lider)}` : lider != null ? `Terminou com ${reais(lider)}` : c.motivo, cx, 512, {cap: 25, peso: 19, al: 'c', cor: VERDE, cabe: 440});
+    if (!so) g += T('Os sobreviventes', 520, 40, {cap: 44, peso: 24, esp: 29});
+    const W = 1036 / Math.max(ps.length, 1);
+    ps.forEach((p, i) => { const x = 520 + i * W, t = escrever(p.titulo, x + 190, 160, {cap: 25, peso: 21, larg: Math.max(150, W - 200), lh: 1.62, cabe: W - 216});
+      quadro(p, x + 14, 152, 146, p.titulo === 'Mão de alface' ? 'derrota' : 'vitoria', 12, CLARO);
+      g += t.svg + T(p.jogador.nome, x + 4, 348, {cap: 27, peso: 20, cor: RUBRO, cabe: W - 46}) + T(p.motivo, x + 4, 396, {cap: 30, larg: W - 24, lh: 1.36, min: true}); });
+    // Arquibancada com o resto do top 10
+    const pl = r.filter(p => p.heroi !== c.jogador.heroi), L = Math.min(164, 1484 / Math.max(pl.length, 1)), a0 = 812 - pl.length * L / 2, y = 690, tab = caixa(a0 - 8, y, pl.length * L + 16, 122, 4, 2.5); let nomes = '';
+    pl.forEach((p, i) => { const m = a0 + (i + .5) * L, ls = quebrar(limpo(p.nome), 190 / .18, 17).slice(0, 3);
+      h += `<div class="foto festa" style="--i:${i};left:${m - 74}px;top:${y - 146}px;width:148px;height:148px">${avatar(p)}</div>`;
+      nomes += T(`${p.posicao}º ${reais(p.patrimonio)}`, m, y + 15, {cap: 21, peso: 21, al: 'c', cabe: L - 30}) + T(p.nome, m, y + 50 + (ls.length === 1 ? 12 : 0), {cap: 19, al: 'c', linhas: ls, lh: 1.42, esp: 18, cabe: L - 22}); });
+    return svg(g) + h + (pl.length ? svg(mancha(tab, '#fff', 0, 0) + tinta(tab, 5, {tremor: 1.1, passo: 14}) + nomes) : '');
+  },
+};
+new MutationObserver(mostrarUrl).observe($('#app'), {childList: true});
+
+// Contagem em palitinhos: lápis para quem falta, tinta para quem já investiu.
+function palitos() {
+  const f = e.confirmados, t = Math.max(e.online, f);
+  por($('#palitos'), `${f}/${t}`, () => {
+    let s = ''; const gr = Math.ceil(t / 5), p = Math.min(88, 1080 / Math.max(gr, 1)), v = p / 6;
+    for (let i = 0; i < t; i++) { const x = 78 + Math.floor(i / 5) * p, k = i % 5, on = i < f, r = sorte(i + 1), j = () => r() * 5 - 2.5;
+      s += tinta(k < 4 ? `M${x + k * v + j()} ${738 + j()}L${x + k * v + j()} ${796 + j()}` : `M${x - v * .7} ${786 + j()}L${x + v * 3.7} ${748 + j()}`, on ? 6.5 : 3.4, {cor: on ? (k < 4 ? TINTA : C.vermelho) : C.lapis, tremor: .8}); }
+    return svg(T(`${f} de ${t} já investiram`, 70, 694, {cap: 28, peso: 20}) + s);
+  });
+}
+</script></body></html>
