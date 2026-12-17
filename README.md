@@ -3,12 +3,12 @@
 Três programas para até 60 pessoas, com telão e celulares, sem cadastro e sem digitar nome:
 
 - **Plantão do Bolso** (`/plantao`): programa ao vivo sobre o que a turma sabe e faz com o próprio dinheiro.
-  A duração (11, 21 ou 37 min) se marca no rodapé do telão, antes de clicar em Começar. O celular é só o controle (A ou B). Termina com a estimativa final da turma. Roteiro em `ROTEIRO.md`.
+  A duração (11, 21 ou 37 min) se marca no topo do telão, antes de clicar em Começar. O celular é só o controle (A ou B). Termina com a estimativa final da turma. Roteiro em `ROTEIRO.md`.
 - **De Olho no Bolso** (`/deolho`): reportagem ao vivo sobre conhecimentos básicos do próprio dinheiro. O repórter Nestor
   Trocado perdeu R$ 50 e procura em seis lugares. Termina com a conta de quantos meses a reserva de cada um duraria, feita só no celular.
 - **Sobreviva ao Mercado** (`/telao`): jogo de investimentos em 6 rodadas.
 
-A tela principal (`/`) abre o telão do Plantão do Bolso já com uma sala; **Nova sala**, no rodapé, abre outra em nova aba. No celular, ela pede a senha. Cada sala tem o seu telão, a sua senha, o seu QR code e a sua turma, e várias podem correr ao mesmo tempo.
+A tela principal (`/`) abre o telão do Plantão do Bolso já com uma sala; **Nova sala**, no topo, abre outra em nova aba. No celular, ela pede a senha. Cada sala tem o seu telão, a sua senha, o seu QR code e a sua turma, e várias podem correr ao mesmo tempo.
 
 ## Rodar
 

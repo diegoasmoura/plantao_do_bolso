@@ -3,10 +3,10 @@
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/static/heroi.css"><link rel="stylesheet" href="/static/telao-a.css"><link rel="stylesheet" href="/static/plantao-telao.css"><link rel="stylesheet" href="/static/palco.css"><link rel="stylesheet" href="/static/cenario.css"><link rel="stylesheet" href="/static/abertura.css"></head>
 <body><div class="telao">
 <header class="topo"><span class="aovivo"><i></i>Ao vivo</span><span class="tit">Plantão do Bolso</span>
-<b id="info"></b><span id="vaga-tempo"><span id="tempo" role="timer" hidden></span></span></header>
+<b id="info"></b><div class="controles da-sala"><div id="duracao" role="radiogroup" aria-label="Duração do programa" hidden></div><button id="nova" onclick="open('/?nova=1','_blank','noopener')">Nova sala</button></div><span id="vaga-tempo"><span id="tempo" role="timer" hidden></span></span></header>
 <div id="cenario" aria-hidden="true"></div><main id="app"></main><section id="gente" aria-hidden="true"></section>
 <footer class="pe"><span class="selo">Giro do elenco</span><div class="letreiro" aria-hidden="true"><div id="fita"></div></div>
-<div class="controles"><div id="duracao" role="radiogroup" aria-label="Duração do programa" hidden></div><button id="nova" onclick="open('/?nova=1','_blank','noopener')">Nova sala</button><button id="rever" onclick="tocarVinheta()">Abertura</button><button id="reiniciar">Reiniciar</button><button id="auto"></button><button id="avancar"></button></div></footer>
+<div class="controles"><button id="rever" onclick="tocarVinheta()">Abertura</button><button id="reiniciar">Reiniciar</button><button id="auto"></button><button id="avancar"></button></div></footer>
 <div id="msg" role="status"></div></div>
 <div class="aviso" role="status"><b>Perdemos o sinal.</b> Reconectando...</div>
 <script src="/static/comum.js"></script><script src="/static/baloes.js"></script><script>
@@ -18,7 +18,7 @@ const programa = {
   ws:'/ws/plantao/telao', fim:'fim',
   botoes:{lobby:'Começar', abertura:'Encerrar respostas', pergunta:'Encerrar respostas', compromisso:'Encerrar respostas'},
   info: m => `${m.tema ? `${m.tema} · ${m.texto ? 'pergunta ' : 'rodada '}${m.indice} de ${m.de}   ` : ''}${m.soma == null ? '' : `<span class="termo">Estimativa da turma <i style="--v:${m.soma}"></i><b>${m.soma}%</b></span>`}`,
-  semCorte: (a, m) => a && a.fase !== 'lobby' && m.fase !== 'lobby', aoPintar: nova => { $('#nova').hidden = e.fase !== 'lobby'; montarCenario(); atualizarPalco(nova); mostrarDuracoes(); },
+  semCorte: (a, m) => a && a.fase !== 'lobby' && m.fase !== 'lobby', aoPintar: nova => { montarCenario(); atualizarPalco(nova); mostrarDuracoes(); },
   aoComecar: () => ({duracao: $('#duracao :checked')?.value})};
 // Duração: três números no rodapé, só na entrada. O telão lembra a última escolha.
 function mostrarDuracoes() {

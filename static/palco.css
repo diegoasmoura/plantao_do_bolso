@@ -108,3 +108,8 @@ main{z-index:auto}.bloco{z-index:3}.h.anda canvas{border-radius:0 0 50% 50%/0 0 
 @media(max-aspect-ratio:1/1){.op.esq{width:11rem;left:0}.jornal h1{font-size:4.6rem}.grande p{font-size:3.2rem}.jornal small{font-size:1.9rem}.grande h1{font-size:5rem}.tv.veredito p{font-size:1.9rem}.n2 .certa .bloco{font-size:2.4rem}.n2 .certa .num{font-size:2.5rem}.certa .bloco::before{font-size:1.8rem}}
 .tv.final p{font-size:1.9rem}.tv.final aside p{font-size:1.5rem}.mesas.com-nomes em{font-size:1.3rem;line-height:1.05}
 @media(max-aspect-ratio:1/1){.telao>.topo .tit{font-size:2.3rem;padding-left:1rem}#info{padding:0 1rem;font-size:1.25rem}#info:has(.termo){gap:.5rem}.termo{gap:.4rem;font-size:1.1rem}.termo i{width:4.5rem}.termo b{font-size:1.8rem}}
+
+/* duração e Nova sala, no topo, ao lado de quantos já entraram: o rodapé fica para o Giro do elenco */
+.topo>.da-sala{align-items:stretch}.da-sala #duracao{border-left:1px solid var(--risco)}
+body:not([data-fase=lobby]) .da-sala{display:none}
+@media(max-aspect-ratio:1/1){.da-sala #duracao{padding:0 .5rem}.da-sala :is(#duracao,button){font-size:1.2rem}.da-sala button{padding:0 .8rem}}
