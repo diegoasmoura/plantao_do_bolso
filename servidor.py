@@ -258,8 +258,11 @@ def ver_endereco(request: Request):
 
 @app.get("/qr.svg")
 def qr(request: Request, borda: int = 2, versao: str = ""):
-    # Leva ao celular com o mesmo visual do telão. A senha fica de fora: cada pessoa digita a que vê no telão.
+    # Leva ao celular com o mesmo visual do telão. No QR do telão a senha vai junto, e a pessoa entra direto;
+    # para quem abrir a imagem sem a chave, o QR sai sem a senha.
     destino = endereco(request) + (f"/{versao}" if versao in (*VERSOES, "p", "d") else "")
+    if no_telao(request):
+        destino += ("" if versao in (*VERSOES, "p", "d") else "/") + f"?s={SENHA}"
     svg = segno.make(destino, error="m").svg_inline(scale=8, border=max(0, min(borda, 8)), light="#fff")
     svg = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1) if "xmlns" not in svg else svg
     return Response(svg, media_type="image/svg+xml")

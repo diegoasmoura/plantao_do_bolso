@@ -36,7 +36,7 @@ Pela tela do NAS (Container Manager, Container Station, Portainer): crie um proj
 
 ### Senha e retorno
 
-- A **senha da sala** (4 números) aparece no telão. O QR abre a página e cada pessoa digita a senha para entrar.
+- A **senha da sala** (4 números) aparece no telão. O QR do telão já leva a senha e a pessoa entra direto; quem digita o endereço precisa dela.
 - Fechou a página? Abrir de novo no mesmo navegador volta ao mesmo ponto.
 - Trocou de celular? O **código de volta** (5 números, no celular de cada um) devolve o lugar.
 - A senha muda a cada vez que o servidor liga. Para fixar: `SENHA_SALA=4827`.
